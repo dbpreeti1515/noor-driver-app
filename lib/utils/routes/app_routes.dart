@@ -6,11 +6,17 @@ import 'package:seer_app_driver_side/features/authentication/views/screens/enabl
 import 'package:seer_app_driver_side/features/authentication/views/screens/forget_otp_verification_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/forgot_pass_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/login_screen.dart';
-import 'package:seer_app_driver_side/features/authentication/views/screens/otp_verification_screen.dart';
-import 'package:seer_app_driver_side/features/authentication/views/screens/signup_screen.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_detail_screen.dart';
 import 'package:seer_app_driver_side/features/bottom_bar/view/bottom_bar.dart';
-import 'package:seer_app_driver_side/features/homepage/view/screen/homescreen.dart';
+import 'package:seer_app_driver_side/features/chatting/views/screens/chat_details_screen.dart';
 import 'package:seer_app_driver_side/features/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/change_password_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/feedback_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/help_support_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/my_profile_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/notification_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/privacy_policy_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/terms_and_condition_screen.dart';
 import 'package:seer_app_driver_side/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 
@@ -45,13 +51,7 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, LoginScreen()),
       ),
-      GoRoute(
-        name: RouteConstants.bottomBar,
-        path: AppRoutes.bottomBar,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, BottomBarScreen()),
-      ),
+
       GoRoute(
         name: RouteConstants.onboarding,
         path: AppRoutes.onboarding,
@@ -59,41 +59,7 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, OnboardingScreen()),
       ),
-      GoRoute(
-        name: RouteConstants.homescreen,
-        path: AppRoutes.homescreen,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, Homescreen()),
-      ),
-      GoRoute(
-        name: RouteConstants.signup,
-        path: AppRoutes.signup,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, SignupScreen()),
-      ),
-      // GoRoute(
-      //   name: RouteConstants.deliveryDashboard,
-      //   path: AppRoutes.deliveryDashboard,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, DeliveryDashboard()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.reviewBooking,
-      //   path: AppRoutes.reviewBooking,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, ReviewBookingScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.homeReviewBooking,
-      //   path: AppRoutes.homeReviewBooking,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, HomeReviewBookingScreen()),
-      // ),
+
       GoRoute(
         name: RouteConstants.forgotPass,
         path: AppRoutes.forgotPass,
@@ -101,13 +67,7 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, ForgotPassScreen()),
       ),
-      GoRoute(
-        name: RouteConstants.otpVerification,
-        path: AppRoutes.otpVerification,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, OtpVerificationScreen()),
-      ),
+
       GoRoute(
         name: RouteConstants.createPassword,
         path: AppRoutes.createPassword,
@@ -142,68 +102,117 @@ class AppRouter {
               AccountVerificationScreen(),
             ),
       ),
+      GoRoute(
+        name: RouteConstants.bottomBar,
+        path: AppRoutes.bottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, BottomBarScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.chatDetail,
+        path: AppRoutes.chatDetail,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChatDetailsScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.myProfile,
+        path: AppRoutes.myProfile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MyProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.changePassword,
+        path: AppRoutes.changePassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChangePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.privacyPolicy,
+        path: AppRoutes.privacyPolicy,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, PrivacyPolicyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.termsAndCondition,
+        path: AppRoutes.termsAndCondition,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, TermsAndConditionScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.notification,
+        path: AppRoutes.notification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, NotificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.helpSupport,
+        path: AppRoutes.helpSupport,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HelpSupportScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.feedback,
+        path: AppRoutes.feedback,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, FeedbackScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.bookingDetailScreen,
+        path: AppRoutes.bookingDetailScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, BookingDetailScreen()),
+      ),
+      // GoRoute(
+      //   name: RouteConstants.otpVerification,
+      //   path: AppRoutes.otpVerification,
+      //   pageBuilder:
+      //       (context, state) =>
+      //           _buildTransitionPage(context, state, OtpVerificationScreen()),
+      // ),
+      // GoRoute(
+      //   name: RouteConstants.deliveryDashboard,
+      //   path: AppRoutes.deliveryDashboard,
+      //   pageBuilder:
+      //       (context, state) =>
+      //           _buildTransitionPage(context, state, DeliveryDashboard()),
+      // ),
+      // GoRoute(
+      //   name: RouteConstants.reviewBooking,
+      //   path: AppRoutes.reviewBooking,
+      //   pageBuilder:
+      //       (context, state) =>
+      //           _buildTransitionPage(context, state, ReviewBookingScreen()),
+      // ),
+      // GoRoute(
+      //   name: RouteConstants.homeReviewBooking,
+      //   path: AppRoutes.homeReviewBooking,
+      //   pageBuilder:
+      //       (context, state) =>
+      //           _buildTransitionPage(context, state, HomeReviewBookingScreen()),
+      // ),
+      // GoRoute(
+      //   name: RouteConstants.homescreen,
+      //   path: AppRoutes.homescreen,
+      //   pageBuilder:
+      //       (context, state) =>
+      //           _buildTransitionPage(context, state, Homescreen()),
+      // ),
       // GoRoute(
       //   name: RouteConstants.profile,
       //   path: AppRoutes.profile,
       //   pageBuilder:
       //       (context, state) =>
       //           _buildTransitionPage(context, state, ProfileScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.myProfile,
-      //   path: AppRoutes.myProfile,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, MyProfileScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.changePassword,
-      //   path: AppRoutes.changePassword,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, ChangePasswordScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.privacyPolicy,
-      //   path: AppRoutes.privacyPolicy,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, PrivacyPolicyScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.termsAndCondition,
-      //   path: AppRoutes.termsAndCondition,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, TermsAndConditionScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.notification,
-      //   path: AppRoutes.notification,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, NotificationScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.helpSupport,
-      //   path: AppRoutes.helpSupport,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, HelpSupportScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.feedback,
-      //   path: AppRoutes.feedback,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, FeedbackScreen()),
-      // ),
-      // GoRoute(
-      //   name: RouteConstants.chatDetails,
-      //   path: AppRoutes.chatDetails,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, ChatDetailsScreen()),
       // ),
 
       // GoRoute(

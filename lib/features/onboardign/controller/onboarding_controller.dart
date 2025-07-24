@@ -52,7 +52,7 @@ class OnbaordingController extends GetxController {
       );
     } else {
       //ashuuuuuuu this replacenamed use for replace old screen with new screen
-      context.pushReplacementNamed(RouteConstants.signup);
+      context.pushReplacementNamed(RouteConstants.login);
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
@@ -32,9 +33,10 @@ class HelpSupportScreen extends StatelessWidget {
             SizedBox(height: height * 0.02),
             MyMontserratText(
               text: AppStrings.howCanWeHelpYou,
-              fontSize: width * 0.05,
+              fontSize: width * 0.041,
               fontWeight: FontWeight.w700,
-              color: AppColor.textBlackColor,
+              color: AppColor.black,
+              letterSpacing: 1,
             ),
             SizedBox(height: height * 0.02),
             Padding(
@@ -54,31 +56,32 @@ class HelpSupportScreen extends StatelessWidget {
                         text: "support@gastaire.com",
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
-                        color: AppColor.textGreyColor,
+                        color: AppColor.mainBlack,
                       ),
                     ],
                   ),
                   SizedBox(height: height * 0.02),
                   MyMontserratText(
-                    text: "Write Us:",
-                    fontSize: width * 0.05,
+                    text: "Write Us :",
+                    fontSize: width * 0.046,
                     fontWeight: FontWeight.w700,
                     color: AppColor.textBlackColor,
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: height * 0.01),
                   CustomTextField(
                     hintText: "Have any query?",
-                    maxLines: 4,
+                    maxLines: 3,
                     keyboardType: TextInputType.multiline,
                     isNotesField: true,
                     fillColor: Colors.white,
-                    textFieldHeight: width * 0.16,
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: height * 0.03),
 
                   ReusableButton(
-                    borderRadius: 5,
-                    onTap: () {},
+                    borderRadius: width * 0.03,
+                    onTap: () {
+                      context.pop();
+                    },
                     height: height * 0.06,
                     width: width,
                     text: AppStrings.submit,

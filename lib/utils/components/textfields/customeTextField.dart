@@ -100,7 +100,6 @@ class CustomTextField extends StatelessWidget {
           height: isNotesField ? null : textFieldHeight,
           child: TextFormField(
             readOnly: readOnly ?? false,
-
             onTap: onTap,
             onTapOutside: (event) => FocusScope.of(context).unfocus(),
             enabled: typingEnabled ?? true,

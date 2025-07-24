@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 class BottomBarController extends GetxController {
-  RxInt selectedIndex = 1.obs;
+  RxInt selectedIndex = 0.obs;
 
   void changeIndex(int index) {
     selectedIndex.value = index;
@@ -9,7 +9,7 @@ class BottomBarController extends GetxController {
 
   @override
   void onInit() {
-    selectedIndex.value = 1;
+    selectedIndex.value = 0;
     super.onInit();
   }
 }

@@ -102,4 +102,7 @@ class AppStrings {
 
   static const String enableLocationDescription =
       'To enable location, show we will know your location.';
+  static const String accountVerification = 'Account Verification';
+  static const String accountVerificationDescription =
+      'Your account is currently under verification by our team. You’ll receive a notification once the process is complete. Please check back later for updates.';
 }

@@ -101,4 +101,9 @@ class AppSvg {
   static const String driverLogo = 'assets/svgs/driver.svg';
   static const String enableLocation = 'assets/svgs/enable_location.svg';
   static const String verificationTruck = 'assets/svgs/verification_truck.svg';
+  static const String blackEarning = 'assets/svgs/black_earning.svg';
+  static const String greenEarning = 'assets/svgs/green_earning.svg';
+  static const String blackProfile = 'assets/svgs/black_profile.svg';
+  static const String greenProfile = 'assets/svgs/green_profile.svg';
+  static const String location2 = 'assets/svgs/location_2.svg';
 }

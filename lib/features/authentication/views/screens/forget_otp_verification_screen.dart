@@ -145,10 +145,10 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
         child: ReusableButton(
           borderRadius: 10.0,
           onTap: () {
-            if (controller.validateOtpInput()) {
-              context.pushNamed(RouteConstants.createPassword);
-            }
-            // context.pushNamed(RouteConstants.createPassword);
+            // if (controller.validateOtpInput()) {
+            //   context.pushNamed(RouteConstants.createPassword);
+            // }
+            context.pushNamed(RouteConstants.createPassword);
           },
           height: height * 0.05,
           width: width,

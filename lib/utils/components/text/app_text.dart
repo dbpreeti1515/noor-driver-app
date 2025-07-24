@@ -13,7 +13,7 @@ class MyMontserratText extends StatelessWidget {
   final TextDecoration? textDecoration;
   final Color? decorationColor;
   final TextOverflow? overflow;
-
+  final double? letterSpacing;
   const MyMontserratText({
     super.key,
     required this.text,
@@ -26,6 +26,7 @@ class MyMontserratText extends StatelessWidget {
     this.textDecoration,
     this.decorationColor,
     this.overflow,
+    this.letterSpacing,
   });
 
   @override
@@ -42,6 +43,7 @@ class MyMontserratText extends StatelessWidget {
         height: height ?? (heights > 650 ? heights / 600 : heights / 600),
         decoration: textDecoration ?? TextDecoration.none,
         decorationColor: color ?? AppColor.primaryColor1,
+        letterSpacing: letterSpacing,
       ),
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 2,

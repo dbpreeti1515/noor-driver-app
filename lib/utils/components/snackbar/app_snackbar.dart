@@ -1,3 +1,54 @@
+import 'package:flutter/material.dart';
+
+void showSuccessSnackbar(BuildContext context, String message) {
+  final mq = MediaQuery.of(context).size;
+
+  final snackBar = SnackBar(
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    behavior: SnackBarBehavior.floating,
+    content: Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: mq.width * 0.04,
+        vertical: mq.width * 0.035,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(mq.width * 0.025),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: mq.width * 0.09,
+            height: mq.width * 0.09,
+            decoration: BoxDecoration(
+              color: Colors.green,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.check, color: Colors.white, size: 20),
+          ),
+          SizedBox(width: mq.width * 0.035),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: mq.width * 0.038,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+    duration: const Duration(seconds: 2),
+  );
+
+  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+}
+
+
+
 // import 'package:desa/utils/components/text/app_text.dart';
 // import 'package:desa/utils/constants/app_sizer.dart';
 // import 'package:desa/utils/constants/enum.dart';

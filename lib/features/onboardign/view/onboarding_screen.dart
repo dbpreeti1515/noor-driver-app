@@ -129,6 +129,7 @@ class OnboardingInfo extends StatelessWidget {
           fontSize: width * 0.039,
           color: AppColor.textGreyColor,
           fontWeight: FontWeight.w500,
+          maxLines: 4,
         ),
 
         SizedBox(height: height * 0.07),

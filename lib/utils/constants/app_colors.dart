@@ -13,6 +13,7 @@ class AppColor {
   static const Color primaryColor3 = Color(0xFF5AA0C1);
   static const Color textGreyColor3 = Color(0xFF4B5563);
   static const Color textFieldColor4 = Color(0xFFE0E0E0);
+  static const Color chatContainer = Color(0xFFF2F2F2);
 
   //Prashant
   static Color borderColor = Color(0XFFB1B1B1);
@@ -46,4 +47,7 @@ class AppColor {
   static const Color naturalBlack = Color(0xF01C2229);
   static const Color naturalGrey = Color(0xF097999D);
   static const Color sheltenGrey = Color(0xF0606060);
+  static const Color chatTime = Color(0xF08E8E8E);
+  static const Color chatSenderTimes = Color(0xF0F5F7FD);
+  static const Color transBlack = Color(0xF01A0505);
 }

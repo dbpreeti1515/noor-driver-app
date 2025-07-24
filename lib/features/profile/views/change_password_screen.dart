@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/profile/controller/change_password_controller.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
+import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -201,6 +202,7 @@ class ChangePasswordScreen extends StatelessWidget {
               //   // Submit the form
               // }
               // controller.updateProfile(context);
+              showSuccessSnackbar(context, "Password changed successfully !");
               context.pop();
             },
             height: height * 0.06,

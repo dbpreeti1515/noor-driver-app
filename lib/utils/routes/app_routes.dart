@@ -7,6 +7,7 @@ import 'package:seer_app_driver_side/features/authentication/views/screens/forge
 import 'package:seer_app_driver_side/features/authentication/views/screens/forgot_pass_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/login_screen.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_detail_screen.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_map_screen.dart';
 import 'package:seer_app_driver_side/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app_driver_side/features/chatting/views/screens/chat_details_screen.dart';
 import 'package:seer_app_driver_side/features/onboardign/view/onboarding_screen.dart';
@@ -171,6 +172,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, BookingDetailScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.bookingMapDetail,
+        path: AppRoutes.bookingMapDetail,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, BookingMapScreen()),
       ),
       // GoRoute(
       //   name: RouteConstants.otpVerification,

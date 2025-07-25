@@ -5,7 +5,7 @@ import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 
 class DeliveryPointCard extends StatelessWidget {
-  final String heading;
+  final String? heading;
   final String label;
   final String address;
   final String nameTitle;
@@ -17,10 +17,11 @@ class DeliveryPointCard extends StatelessWidget {
   final String timeTitle;
   final String time;
   final String svgIconPath;
+  final bool isSelected;
 
   const DeliveryPointCard({
     super.key,
-    required this.heading,
+    this.heading,
     required this.label,
     required this.address,
     required this.nameTitle,
@@ -32,6 +33,7 @@ class DeliveryPointCard extends StatelessWidget {
     required this.timeTitle,
     required this.time,
     required this.svgIconPath,
+    this.isSelected = false,
   });
 
   @override
@@ -46,7 +48,10 @@ class DeliveryPointCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(mq.width * 0.035),
         border: Border.all(
           width: mq.width * 0.005,
-          color: AppColor.black.withAlpha((.08 * 255).round()),
+          color:
+              isSelected
+                  ? AppColor.greenText
+                  : AppColor.black.withAlpha((.08 * 255).round()),
         ),
       ),
       child: Center(
@@ -54,12 +59,14 @@ class DeliveryPointCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            MyMontserratText(
-              text: heading,
-              fontSize: mq.width * 0.033,
-              fontWeight: FontWeight.w600,
-              color: AppColor.shelterBlack,
-            ),
+            heading != null
+                ? MyMontserratText(
+                  text: heading ?? '',
+                  fontSize: mq.width * 0.033,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.shelterBlack,
+                )
+                : SizedBox.shrink(),
             SizedBox(height: mq.height * 0.01),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

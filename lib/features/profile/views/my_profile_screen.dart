@@ -39,7 +39,7 @@ class MyProfileScreen extends StatelessWidget {
                   Obx(
                     () => CircleAvatar(
                       radius: 50,
-                      backgroundColor: Colors.grey.shade200,
+                      backgroundColor: AppColor.profileBlack,
                       backgroundImage:
                           controller.pickedImage.value != null
                               ? FileImage(controller.pickedImage.value!)

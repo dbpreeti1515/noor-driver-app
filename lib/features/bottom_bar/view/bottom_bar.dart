@@ -21,42 +21,81 @@ class BottomBarScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context).size;
+
     return Obx(
       () => Scaffold(
         body: pages[controller.selectedIndex.value],
-        bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: AppColor.greenText,
-          unselectedItemColor: Colors.grey,
-          currentIndex: controller.selectedIndex.value,
-          onTap: controller.changeIndex,
-          items: [
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 0
-                    ? AppSvg.greenDelivery
-                    : AppSvg.blackDelivery,
-              ),
-              label: 'Bookings',
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(mq.width * 0.05),
+              topRight: Radius.circular(mq.width * 0.05),
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 1
-                    ? AppSvg.greenChat
-                    : AppSvg.blackChat,
+
+            boxShadow: [
+              BoxShadow(
+                color: AppColor.black.withAlpha((0.15 * 255).round()),
+                blurRadius: mq.width * 0.05,
+                offset: Offset(0, 5),
               ),
-              label: 'Chat',
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(mq.width * 0.05),
+              topRight: Radius.circular(mq.width * 0.05),
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 2
-                    ? AppSvg.greenProfile
-                    : AppSvg.blackProfile,
+            child: Container(
+              decoration: BoxDecoration(color: AppColor.white),
+              padding: EdgeInsets.symmetric(
+                horizontal: mq.width * 0.05,
+                vertical: mq.width * 0.015,
               ),
-              label: 'Profile',
+              child: Theme(
+                data: Theme.of(context).copyWith(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
+                ),
+                child: BottomNavigationBar(
+                  elevation: 0,
+                  backgroundColor: Colors.transparent,
+                  type: BottomNavigationBarType.fixed,
+                  selectedItemColor: AppColor.greenText,
+                  unselectedItemColor: Colors.grey,
+                  currentIndex: controller.selectedIndex.value,
+                  onTap: controller.changeIndex,
+                  items: [
+                    BottomNavigationBarItem(
+                      icon: SvgPicture.asset(
+                        controller.selectedIndex.value == 0
+                            ? AppSvg.greenDelivery
+                            : AppSvg.blackDelivery,
+                      ),
+                      label: 'Bookings',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: SvgPicture.asset(
+                        controller.selectedIndex.value == 1
+                            ? AppSvg.greenChat
+                            : AppSvg.blackChat,
+                      ),
+                      label: 'Chat',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: SvgPicture.asset(
+                        controller.selectedIndex.value == 2
+                            ? AppSvg.greenProfile
+                            : AppSvg.blackProfile,
+                      ),
+                      label: 'Profile',
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

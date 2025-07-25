@@ -50,4 +50,5 @@ class AppColor {
   static const Color chatTime = Color(0xF08E8E8E);
   static const Color chatSenderTimes = Color(0xF0F5F7FD);
   static const Color transBlack = Color(0xF01A0505);
+  static const Color profileBlack = Color(0xF0F5F5F5);
 }

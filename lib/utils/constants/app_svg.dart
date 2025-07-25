@@ -106,4 +106,5 @@ class AppSvg {
   static const String blackProfile = 'assets/svgs/black_profile.svg';
   static const String greenProfile = 'assets/svgs/green_profile.svg';
   static const String location2 = 'assets/svgs/location_2.svg';
+  static const String snackBarIcon = 'assets/svgs/snackbar_icon.svg';
 }

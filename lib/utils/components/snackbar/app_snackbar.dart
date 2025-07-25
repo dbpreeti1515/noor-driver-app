@@ -1,50 +1,75 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
+import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 
 void showSuccessSnackbar(BuildContext context, String message) {
   final mq = MediaQuery.of(context).size;
 
-  final snackBar = SnackBar(
-    backgroundColor: Colors.transparent,
-    elevation: 0,
-    behavior: SnackBarBehavior.floating,
-    content: Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: mq.width * 0.04,
-        vertical: mq.width * 0.035,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(mq.width * 0.025),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: mq.width * 0.09,
-            height: mq.width * 0.09,
-            decoration: BoxDecoration(
-              color: Colors.green,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(Icons.check, color: Colors.white, size: 20),
-          ),
-          SizedBox(width: mq.width * 0.035),
-          Expanded(
-            child: Text(
-              message,
-              style: TextStyle(
-                color: Colors.black,
-                fontSize: mq.width * 0.038,
-                fontWeight: FontWeight.w500,
+  final overlay = Overlay.of(context);
+  final overlayEntry = OverlayEntry(
+    builder:
+        (context) => Positioned(
+          top: mq.height * 0.1,
+          left: mq.width * 0.05,
+          right: mq.width * 0.05,
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              height: mq.width * 0.14,
+              decoration: BoxDecoration(
+                color: AppColor.textfieldColor2,
+                borderRadius: BorderRadius.circular(mq.width * 0.025),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 8,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: mq.width * 0.025,
+                    decoration: BoxDecoration(
+                      color: AppColor.greenText,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(mq.width * 0.025),
+                        bottomLeft: Radius.circular(mq.width * 0.025),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: mq.width * 0.025),
+                  Container(
+                    width: mq.width * 0.05,
+                    height: mq.width * 0.05,
+                    decoration: BoxDecoration(shape: BoxShape.circle),
+                    child: SvgPicture.asset(AppSvg.snackBarIcon),
+                  ),
+                  SizedBox(width: mq.width * 0.035),
+                  Expanded(
+                    child: MyMontserratText(
+                      text: message,
+                      fontSize: mq.width * 0.037,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.black,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-        ],
-      ),
-    ),
-    duration: const Duration(seconds: 2),
+        ),
   );
 
-  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  // Insert the overlay
+  overlay.insert(overlayEntry);
+
+  // Auto remove after 3 seconds
+  Future.delayed(const Duration(seconds: 3)).then((_) => overlayEntry.remove());
 }
 
 

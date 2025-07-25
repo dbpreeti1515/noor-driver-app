@@ -84,7 +84,9 @@ class BookingDetailScreen extends StatelessWidget {
             vertical: mq.width * 0.1,
           ),
           child: ReusableButton(
-            onTap: () {},
+            onTap: () {
+              context.pushNamed(RouteConstants.bookingMapDetail);
+            },
             text: 'Start Trip',
             backgroundColor: AppColor.greenText,
             textColor: AppColor.white,

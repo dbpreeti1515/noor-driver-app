@@ -1,0 +1,460 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:seer_app_driver_side/features/booking_section/controllers/booking_bottom_sheet_controller.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/widgets/delivery_point_card.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/widgets/trip_container.dart';
+import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
+import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
+import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/constants/app_images.dart';
+import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
+import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/utils/validators/validators.dart';
+
+class BookingBottomSheet extends StatelessWidget {
+  final BookingBottomSheetController controller = Get.put(
+    BookingBottomSheetController(),
+  );
+
+  final images = <File>[].obs;
+
+  BookingBottomSheet({super.key});
+
+  Future<void> pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) images.add(File(pickedFile.path));
+  }
+
+  void removeImage(int index) => images.removeAt(index);
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      switch (controller.stage.value) {
+        case BookingStage.arrivedAtPickup:
+          return _buildArrivedCard(
+            context,
+            'Pick Up',
+            'Arrived at Pickup Location',
+            AppSvg.pickUp,
+            "Cameron Williamson",
+            "1231231234",
+          );
+        case BookingStage.pickupDocsAttached:
+          return _buildUploadCard(
+            context,
+            'Attach Pickup Documents',
+            "Cameron Williamson",
+            "1231231234",
+          );
+        case BookingStage.verifyPickUpOtp:
+          return _buildOtpCard(
+            context,
+            'Please enter the 4 digit OTP sent to the sender’s mobile number',
+          );
+        case BookingStage.selectDropDetail:
+          return _buildSelectDropDetail(context);
+        case BookingStage.arrivedAtDrop:
+          return _buildArrivedCard(
+            context,
+            'Drop Off',
+            'Arrived at Delivery Location',
+            AppSvg.dropOff,
+            "Abdulla Noor",
+            "9876543210",
+          );
+        case BookingStage.dropDocsAttached:
+          return _buildUploadCard(
+            context,
+            'Attach Delivery Documents',
+            "Abdulla Noor",
+            "9876543210",
+          );
+        case BookingStage.verifyDropOtp:
+          return _buildOtpCard(
+            context,
+            'Enter 4 digit OTP sent to receiver’s number',
+          );
+        case BookingStage.tripCompleted:
+          return _buildTripCompleted(context);
+      }
+    });
+  }
+
+  Widget _buildArrivedCard(
+    BuildContext context,
+    String label,
+    String buttonText,
+    String icon,
+    String name,
+    String number,
+  ) {
+    var mq = MediaQuery.of(context).size;
+    return _baseContainer(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CustumerCard(
+            imageUrl: AppImages.profileDummy,
+            name: name,
+            number: number,
+            trailingIcon: false,
+          ),
+          SizedBox(height: mq.height * .02),
+          Row(
+            children: [
+              SvgPicture.asset(icon, width: mq.width * 0.11),
+              SizedBox(width: mq.width * 0.025),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MyMontserratText(
+                      text: label,
+                      fontSize: mq.width * 0.033,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.shelterBlack,
+                    ),
+                    SizedBox(height: mq.width * 0.01),
+                    MyMontserratText(
+                      text: '4517 Washington Ave. Manchester, Kentucky 39495',
+                      color: AppColor.grey,
+                      fontWeight: FontWeight.w500,
+                      maxLines: 1,
+                      fontSize: mq.width * 0.027,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: mq.height * .04),
+          ReusableButton(
+            onTap: controller.nextStage,
+            text: buttonText,
+            backgroundColor: AppColor.greenText,
+            textColor: AppColor.white,
+          ),
+          SizedBox(height: mq.height * 0.035),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUploadCard(
+    BuildContext context,
+    String buttonText,
+    String name,
+    String number,
+  ) {
+    var mq = MediaQuery.of(context).size;
+    return _baseContainer(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CustumerCard(
+            imageUrl: AppImages.profileDummy,
+            name: name,
+            number: number,
+            trailingIcon: false,
+          ),
+          SizedBox(height: mq.width * .02),
+          Obx(
+            () =>
+                images.isEmpty
+                    ? GestureDetector(
+                      onTap: pickImage,
+                      child: _addImagePlaceholder(mq),
+                    )
+                    : Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        ...List.generate(
+                          images.length,
+                          (index) => _imageWithRemove(
+                            images[index],
+                            index,
+                            removeImage,
+                            mq,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: pickImage,
+                          child: _addImagePlaceholder(mq),
+                        ),
+                      ],
+                    ),
+          ),
+          SizedBox(height: mq.height * .04),
+          ReusableButton(
+            onTap: controller.nextStage,
+            text: buttonText,
+            backgroundColor: AppColor.greenText,
+            textColor: AppColor.white,
+          ),
+          SizedBox(height: mq.height * 0.035),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOtpCard(BuildContext context, String instruction) {
+    var mq = MediaQuery.of(context).size;
+    return _baseContainer(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MyMontserratText(
+            text: AppStrings.otpVerification,
+            fontSize: mq.width * .055,
+            color: AppColor.greenText,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: mq.width * .01),
+          MyMontserratText(
+            text: instruction,
+            fontSize: mq.width * .037,
+            color: AppColor.black,
+            fontWeight: FontWeight.w500,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: mq.height * .04),
+          Obx(
+            () => PinCodeTextField(
+              appContext: context,
+              length: 4,
+              onChanged: (value) => controller.hasError.value = false,
+              keyboardType: TextInputType.number,
+              textStyle: TextStyle(
+                color: AppColor.textBlackColor,
+                fontSize: mq.width * 0.047,
+                fontWeight: FontWeight.w600,
+              ),
+              pinTheme: PinTheme(
+                shape: PinCodeFieldShape.box,
+                borderRadius: BorderRadius.circular(mq.width * 0.02),
+                fieldHeight: mq.width * 0.12,
+                fieldWidth: mq.width * 0.12,
+                activeFillColor: AppColor.textfieldColor2,
+                inactiveFillColor: AppColor.textfieldColor2,
+                selectedFillColor: AppColor.textfieldColor2,
+                activeColor:
+                    controller.hasError.value
+                        ? Colors.red
+                        : AppColor.textfieldColor,
+                inactiveColor:
+                    controller.hasError.value
+                        ? Colors.red
+                        : AppColor.textfieldColor,
+                selectedColor:
+                    controller.hasError.value
+                        ? Colors.red
+                        : AppColor.textfieldColor,
+              ),
+              cursorColor: AppColor.textBlackColor,
+              enableActiveFill: true,
+              animationType: AnimationType.fade,
+              validator: Validator.validateOtp,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            ),
+          ),
+          SizedBox(height: mq.height * .04),
+          ReusableButton2(
+            onTap: controller.nextStage,
+            text: 'Verify OTP',
+            textColor: AppColor.white,
+            isEnable: true,
+          ),
+          SizedBox(height: mq.height * 0.035),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSelectDropDetail(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
+    return _baseContainer(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MyMontserratText(
+            text: 'Select a Delivery Address',
+            fontSize: mq.width * .037,
+            color: AppColor.greenText,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: mq.width * .01),
+          MyMontserratText(
+            text:
+                'Select an address from below to start delivering on that address.',
+            fontSize: mq.width * .032,
+            color: AppColor.black,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            fontWeight: FontWeight.w500,
+          ),
+          SizedBox(height: mq.height * .04),
+          Obx(
+            () => Column(
+              children: List.generate(controller.remainingDropPoints.length, (
+                index,
+              ) {
+                final drop = controller.remainingDropPoints[index];
+                return Padding(
+                  padding: EdgeInsets.only(bottom: mq.height * .01),
+                  child: GestureDetector(
+                    onTap: () => controller.selectDrop(index),
+                    child: DeliveryPointCard(
+                      label: "Drop-Off",
+                      address: drop.address,
+                      nameTitle: "Receiver Name",
+                      name: drop.name,
+                      dateTitle: "Drop-Off Date",
+                      date: drop.date,
+                      phoneTitle: "Phone Number",
+                      phoneNumber: drop.phone,
+                      timeTitle: "Drop-Off Time",
+                      time: drop.time,
+                      svgIconPath: AppSvg.dropOff,
+                      isSelected: controller.selectedDropIndex.value == index,
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+          SizedBox(height: mq.height * .04),
+          Obx(
+            () => ReusableButton2(
+              onTap: controller.nextStage,
+              text: 'Select and Start Delivery',
+              textColor: AppColor.white,
+              isEnable: controller.isDropSelected.value,
+            ),
+          ),
+          SizedBox(height: mq.height * 0.035),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTripCompleted(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
+    return _baseContainer(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: mq.width * .095,
+            height: mq.width * .095,
+            child: SvgPicture.asset(AppSvg.snackBarIcon, fit: BoxFit.cover),
+          ),
+          SizedBox(height: mq.height * 0.02),
+          MyMontserratText(
+            text: 'Trip Completed Successfully!',
+            fontSize: mq.width * .046,
+            color: AppColor.greenText,
+            fontWeight: FontWeight.bold,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: mq.width * 0.01),
+          MyMontserratText(
+            text:
+                'Your effort is greatly appreciated! The cargo has reached its destination.',
+            fontSize: mq.width * .032,
+            color: AppColor.sheltenGrey,
+            fontWeight: FontWeight.w400,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+          ),
+          SizedBox(height: mq.height * 0.03),
+          ReusableButton2(
+            width: mq.width * .85,
+            onTap: () {
+              context.go(AppRoutes.bottomBar);
+            },
+            text: 'Go to Bookings',
+            textColor: AppColor.white,
+            isEnable: true,
+          ),
+          SizedBox(height: mq.height * 0.035),
+        ],
+      ),
+    );
+  }
+
+  Widget _baseContainer(Widget child) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+      ),
+      child: child,
+    );
+  }
+
+  Widget _addImagePlaceholder(Size mq) {
+    return Container(
+      width: mq.width * 0.25,
+      height: mq.width * 0.25,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.grey.shade400),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: SvgPicture.asset(AppSvg.addIcon, fit: BoxFit.scaleDown),
+    );
+  }
+
+  Widget _imageWithRemove(
+    File image,
+    int index,
+    Function(int) onRemove,
+    Size mq,
+  ) {
+    return Stack(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(mq.width * .04),
+          child: Image.file(
+            image,
+            width: mq.width * 0.25,
+            height: mq.width * 0.25,
+            fit: BoxFit.cover,
+          ),
+        ),
+        Positioned(
+          top: mq.width * .001,
+          right: mq.width * .001,
+          child: GestureDetector(
+            onTap: () => onRemove(index),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColor.black.withAlpha((.5 * 255).round()),
+                shape: BoxShape.circle,
+              ),
+              padding: const EdgeInsets.all(4),
+              child: Icon(
+                Icons.close,
+                size: mq.width * .05,
+                color: AppColor.white,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

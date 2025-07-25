@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:seer_app_driver_side/features/booking_section/controllers/booking_map_screen_controller.dart';
 import 'package:seer_app_driver_side/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/routes/app_routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   Get.put(BottomBarController());
-
+  Get.put(BookingMapScreenController());
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],

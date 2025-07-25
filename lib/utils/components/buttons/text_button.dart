@@ -78,11 +78,11 @@ class ReusableButton extends StatelessWidget {
 
 class ReusableButton2 extends StatelessWidget {
   final Function()? onTap;
-  final double height;
-  final double width;
+  final double? height;
+  final double? width;
   final String text;
   final Color textColor;
-  final double borderRadius;
+  final double? borderRadius;
   final TextStyle? textStyle;
   final bool isEnable;
   final Widget? iconImage;
@@ -91,11 +91,11 @@ class ReusableButton2 extends StatelessWidget {
   const ReusableButton2({
     super.key,
     required this.onTap,
-    required this.height,
-    required this.width,
+    this.height,
+    this.width,
     required this.text,
     required this.textColor,
-    this.borderRadius = 50.0,
+    this.borderRadius,
     this.textStyle,
     required this.isEnable,
     this.iconImage,
@@ -110,11 +110,11 @@ class ReusableButton2 extends StatelessWidget {
       onTap: isEnable ? onTap : null,
       child: Container(
         alignment: Alignment.center,
-        height: height,
-        width: width,
+        height: height ?? mq.width * .11,
+        width: width ?? mq.width * .9,
         decoration: BoxDecoration(
           color: isEnable ? AppColor.greenText : AppColor.textfieldColor,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(borderRadius ?? mq.width * .018),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

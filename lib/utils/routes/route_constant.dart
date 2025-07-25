@@ -25,6 +25,7 @@ class RouteConstants {
   static const String accountVerification = 'account_verification_screen';
   static const String chatDetail = 'chat_detail_screen';
   static const String bookingDetailScreen = 'booking_detail_screen';
+  static const String bookingMapDetail = 'booking_map_detail_screen';
 }
 
 class AppRoutes {
@@ -56,4 +57,5 @@ class AppRoutes {
   static const String accountVerification = '/account_verification_screen';
   static const String chatDetail = '/chat_detail_screen';
   static const String bookingDetailScreen = '/booking_detail_screen';
+  static const String bookingMapDetail = '/booking_map_detail_screen';
 }

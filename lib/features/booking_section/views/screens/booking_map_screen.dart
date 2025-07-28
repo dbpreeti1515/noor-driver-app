@@ -34,15 +34,20 @@ class BookingMapScreen extends StatelessWidget {
         return Stack(
           children: [
             GoogleMap(
-              onMapCreated: (googleMapController) {
-                print('Map created');
-                controller.onMapCreated(googleMapController);
+              onMapCreated: (GoogleMapController gController) {
+                controller.onMapCreated(gController);
+                controller.drawRouteBetweenPoints(
+                  const LatLng(46.5, -119.5),
+                  const LatLng(47.5, -117.48),
+                );
               },
               initialCameraPosition: controller.initialPosition,
-              mapType: MapType.terrain,
+              markers: controller.markers.toSet(),
+              polylines: controller.polylines.toSet(),
               myLocationEnabled: true,
+              myLocationButtonEnabled: true,
               zoomControlsEnabled: false,
-              compassEnabled: false,
+              mapType: MapType.normal,
             ),
             Align(
               alignment: Alignment.bottomCenter,

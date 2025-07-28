@@ -177,7 +177,7 @@ class LoginScreen extends StatelessWidget {
         child: ReusableButton(
           borderRadius: 10.0,
           onTap: () {
-            context.pushNamed(RouteConstants.enableLocation);
+            context.go(AppRoutes.enableLocation);
           },
           height: height * 0.05,
           width: width,

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -34,9 +35,11 @@ class BookingBottomSheetController extends GetxController {
   RxBool hasError = false.obs;
   TextEditingController otpController = TextEditingController();
 
-  RxInt selectedDropIndex = (-1).obs;
-  RxBool isDropSelected = false.obs;
+  // Document/image lists
+  final pickUpImages = <File>[].obs;
+  final dropOffImages = <File>[].obs;
 
+  // Drop address tracking
   final RxList<DropPoint> remainingDropPoints =
       <DropPoint>[
         DropPoint(
@@ -55,14 +58,20 @@ class BookingBottomSheetController extends GetxController {
         ),
       ].obs;
 
+  RxInt selectedDropIndex = (-1).obs;
+  RxBool isDropSelected = false.obs;
   DropPoint? currentDropPoint;
 
+  /// Selects a drop point for current delivery flow
   void selectDrop(int index) {
+    if (index < 0 || index >= remainingDropPoints.length) return;
+
     selectedDropIndex.value = index;
-    isDropSelected.value = true;
     currentDropPoint = remainingDropPoints[index];
+    isDropSelected.value = true;
   }
 
+  /// Advances to the next stage in the booking flow
   void nextStage() {
     switch (stage.value) {
       case BookingStage.arrivedAtPickup:
@@ -78,7 +87,7 @@ class BookingBottomSheetController extends GetxController {
         break;
 
       case BookingStage.selectDropDetail:
-        if (selectedDropIndex.value != -1) {
+        if (isDropSelected.value && selectedDropIndex.value != -1) {
           stage.value = BookingStage.arrivedAtDrop;
         }
         break;
@@ -92,24 +101,32 @@ class BookingBottomSheetController extends GetxController {
         break;
 
       case BookingStage.verifyDropOtp:
-        // Remove the current drop point from the remaining list
-        if (selectedDropIndex.value >= 0 &&
-            selectedDropIndex.value < remainingDropPoints.length) {
-          remainingDropPoints.removeAt(selectedDropIndex.value);
-        }
-        selectedDropIndex.value = -1;
-        isDropSelected.value = false;
-        currentDropPoint = null;
-
-        if (remainingDropPoints.isNotEmpty) {
-          stage.value = BookingStage.selectDropDetail;
-        } else {
-          stage.value = BookingStage.tripCompleted;
-        }
+        _handleDropCompletion();
         break;
 
       case BookingStage.tripCompleted:
         break;
+    }
+  }
+
+  /// Handles completion of a drop point
+  void _handleDropCompletion() {
+    // Remove the completed drop
+    if (selectedDropIndex.value >= 0 &&
+        selectedDropIndex.value < remainingDropPoints.length) {
+      remainingDropPoints.removeAt(selectedDropIndex.value);
+    }
+
+    // Reset states
+    selectedDropIndex.value = -1;
+    isDropSelected.value = false;
+    currentDropPoint = null;
+    dropOffImages.clear(); // reset images for next drop if needed
+
+    if (remainingDropPoints.isNotEmpty) {
+      stage.value = BookingStage.selectDropDetail;
+    } else {
+      stage.value = BookingStage.tripCompleted;
     }
   }
 

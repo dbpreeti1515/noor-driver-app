@@ -22,18 +22,20 @@ class BookingBottomSheet extends StatelessWidget {
     BookingBottomSheetController(),
   );
 
-  final images = <File>[].obs;
+  // final images = <File>[].obs;
 
   BookingBottomSheet({super.key});
 
-  Future<void> pickImage() async {
+  Future<void> pickImage(List<File> targetList) async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) images.add(File(pickedFile.path));
+    if (pickedFile != null) targetList.add(File(pickedFile.path));
   }
 
-  void removeImage(int index) => images.removeAt(index);
+  void removeImage(List<File> targetList, int index) =>
+      targetList.removeAt(index);
 
+  @override
   @override
   Widget build(BuildContext context) {
     return Obx(() {
@@ -44,44 +46,59 @@ class BookingBottomSheet extends StatelessWidget {
             'Pick Up',
             'Arrived at Pickup Location',
             AppSvg.pickUp,
-            "Cameron Williamson",
+            "Cameron Williamson", // You can replace with dynamic sender data if needed
             "1231231234",
           );
+
         case BookingStage.pickupDocsAttached:
           return _buildUploadCard(
             context,
-            'Attach Pickup Documents',
-            "Cameron Williamson",
-            "1231231234",
+            'Attach Delivery Documents',
+            "Abdulla Noor", // Optional: replace with sender name if needed
+            "9876543210",
+            controller.pickUpImages,
           );
+
         case BookingStage.verifyPickUpOtp:
           return _buildOtpCard(
             context,
             'Please enter the 4 digit OTP sent to the sender’s mobile number',
           );
+
         case BookingStage.selectDropDetail:
           return _buildSelectDropDetail(context);
+
         case BookingStage.arrivedAtDrop:
+          final drop = controller.currentDropPoint;
+          if (drop == null) {
+            return const SizedBox();
+          }
           return _buildArrivedCard(
             context,
             'Drop Off',
             'Arrived at Delivery Location',
             AppSvg.dropOff,
-            "Abdulla Noor",
-            "9876543210",
+            drop.name,
+            drop.phone,
           );
+
         case BookingStage.dropDocsAttached:
+          final drop = controller.currentDropPoint;
+          if (drop == null) return const SizedBox();
           return _buildUploadCard(
             context,
             'Attach Delivery Documents',
-            "Abdulla Noor",
-            "9876543210",
+            drop.name,
+            drop.phone,
+            controller.dropOffImages,
           );
+
         case BookingStage.verifyDropOtp:
           return _buildOtpCard(
             context,
             'Enter 4 digit OTP sent to receiver’s number',
           );
+
         case BookingStage.tripCompleted:
           return _buildTripCompleted(context);
       }
@@ -154,56 +171,65 @@ class BookingBottomSheet extends StatelessWidget {
     String buttonText,
     String name,
     String number,
+    List<File> targetList,
   ) {
-    var mq = MediaQuery.of(context).size;
+    final mq = MediaQuery.of(context).size;
+
     return _baseContainer(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CustumerCard(
-            imageUrl: AppImages.profileDummy,
-            name: name,
-            number: number,
-            trailingIcon: false,
-          ),
-          SizedBox(height: mq.width * .02),
-          Obx(
-            () =>
-                images.isEmpty
-                    ? GestureDetector(
-                      onTap: pickImage,
-                      child: _addImagePlaceholder(mq),
-                    )
-                    : Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: [
-                        ...List.generate(
-                          images.length,
-                          (index) => _imageWithRemove(
-                            images[index],
-                            index,
-                            removeImage,
-                            mq,
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: pickImage,
+      ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: mq.height * 0.85, // Prevent infinite height
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustumerCard(
+                imageUrl: AppImages.profileDummy,
+                name: name,
+                number: number,
+                trailingIcon: false,
+              ),
+              SizedBox(height: mq.width * .02),
+              Obx(
+                () =>
+                    targetList.isEmpty
+                        ? GestureDetector(
+                          onTap: () => pickImage(targetList),
                           child: _addImagePlaceholder(mq),
+                        )
+                        : Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          children: [
+                            ...List.generate(
+                              targetList.length,
+                              (index) => _imageWithRemove(
+                                targetList[index],
+                                index,
+                                (i) => removeImage(targetList, i),
+                                mq,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => pickImage(targetList),
+                              child: _addImagePlaceholder(mq),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+              ),
+              SizedBox(height: mq.height * .04),
+              ReusableButton(
+                onTap: controller.nextStage,
+                text: buttonText,
+                backgroundColor: AppColor.greenText,
+                textColor: AppColor.white,
+              ),
+              SizedBox(height: mq.height * 0.035),
+            ],
           ),
-          SizedBox(height: mq.height * .04),
-          ReusableButton(
-            onTap: controller.nextStage,
-            text: buttonText,
-            backgroundColor: AppColor.greenText,
-            textColor: AppColor.white,
-          ),
-          SizedBox(height: mq.height * 0.035),
-        ],
+        ),
       ),
     );
   }

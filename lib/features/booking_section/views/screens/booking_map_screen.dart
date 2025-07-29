@@ -17,7 +17,7 @@ class BookingMapScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
       appBar: SimpleAppbar(
         title: 'Booking Detail',
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),

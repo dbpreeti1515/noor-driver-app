@@ -54,21 +54,21 @@ class LoginScreen extends StatelessWidget {
                       fit: BoxFit.contain,
                     ),
                     SizedBox(width: width * 0.05),
-                    // Column(
-                    //   children: [
-                    //     MyMontserratText(
-                    //       text: AppStrings.driver,
-                    //       fontSize: width * 0.046,
-                    //       fontWeight: FontWeight.w700,
-                    //       color: AppColor.greenText,
-                    //     ),
-                    //     SvgPicture.asset(
-                    //       AppSvg.driverLogo,
-                    //       height: width * 0.08,
-                    //       width: width * 0.14,
-                    //     ),
-                    //   ],
-                    // ),
+                    Column(
+                      children: [
+                        MyMontserratText(
+                          text: AppStrings.driver,
+                          fontSize: width * 0.046,
+                          fontWeight: FontWeight.w700,
+                          color: AppColor.greenText,
+                        ),
+                        SvgPicture.asset(
+                          AppSvg.driverLogo,
+                          height: width * 0.08,
+                          width: width * 0.14,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
                 SizedBox(height: height * 0.03),
@@ -89,7 +89,6 @@ class LoginScreen extends StatelessWidget {
                   labalText: AppStrings.email,
                   controller: controller.emailController,
                   hintText: "Enter email",
-                  keyboardType: TextInputType.phone,
                   borderRadius: width * .03,
                   prefixIcon: Padding(
                     padding: EdgeInsets.symmetric(
@@ -169,67 +168,69 @@ class LoginScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.05,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.05,
+            vertical: height * 0.05,
+          ),
+          child: ReusableButton(
+            borderRadius: 10.0,
+            onTap: () {
+              context.go(AppRoutes.enableLocation);
+            },
+            height: height * 0.05,
+            width: width,
+            text: AppStrings.login,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ),
+          // child: Column(
+          //   mainAxisSize: MainAxisSize.min,
+          //   children: [
+          //     ReusableButton(
+          //       borderRadius: 10.0,
+          //       onTap: () {
+          //         // if (_formKey.currentState!.validate()) {
+          //         //   context.pushNamed(RouteConstants.otpVerification);
+          //         // }
+          //         context.pushNamed(RouteConstants.enableLocation);
+          //       },
+          //       height: height * 0.05,
+          //       width: width,
+          //       text: AppStrings.login,
+          //       backgroundColor: AppColor.primaryColor2,
+          //       textColor: AppColor.primaryColor1,
+          //     ),
+          //     SizedBox(height: height * 0.015),
+          //     Center(
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.center,
+          //         children: [
+          //           MyMontserratText(
+          //             text: AppStrings.dontHaveAccount,
+          //             fontSize: width * 0.04,
+          //             fontWeight: FontWeight.w500,
+          //             color: AppColor.textBlackColor,
+          //           ),
+          //           GestureDetector(
+          //             onTap: () {
+          //               context.pushNamed(RouteConstants.signup);
+          //               print("------------------Login page------------");
+          //             },
+          //             child: MyMontserratText(
+          //               text: AppStrings.signup,
+          //               fontSize: width * 0.04,
+          //               fontWeight: FontWeight.w500,
+          //               color: AppColor.primaryColor2,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ),
-        child: ReusableButton(
-          borderRadius: 10.0,
-          onTap: () {
-            context.go(AppRoutes.enableLocation);
-          },
-          height: height * 0.05,
-          width: width,
-          text: AppStrings.login,
-          backgroundColor: AppColor.primaryColor2,
-          textColor: AppColor.primaryColor1,
-        ),
-        // child: Column(
-        //   mainAxisSize: MainAxisSize.min,
-        //   children: [
-        //     ReusableButton(
-        //       borderRadius: 10.0,
-        //       onTap: () {
-        //         // if (_formKey.currentState!.validate()) {
-        //         //   context.pushNamed(RouteConstants.otpVerification);
-        //         // }
-        //         context.pushNamed(RouteConstants.enableLocation);
-        //       },
-        //       height: height * 0.05,
-        //       width: width,
-        //       text: AppStrings.login,
-        //       backgroundColor: AppColor.primaryColor2,
-        //       textColor: AppColor.primaryColor1,
-        //     ),
-        //     SizedBox(height: height * 0.015),
-        //     Center(
-        //       child: Row(
-        //         mainAxisAlignment: MainAxisAlignment.center,
-        //         children: [
-        //           MyMontserratText(
-        //             text: AppStrings.dontHaveAccount,
-        //             fontSize: width * 0.04,
-        //             fontWeight: FontWeight.w500,
-        //             color: AppColor.textBlackColor,
-        //           ),
-        //           GestureDetector(
-        //             onTap: () {
-        //               context.pushNamed(RouteConstants.signup);
-        //               print("------------------Login page------------");
-        //             },
-        //             child: MyMontserratText(
-        //               text: AppStrings.signup,
-        //               fontSize: width * 0.04,
-        //               fontWeight: FontWeight.w500,
-        //               color: AppColor.primaryColor2,
-        //             ),
-        //           ),
-        //         ],
-        //       ),
-        //     ),
-        //   ],
-        // ),
       ),
     );
   }

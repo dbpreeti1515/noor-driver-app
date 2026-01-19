@@ -1,0 +1,498 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Urdu (`ur`).
+class AppLocalizationsUr extends AppLocalizations {
+  AppLocalizationsUr([String locale = 'ur']) : super(locale);
+
+  @override
+  String get appTitle => 'سیر ڈرائیور';
+
+  @override
+  String get noDataFound => 'کوئی ڈیٹا نہیں ملا!';
+
+  @override
+  String get somethingWentWrong => 'کچھ غلط ہو گیا ہے۔';
+
+  @override
+  String get myProfile => 'میرا پروفائل';
+
+  @override
+  String get enterYourName => 'اپنا نام درج کریں';
+
+  @override
+  String get enterYourPhoneNumber => 'اپنا فون نمبر درج کریں';
+
+  @override
+  String get enterYourEmail => 'اپنا ای میل درج کریں';
+
+  @override
+  String get enterYourPassword => 'اپنا پاس ورڈ درج کریں';
+
+  @override
+  String get createNewPassword => 'نیا پاس ورڈ بنائیں';
+
+  @override
+  String get enterYourConfirmPassword => 'اپنے تصدیقی پاس ورڈ کو درج کریں';
+
+  @override
+  String get writeYourMessageHere => 'اپنا پیغام یہاں لکھیں...';
+
+  @override
+  String get chat => 'چیٹ';
+
+  @override
+  String get bookingDetail => 'بکنگ کی تفصیل';
+
+  @override
+  String get bookings => 'بکنگز';
+
+  @override
+  String get locationPermissionNotGranted => 'مقام کی اجازت نہیں دی گئی';
+
+  @override
+  String get confirmPassword => 'پاس ورڈ کی تصدیق کریں';
+
+  @override
+  String get youAreHere => 'آپ یہاں ہیں';
+
+  @override
+  String get start => 'شروع کریں';
+
+  @override
+  String get end => 'ختم کریں';
+
+  @override
+  String get enterContactPhoneNumber => 'رابطہ فون نمبر درج کریں';
+
+  @override
+  String get enterEmail => 'ای میل درج کریں';
+
+  @override
+  String get profile => 'پروفائل';
+
+  @override
+  String get pickup => 'پک اپ';
+
+  @override
+  String get dropoff => 'ڈراپ آف';
+
+  @override
+  String get inputAccept500 => 'ان پٹ میں 500 حروف تک کی گنجائش ہونی چاہیے';
+
+  @override
+  String get haveAnyQuery => 'کیا آپ کا کوئی سوال ہے؟';
+
+  @override
+  String get scheduledTrips => 'شیڈول ٹرپس';
+
+  @override
+  String get completedTrips => 'مکمل شدہ ٹرپس';
+
+  @override
+  String get onboardingHeading1_1 => 'آسان اور محفوظ رجسٹریشن';
+
+  @override
+  String get onboardingHeading1_2 => 'سمارٹ ٹرپ مینجمنٹ';
+
+  @override
+  String get onboardingHeading1_3 => 'محفوظ اور تصدیق شدہ ترسیل';
+
+  @override
+  String get onboardingDesc1 =>
+      'فون یا ای میل کے ذریعے جلدی سے سائن اپ کریں، تعمیل کو یقینی بنانے کے لیے ابشر تصدیق کے ساتھ اپنا KYC مکمل کریں اور دوروں کے لیے منظوری حاصل کریں۔';
+
+  @override
+  String get onboardingDesc2 =>
+      'دستیاب دوروں کا جائزہ لیں، اپنی قیمت کی بولی لگائیں، اور ریئل ٹائم نیویگیشن اور اسٹیٹس اپ ڈیٹ کے ساتھ متعدد ڈراپ پوائنٹس کا انتظام کریں۔';
+
+  @override
+  String get onboardingDesc3 =>
+      'ٹرپس شروع کریں اور او ٹی پیز کے ساتھ محفوظ طریقے سے ڈیلیوری کی تصدیق کریں۔ ہر چیز کو شفاف رکھنے کے لیے پک اپ اور ڈیلیوری پر ثبوت کے لیے پارسل کی تصاویر حاصل کریں۔';
+
+  @override
+  String get getStarted => 'شروع کریں';
+
+  @override
+  String get next => 'اگلا';
+
+  @override
+  String get yes => 'جی ہاں';
+
+  @override
+  String get no => 'نہیں';
+
+  @override
+  String get q1Satisfied =>
+      'Q1: ایپ استعمال کرنے کے آپ کے مجموعی تجربے سے آپ کتنے مطمئن ہیں؟';
+
+  @override
+  String get q2ChatHelpful =>
+      'Q2: کیا آپ نے چیٹ کی خصوصیت کو مواصلات کے لیے مددگار پایا؟';
+
+  @override
+  String get q3AddedFeatures =>
+      'Q3: آپ مستقبل کی اپ ڈیٹس میں کون سی خصوصیات دیکھنا چاہیں گے؟';
+
+  @override
+  String get q4NavigateApp => 'Q4: ایپ کو نیویگیٹ کرنا کتنا آسان تھا؟';
+
+  @override
+  String get q5Comments => 'Q5: اضافی تبصرے یا تجاویز۔';
+
+  @override
+  String get changeLanguage => 'زبان تبدیل کریں';
+
+  @override
+  String get selectLanguage => 'زبان منتخب کریں';
+
+  @override
+  String get areYouSureChangeLanguage =>
+      'کیا آپ واقعی زبان تبدیل کرنا چاہتے ہیں؟';
+
+  @override
+  String get cancel => 'منسوخ کریں';
+
+  @override
+  String get driver => 'ڈرائیور';
+
+  @override
+  String get welcomeBack => 'خوش آمدید';
+
+  @override
+  String get signInToContinue => 'جاری رکھنے کے لیے سائن ان کریں';
+
+  @override
+  String get email => 'ای میل';
+
+  @override
+  String get password => 'پاس ورڈ';
+
+  @override
+  String get forgotpass => 'پاس ورڈ بھول گئے؟';
+
+  @override
+  String get login => 'لاگ ان کریں';
+
+  @override
+  String get dontHaveAccount => 'کیا آپ کا اکاؤنٹ نہیں ہے؟';
+
+  @override
+  String get signup => 'سائن اپ کریں';
+
+  @override
+  String get forgotYourPass => 'کیا آپ اپنا پاس ورڈ بھول گئے؟';
+
+  @override
+  String get forgetDescription =>
+      'فکر نہ کریں، اپنا رجسٹرڈ ای میل درج کریں تاکہ آپ کا پاس ورڈ دوبارہ ترتیب دیا جا سکے۔ ہم اگلے مراحل کے لیے آپ کے ای میل پر ایک OTP کوڈ بھیجیں گے۔';
+
+  @override
+  String get contactPhoneNumber => 'رابطہ فون نمبر';
+
+  @override
+  String get fullname => 'پورا نام';
+
+  @override
+  String get skip => 'چھوڑ دیں';
+
+  @override
+  String get otpVerification => 'OTP تصدیق';
+
+  @override
+  String get resendOtp => 'کوڈ دوبارہ بھیجیں';
+
+  @override
+  String get verifyOtp => 'OTP کی تصدیق کریں';
+
+  @override
+  String get saveDetails => 'تفصیلات محفوظ کریں';
+
+  @override
+  String get currentPassword => 'موجودہ پاس ورڈ';
+
+  @override
+  String get submit => 'جمع کرائیں';
+
+  @override
+  String get changePassword => 'پاس ورڈ تبدیل کریں';
+
+  @override
+  String get privacyPolicy => 'رازداری کی پالیسی';
+
+  @override
+  String get termsAndCondition => 'شرائط و ضوابط';
+
+  @override
+  String get notification => 'اطلاع';
+
+  @override
+  String get enableLocation => 'مقام فعال کریں';
+
+  @override
+  String get enableLocationDescription =>
+      'مقام فعال کرنے کے لیے، تاکہ ہم آپ کا مقام جان سکیں۔';
+
+  @override
+  String get editProfile => 'پروفائل ایڈٹ کریں';
+
+  @override
+  String get supportAndLegal => 'سپورٹ اور قانونی';
+
+  @override
+  String get setting => 'سیٹنگ';
+
+  @override
+  String get logout => 'لاگ آؤٹ';
+
+  @override
+  String get helpAndFeedback => 'مدد اور فیڈ بیک';
+
+  @override
+  String get okay => 'ٹھیک ہے';
+
+  @override
+  String get enable => 'فعال کریں';
+
+  @override
+  String get maybeLater => 'شاید بعد میں';
+
+  @override
+  String get createNewPasswordHint => 'نیا پاس ورڈ بنائیں';
+
+  @override
+  String get confirmPasswordHint => 'پاس ورڈ کی تصدیق کریں';
+
+  @override
+  String get resendCodeIn => 'آپ کوڈ دوبارہ بھیج سکتے ہیں ';
+
+  @override
+  String get seconds => ' سیکنڈ میں';
+
+  @override
+  String get createPassword => 'پاس ورڈ بنائیں';
+
+  @override
+  String get createPassDescription =>
+      'اپنے اکاؤنٹ کو محفوظ بنانے کے لیے ایک مضبوط پاس ورڈ بنائیں۔ کم از کم 8 حروف کا استعمال کریں، بشمول بڑے حروف، اعداد اور خصوصی علامات۔';
+
+  @override
+  String get passwordChangedSuccess => 'پاس ورڈ کامیابی سے تبدیل ہو گیا!';
+
+  @override
+  String get newPassword => 'نیا پاس ورڈ';
+
+  @override
+  String get getOtp => 'OTP حاصل کریں';
+
+  @override
+  String get forgotOtpVerification => 'بھولے ہوئے OTP کی تصدیق';
+
+  @override
+  String get forgotOtpDescription =>
+      'ہم نے آپ کے فون نمبر پر ون ٹائم پاس ورڈ (OTP) بھیجا ہے۔ براہ کرم اپنا پاس ورڈ دوبارہ ترتیب دینے کے لیے OTP درج کریں۔';
+
+  @override
+  String get accountVerification => 'اکاؤنٹ کی تصدیق';
+
+  @override
+  String get accountVerificationDescription =>
+      'آپ کا اکاؤنٹ فی الحال ہماری ٹیم کے زیر غور ہے۔ عمل مکمل ہونے پر آپ کو ایک اطلاع موصول ہوگی۔ براہ کرم اپ ڈیٹس کے لیے بعد میں چیک کریں۔';
+
+  @override
+  String get helpSupport => 'مدد اور سپورٹ';
+
+  @override
+  String get howCanWeHelpYou => 'ہم آپ کی کس طرح مدد کر سکتے ہیں؟';
+
+  @override
+  String get feedback => 'فیڈ بیک';
+
+  @override
+  String get alert => 'تبصرہ';
+
+  @override
+  String get language => 'زبان';
+
+  @override
+  String get logoutConfirm => 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟';
+
+  @override
+  String get allNotification => 'تمام اطلاعات';
+
+  @override
+  String get chatNotifications => 'چیٹ کی اطلاعات';
+
+  @override
+  String get chatNotificationsDesc => 'نیا پیغام آنے پر اطلاعات موصول کریں۔';
+
+  @override
+  String get startTrip => 'سفر شروع کریں';
+
+  @override
+  String get arrivedPickUp => 'پک اپ لوکیشن پر پہنچ گئے';
+
+  @override
+  String get attachDeliveryDocs => 'ڈیلیوری دستاویزات اٹیچ کریں';
+
+  @override
+  String get confirmLogout => 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟';
+
+  @override
+  String get pickUpOtpInstruction =>
+      'براہ کرم بھیجنے والے کے موبائل نمبر پر بھیجا گیا 4 ہندسوں کا OTP درج کریں';
+
+  @override
+  String get arrivedDropOff => 'ڈیلیوری لوکیشن پر پہنچ گئے';
+
+  @override
+  String get dropOffOtpInstruction =>
+      'وصول کنندہ کے نمبر پر بھیجا گیا 4 ہندسوں کا OTP درج کریں';
+
+  @override
+  String get selectDeliveryAddress => 'ڈیلیوری کا پتہ منتخب کریں';
+
+  @override
+  String get selectAddressDescription =>
+      'اس پتے پر ڈیلیوری شروع کرنے کے لیے نیچے سے ایک پتہ منتخب کریں۔';
+
+  @override
+  String get receiverName => 'وصول کنندہ کا نام';
+
+  @override
+  String get dropOffDate => 'ڈیلیوری کی تاریخ';
+
+  @override
+  String get phoneNumber => 'فون نمبر';
+
+  @override
+  String get dropOffTime => 'ڈیلیوری کا وقت';
+
+  @override
+  String get selectAndStartDelivery => 'منتخب کریں اور ڈیلیوری شروع کریں';
+
+  @override
+  String get tripCompletedSuccess => 'ٹرپ کامیابی سے مکمل ہو گیا!';
+
+  @override
+  String get tripCompletedDesc =>
+      'آپ کی کوشش کو سراہا جاتا ہے! کارگو اپنی منزل پر پہنچ گیا ہے۔';
+
+  @override
+  String get goToBookings => 'بکنگ پر جائیں';
+
+  @override
+  String get errUnexpected =>
+      'غیر متوقع غلطی ہوئی ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errEmailInUse =>
+      'ای میل ایڈریس پہلے ہی کسی دوسرے اکاؤنٹ کے زیر استعمال ہے۔';
+
+  @override
+  String get errInvalidEmail => 'ای میل ایڈریس غلط ہے۔';
+
+  @override
+  String get errWeakPassword => 'پاس ورڈ بہت کمزور ہے۔';
+
+  @override
+  String get errUserDisabled => 'اس صارف کو غیر فعال کر دیا گیا ہے۔';
+
+  @override
+  String get errUserNotFound => 'صارف نہیں ملا۔';
+
+  @override
+  String get errWrongPassword => 'غلط پاس ورڈ۔';
+
+  @override
+  String get errTooManyRequests =>
+      'بہت زیادہ درخواستیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInvalidRequest => 'غلط درخواست پیرامیٹر۔';
+
+  @override
+  String get vtrInvalidContact => 'رابطہ فون نمبر غلط ہے۔';
+
+  @override
+  String get errUnauthorized =>
+      'آپریشن کی اجازت نہیں ہے۔ براہ کرم سپورٹ سے رابطہ کریں۔';
+
+  @override
+  String get errTimeout =>
+      'درخواست کا وقت ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errSignInFailed =>
+      'لاگ ان ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errNoInternet => 'انٹرنیٹ کنکشن نہیں ہے۔';
+
+  @override
+  String get errInternalServer =>
+      'اندرونی سرور کی غلطی۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInvalidVerificationCode => 'تصدیقی کوڈ غلط ہے۔';
+
+  @override
+  String get errQuotaExceeded =>
+      'کوٹہ ختم ہو گیا ہے۔ براہ کرم سپورٹ سے رابطہ کریں۔';
+
+  @override
+  String get errCommunication => 'مواصلت کے دوران خرابی';
+
+  @override
+  String get errInvalidInput => 'غلط ان پٹ';
+
+  @override
+  String get writeUs => 'ہمیں لکھیں:';
+
+  @override
+  String get errUnexpectedFormat =>
+      'ایک غیر متوقع فارمیٹ کی خرابی پیش آگئی۔ براہ کرم اپنا ان پٹ چیک کریں۔';
+
+  @override
+  String get errInvalidEmailFormat =>
+      'ای میل ایڈریس کا فارمیٹ غلط ہے۔ براہ کرم ایک درست ای میل درج کریں۔';
+
+  @override
+  String get errInvalidPhoneFormat =>
+      'فراہم کردہ فون نمبر کا فارمیٹ غلط ہے۔ براہ کرم ایک درست نمبر درج کریں۔';
+
+  @override
+  String get errInvalidDateFormat =>
+      'تاریخ کا فارمیٹ غلط ہے۔ براہ کرم ایک درست تاریخ درج کریں۔';
+
+  @override
+  String get errInvalidUrlFormat =>
+      'URL فارمیٹ غلط ہے۔ براہ کرم ایک درست URL درج کریں۔';
+
+  @override
+  String get errInvalidCreditCardFormat =>
+      'کریڈٹ کارڈ کا فارمیٹ غلط ہے۔ براہ کرم ایک درست کریڈٹ کارڈ نمبر درج کریں۔';
+
+  @override
+  String get errInvalidNumericFormat =>
+      'ان پٹ ایک درست عددی فارمیٹ میں ہونا چاہیے۔';
+
+  @override
+  String get errPlatformInvalidArgument =>
+      'تصدیق کے طریقہ کار کو غلط دلیل فراہم کی گئی۔';
+
+  @override
+  String get errPlatformOperationNotAllowed =>
+      'آپ کے Firebase پروجیکٹ کے لیے سائن ان فراہم کنندہ غیر فعال ہے۔';
+
+  @override
+  String get errPlatformSessionExpired =>
+      'Firebase سیشن کوکی کی میعاد ختم ہو گئی ہے۔ براہ کرم دوبارہ سائن ان کریں۔';
+
+  @override
+  String get errPlatformUidExists =>
+      'فراہم کردہ صارف ID پہلے سے ہی کسی دوسرے صارف کے زیر استعمال ہے۔';
+}

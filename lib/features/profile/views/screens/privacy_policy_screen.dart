@@ -2,30 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
-class TermsAndConditionScreen extends StatelessWidget {
-  const TermsAndConditionScreen({super.key});
+class PrivacyPolicyScreen extends StatelessWidget {
+  const PrivacyPolicyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
-        title: AppStrings.termsAndCondition,
+        title: L10n.tr.privacyPolicy,
 
         leadingIcon: Icon(Icons.arrow_back),
       ),
+      backgroundColor: AppColor.primaryColor1,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.025),
+            SizedBox(height: height * 0.03),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: width * 0.06,
-                // vertical: height * 0.01,
+                vertical: height * 0.01,
               ),
               child: SingleChildScrollView(
                 child: Column(

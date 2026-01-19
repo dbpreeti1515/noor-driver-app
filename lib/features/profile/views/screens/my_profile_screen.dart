@@ -9,7 +9,7 @@ import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
@@ -26,7 +26,7 @@ class MyProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
-        title: 'My Profile',
+        title: L10n.tr.myProfile,
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(
@@ -90,7 +90,7 @@ class MyProfileScreen extends StatelessWidget {
                   SizedBox(height: height * 0.03),
                   MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: AppStrings.fullname,
+                    text: L10n.tr.fullname,
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
                     fontSize: width * 0.040,
@@ -101,18 +101,12 @@ class MyProfileScreen extends StatelessWidget {
                   // ),
                   CustomTextField(
                     controller: controller.nameController,
-                    hintText: "Enter your name",
+                    hintText: L10n.tr.enterYourName,
                     keyboardType: TextInputType.visiblePassword,
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.02,
-                        vertical: height * 0.02,
-                      ),
-                      child: SvgPicture.asset(
-                        AppSvg.profileLogo,
-                        height: height * 0.03,
-                        width: width * 0.01,
-                      ),
+                    prefixIcon: SvgPicture.asset(
+                      AppSvg.profileLogo,
+                      height: height * 0.03,
+                      width: width * 0.01,
                     ),
 
                     fillColor: Colors.white,
@@ -123,7 +117,7 @@ class MyProfileScreen extends StatelessWidget {
                   SizedBox(height: height * 0.001),
                   MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: AppStrings.contactPhoneNumber,
+                    text: L10n.tr.contactPhoneNumber,
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
                     fontSize: width * 0.040,
@@ -133,18 +127,12 @@ class MyProfileScreen extends StatelessWidget {
                   // ),
                   CustomTextField(
                     controller: controller.phoneController,
-                    hintText: "Enter your phone number",
+                    hintText: L10n.tr.enterYourPhoneNumber,
                     keyboardType: TextInputType.phone,
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.02,
-                        vertical: height * 0.02,
-                      ),
-                      child: SvgPicture.asset(
-                        AppSvg.lock,
-                        height: height * 0.03,
-                        width: width * 0.01,
-                      ),
+                    prefixIcon: SvgPicture.asset(
+                      AppSvg.lock,
+                      height: height * 0.03,
+                      width: width * 0.01,
                     ),
                     fillColor: Colors.white,
                     validator: Validator.validateContactNo,
@@ -152,25 +140,19 @@ class MyProfileScreen extends StatelessWidget {
                   SizedBox(height: height * 0.01),
                   MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: AppStrings.email,
+                    text: L10n.tr.email,
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
                     fontSize: width * 0.040,
                   ),
                   CustomTextField(
                     controller: controller.emailController,
-                    hintText: "Enter your email",
+                    hintText: L10n.tr.enterYourEmail,
                     keyboardType: TextInputType.emailAddress,
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.02,
-                        vertical: height * 0.02,
-                      ),
-                      child: SvgPicture.asset(
-                        AppSvg.emailIcon,
-                        height: height * 0.03,
-                        width: width * 0.01,
-                      ),
+                    prefixIcon: SvgPicture.asset(
+                      AppSvg.emailIcon,
+                      height: height * 0.03,
+                      width: width * 0.01,
                     ),
                     fillColor: Colors.white,
                     validator: Validator.validateEmail,
@@ -197,7 +179,7 @@ class MyProfileScreen extends StatelessWidget {
             },
             height: height * 0.06,
             width: width,
-            text: AppStrings.submit,
+            text: L10n.tr.submit,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,
           ),

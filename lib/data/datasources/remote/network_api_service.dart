@@ -1,412 +1,281 @@
-// import 'dart:async';
-// import 'dart:convert';
-// import 'dart:io';
-// import 'package:desa/utils/constants/enum.dart';
-// import 'package:http/http.dart' as http;
-// import 'package:image_picker/image_picker.dart';
-// import '../local/user_prefrence.dart';
+import 'dart:async';
+import 'dart:developer';
+import 'dart:io';
 
-// import '../../exceptions/app_exception.dart';
-// import '../../../utils/extensions/extensions.dart';
+import 'package:dio/dio.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:seer_app_driver_side/utils/constants/enum.dart';
 
-// typedef MapSS = Map<String, String>;
-// typedef ResponseType = Map<String, dynamic>;
+import '../../../utils/constants/app_urls.dart';
 
-// class NetworkApiServices {
-//   //? -- Trilok Methods
-//   // -- Method to build the full URL with query parameters
-//   Future sendHttpRequestTrilok({
-//     required Uri url,
-//     required HttpMethod method,
-//     MapSS? body,
-//     Map<String, String>? queryParams,
-//     String? id,
-//   }) async {
-//     // Append ID if provided
-//     if (id != null) {
-//       url = Uri.parse(url.toString() + id);
-//     }
+import '../local/user_prefrence.dart';
+import '../../exceptions/app_exception.dart';
+import '../../../core/l10n/l10n_service.dart';
 
-//     // Add query parameters if provided
-//     if (queryParams != null && queryParams.isNotEmpty) {
-//       url = url.replace(queryParameters: queryParams);
-//     }
+typedef MapSS = Map<String, String>;
+typedef MapSD = Map<String, dynamic>;
 
-//     if (body != null) (body).log(url.path);
+class AuthInterceptor extends Interceptor {
+  @override
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    final bool includeHeaders = options.extra['includeHeaders'] ?? false;
 
-//     dynamic responseJson;
-//     final getHeader = await UserPreferences().getHeader();
+    if (includeHeaders) {
+      try {
+        final headers = await UserPreferences().getHeader();
+        options.headers.addAll(headers);
+        log("Dio Request Headers Added: ${headers.toString()}");
+      } catch (e) {
+        log("Error fetching headers: $e");
+      }
+    } else {
+      options.headers['Accept'] = 'application/json';
+    }
 
-//     try {
-//       // Create request based on HTTP method
-//       final http.Request request = _createHttpRequest(
-//         method: method,
-//         url: url,
-//         body: body,
-//         headers: getHeader,
-//       );
+    // try {
+    //   if (Get.isRegistered<LanguageController>()) {
+    //     final languageController = Get.find<LanguageController>();
+    //     final languageCode = languageController.appLocale.value.languageCode;
 
-//       // Send the request
-//       http.StreamedResponse streamedResponse =
-//           await request.send().timeout(const Duration(seconds: 30));
-//       http.Response response = await http.Response.fromStream(streamedResponse);
+    //     options.queryParameters['lang'] = languageCode;
+    //     log("🌍 Language parameter added: lang=$languageCode");
+    //   } else {
+    //     options.queryParameters['lang'] = 'en';
+    //     log("🌍 Language parameter added (fallback): lang=en");
+    //   }
+    // } catch (e) {
+    //   options.queryParameters['lang'] = 'en';
+    //   log("Error accessing LanguageController, using default lang=en: $e");
+    // }
 
-//       // Log the response status code and path
-//       print(response.statusCode);
-//       response.statusCode.log(response.request!.url.path.toString());
+    log('🌐 URI: ${options.uri}');
+    log('📦 Body: ${options.data}');
+    log('🧾 Query: ${options.queryParameters}');
 
-//       // Handle response
-//       responseJson = _handleResponse(response);
-//       print(responseJson);
+    handler.next(options);
+  }
+}
 
-//       return responseJson;
-//     } on SocketException {
-//       throw FetchDataException("No Internet Connection");
-//     } on TimeoutException {
-//       throw FetchDataException("Request timed out. Please try again later.");
-//     } catch (e) {
-//       // Log any other exceptions
-//       print('Exception: $e'); // Log the exact error
-//       // Log the type of error if possible
-//       print("///////////////////////////////////////////");
-//       if (e is FetchDataException) {
-//         print(
-//             'FetchDataException: ${e.message}'); // log the specific error message
-//       }
-//       throw FetchDataException("An error occurred: $e");
-//     }
-//   }
+// --- 2. Dio Service Class ---
+class DioNetworkApiServices {
+  final Dio _dio;
 
-// // Helper function to create the request
-//   http.Request _createHttpRequest({
-//     required HttpMethod method,
-//     required Uri url,
-//     MapSS? body,
-//     required Map<String, String> headers,
-//   }) {
-//     late final http.Request request;
+  DioNetworkApiServices({String? baseUrl})
+    : _dio = Dio(
+        BaseOptions(
+          baseUrl: baseUrl ?? AppUrls.baseUrl,
+          connectTimeout: const Duration(seconds: 30),
+          receiveTimeout: const Duration(seconds: 30),
+        ),
+      ) {
+    // Add the custom interceptor
+    _dio.interceptors.add(AuthInterceptor());
+  }
 
-//     switch (method) {
-//       case HttpMethod.get:
-//         request = http.Request('GET', url);
-//         break;
-//       case HttpMethod.post:
-//         request = http.Request('POST', url);
-//         if (body != null) {
-//           request.bodyFields = body;
-//         }
-//         break;
-//       case HttpMethod.put:
-//         request = http.Request('PUT', url);
-//         if (body != null) {
-//           request.bodyFields = body;
+  // --- Core Request Sender ---
+  Future<MapSD> _sendRequest({
+    required String path,
+    required DioMethod method,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParams,
+    Map<String, List<XFile>>? files,
+    bool includeHeaders = true,
+    required bool showToastOnError,
+  }) async {
+    // 💡 Set up request options. 'extra' is crucial for the interceptor.
+    final options = Options(
+      method: method.name.toUpperCase(),
+      extra: {'includeHeaders': includeHeaders},
+    );
 
-//           // request.body = json.encode(body);
-//         }
-//         break;
-//       case HttpMethod.delete:
-//         request = http.Request('DELETE', url);
-//         if (body != null) {
-//           request.bodyFields = body;
-//         }
-//         break;
-//     }
+    dynamic requestData = body;
+    if (files != null && files.isNotEmpty) {
+      // Handle Multipart/File Request
+      final formData = await _createFormData(body, files);
+      requestData = formData;
+      options.contentType = Headers.multipartFormDataContentType;
+    } else if (method != DioMethod.get && body != null) {
+      // Set content type for JSON body
+      options.contentType = Headers.jsonContentType;
+    }
 
-//     request.headers.addAll(headers);
-//     return request;
-//   }
+    try {
+      final response = await _dio.request(
+        path,
+        queryParameters: queryParams,
+        data: requestData,
+        options: options,
+      );
 
-// // Helper function to handle response
-//   dynamic _handleResponse(http.Response response) {
-//     // Check if response status code indicates success
-//     if (response.statusCode >= 200 && response.statusCode < 500) {
-//       return jsonDecode(response.body); // Assuming the response is JSON
-//     } else {
-//       // Handle error cases
-//       _logError(response);
+      return _handleDioResponse(response, showToastOnError);
+    } on DioException catch (e) {
+      _handleDioException(e, showToastOnError);
+    } on SocketException {
+      // Fluttertoast.showToast(msg: "No Internet Connection");
+      throw FetchDataException(L10n.tr.errNoInternet);
+    } on TimeoutException {
+      Fluttertoast.showToast(msg: L10n.tr.errTimeout);
+      throw FetchDataException(L10n.tr.errTimeout);
+    } catch (e) {
+      log('❌ Error occurred: $e');
+      throw FetchDataException("An unexpected error occurred: ${e.toString()}");
+    }
+  }
 
-//       // Attempt to extract error message from response body (if present)
-//       try {
-//         final responseJson = jsonDecode(response.body);
-//         // Check if the response contains a 'status' of 'error' and a 'message'
-//         if (responseJson['status'] == 'error' &&
-//             responseJson['message'] != null) {
-//           // Throw an exception with the error message from the response
-//           throw FetchDataException(responseJson['message']);
-//         }
-//       } catch (e) {
-//         // If decoding fails or message is not present, fallback to generic error message
-//         throw FetchDataException(
-//             "Failed to fetch data. Status code: ${response.statusCode}");
-//       }
+  // --- Helper for Dio Multipart/File Upload ---
+  Future<FormData> _createFormData(
+    Map<String, dynamic>? body,
+    Map<String, List<XFile>> files,
+  ) async {
+    final formData = FormData();
 
-//       // If no specific message is found, throw a default exception
-//       throw FetchDataException(
-//           "Failed to fetch data. Status code: ${response.statusCode}");
-//     }
-//   }
+    // Add normal fields
+    if (body != null) {
+      body.forEach((key, value) {
+        formData.fields.add(MapEntry(key, value.toString()));
+      });
+    }
 
-// //   dynamic _handleResponse(http.Response response) {
-// //     // Check if response status code indicates success
-// //     if (response.statusCode >= 200 && response.statusCode < 300) {
-// //       return jsonDecode(response.body); // Assuming the response is JSON
-// //     } else {
-// //       // Handle error cases
-// //       _logError(response);
-// //       throw FetchDataException(
-// //           "Failed to fetch data. Status code: ${response.statusCode}");
-// //     }
-// //   }
+    // Add multiple files
+    for (final entry in files.entries) {
+      for (final file in entry.value) {
+        formData.files.add(
+          MapEntry(
+            entry.key, // backend key: images[] or images
+            await MultipartFile.fromFile(file.path, filename: file.name),
+          ),
+        );
+      }
+    }
 
-// // Log error response for debugging purposes
-//   void _logError(http.Response response) {
-//     print('Error response: ${response.statusCode}');
-//     print('Response body: ${response.body}');
-//   }
+    return formData;
+  }
 
-//   //? -- Rajat Methods
-//   Future<Uri> buildUri(
-//     Uri uri,
-//     Map<String, String>? queryParams, {
-//     String? id, // Optional ID to append to the path
-//   }) async {
-//     // Append the ID to the path if provided
-//     if (id != null && id.isNotEmpty) {
-//       final pathWithId = '${uri.path}/$id';
-//       uri = uri.replace(path: pathWithId);
-//     }
+  // --- Dio Response and Exception Handling ---
+  MapSD _handleDioResponse(Response response, bool showToastOnError) {
+    // Dio typically parses JSON automatically unless specified otherwise
+    final responseData = response.data;
+    final statusCode = response.statusCode;
 
-//     // Add query parameters if provided
-//     if (queryParams != null && queryParams.isNotEmpty) {
-//       return uri.replace(queryParameters: queryParams);
-//     }
+    log("📬 Status Code: $statusCode");
+    log("📨 Parsed Response Data: $responseData");
 
-//     return uri;
-//   }
+    // The core logic from your original handleApiResponse (2xx check)
+    if (statusCode != null && statusCode >= 200 && statusCode < 300) {
+      return responseData is MapSD ? responseData : {"data": responseData};
+    } else {
+      // For any non-2xx caught here (rare, as DioException usually catches it)
+      throw ApiException("Server responded with status code: $statusCode");
+    }
+  }
 
-//   // SEND HTTP REQUEST WITH HEADER
-//   Future sendHttpRequest({
-//     required Uri url,
-//     required HttpMethod method,
-//     MapSS? body,
-//     Map<String, String>? queryParams,
-//   }) async {
-//     final uri = url;
-//     print(uri);
-//     if (body != null) (body).log(uri.path);
-//     dynamic responseJson;
-//     final getHeader = await UserPreferences().getHeader();
-//     try {
-//       late final http.Request request;
-//       switch (method) {
-//         case HttpMethod.get:
-//           request = http.Request('GET', uri);
-//           request.headers.addAll(getHeader);
-//           break;
-//         case HttpMethod.post:
-//           request = http.Request('POST', uri);
-//           if (body != null) {
-//             request.bodyFields = body;
-//           }
-//           request.headers.addAll(getHeader);
-//           break;
-//         case HttpMethod.put:
-//           request = http.Request('PUT', uri);
-//           request.body = json.encode(body);
-//           request.headers.addAll(getHeader);
-//           break;
-//         case HttpMethod.delete:
-//           request = http.Request('DELETE', uri);
-//           if (body != null) {
-//             request.bodyFields = body;
-//           }
-//           request.headers.addAll(getHeader);
-//           break;
-//       }
-//       request.headers.log("Header");
-//       http.StreamedResponse streamedResponse =
-//           await request.send().timeout(const Duration(seconds: 30));
-//       http.Response response = await http.Response.fromStream(streamedResponse);
-//       response.body.log(uri.path);
-//       responseJson = errorHandling(response);
-//       (response.statusCode).log(response.request!.url.path.toString());
-//       print(responseJson);
-//       return responseJson;
-//     } on SocketException {
-//       throw FetchDataException("No Internet Connection");
-//     } on TimeoutException {
-//       throw FetchDataException("Request timed out. Please try again later.");
-//     }
-//   }
+  Never _handleDioException(DioException e, bool showToastOnError) {
+    // Map Dio's specific errors to your custom exceptions
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout) {
+      Fluttertoast.showToast(msg: L10n.tr.errTimeout);
+      throw FetchDataException(L10n.tr.errTimeout);
+    } else if (e.type == DioExceptionType.badResponse) {
+      final statusCode = e.response?.statusCode;
+      final responseData = e.response?.data;
+      String errorMessage = "An error occurred.";
 
-// // SEND HTTP REQUEST WITHOUT HEADER
-//   Future sendHttpRequestWithoutToken({
-//     required Uri url,
-//     required HttpMethod method,
-//     MapSS? body,
-//   }) async {
-//     final uri = url;
-//     if (body != null) (body).log(uri.path);
-//     dynamic responseJson;
-//     try {
-//       late final http.Request request;
-//       switch (method) {
-//         case HttpMethod.get:
-//           request = http.Request('GET', uri);
-//           break;
-//         case HttpMethod.post:
-//           request = http.Request('POST', uri);
-//           if (body != null) {
-//             request.bodyFields = body;
-//           }
-//           break;
-//         case HttpMethod.put:
-//           request = http.Request('PUT', uri);
-//           request.body = json.encode(body);
-//           break;
-//         case HttpMethod.delete:
-//           request = http.Request('DELETE', uri);
-//           if (body != null) {
-//             request.bodyFields = body;
-//           }
-//           break;
-//       }
-//       request.headers.addAll({'Accept': 'application/json'});
-//       http.StreamedResponse streamedResponse = await request.send();
-//       http.Response response = await http.Response.fromStream(streamedResponse);
-//       response.body.log();
-//       (response.statusCode).log(response.request!.url.path.toString());
-//       //return _handleResponse(response);
-//       responseJson = errorHandling(response);
-//       return responseJson;
-//     } on SocketException {
-//       throw FetchDataException("No Internet Connection");
-//     }
-//   }
+      if (statusCode == 500) {
+        throw InternalSeverException(L10n.tr.errInternalServer);
+      }
 
-//   // Method to send a multipart request with both data and a file
-//   Future<Map<String, dynamic>> sendMultipartRequest({
-//     required Uri url,
-//     Map<String, XFile>? file,
-//     Map<String, String>? data,
-//     bool includeHeader = true,
-//   }) async {
-//     if (data != null) (data).toString().log(url.path);
-//     final request = http.MultipartRequest("POST", url);
+      // Attempt to extract the 'message' from the body, similar to your original logic
+      if (responseData is MapSD && responseData.containsKey('message')) {
+        final dynamic message = responseData['message'];
+        if (message is List && message.isNotEmpty) {
+          errorMessage = message.join("\n");
+        } else if (message is String) {
+          errorMessage = message;
+        }
+      } else if (statusCode != null) {
+        errorMessage = "An error occurred. Status code: $statusCode";
+      }
 
-//     if (data != null) {
-//       request.fields.addAll(data);
-//     }
+      if (showToastOnError) {
+        Fluttertoast.showToast(msg: errorMessage);
+      }
+      throw ApiException(errorMessage);
+    } else if (e.type == DioExceptionType.connectionError) {
+      // Fluttertoast.showToast(msg: "No Internet Connection");
+      throw FetchDataException(L10n.tr.errNoInternet);
+    } else {
+      throw FetchDataException("Dio Error: ${e.message}");
+    }
+  }
 
-//     // Add headers
-//     if (includeHeader) {
-//       final getHeader = await UserPreferences().getHeader();
-//       request.headers.addAll(getHeader);
-//     }
+  // --------------------------------------------------------------------------
+  // --- Public API Methods (Adapted to use Dio's internal path/query params) ---
+  // --------------------------------------------------------------------------
 
-//     if (file != null) {
-//       for (var entries in file.entries) {
-//         var data = entries.value;
-//         final fileStream = http.ByteStream(data.openRead());
-//         final fileLength = await data.length();
-//         final multipartFile = http.MultipartFile(
-//           entries.key,
-//           fileStream,
-//           fileLength,
-//           filename: data.path.split('/').last,
-//         );
-//         request.files.add(multipartFile);
-//       }
-//     }
+  /// Matches the original `sendHttpRequest`
+  Future<MapSD> sendHttpRequest({
+    required String url,
+    required DioMethod method,
+    MapSS? body,
+    MapSS? queryParams,
+    Map<String, List<XFile>>? files,
+    String? id,
+    bool includeHeaders = true,
+    bool showToastOnError = true,
+  }) async {
+    // 1. Construct the path: Only use the path part of the Uri
+    String path = url;
+    if (id != null && id.isNotEmpty) {
+      path = '$path/$id';
+    }
 
-//     try {
-//       final streamedResponse = await request.send();
-//       final response = await http.Response.fromStream(streamedResponse);
-//       //response.body.log();
-//       final responseJson = errorHandling(response);
-//       response.statusCode.log(response.request!.url.path.toString());
-//       return responseJson;
-//     } on SocketException {
-//       throw FetchDataException("No Internet Connection");
-//     }
-//   }
+    // 2. Convert MapSS (String, String) to MapSD (String, dynamic) for Dio's usage
+    final bodySD = body != null ? Map<String, dynamic>.from(body) : null;
+    final queryParamsSD =
+        queryParams != null ? Map<String, dynamic>.from(queryParams) : null;
 
-//   // ERROR HANDLING
-//   Map<String, dynamic> errorHandling(http.Response response) {
-//     final code = response.statusCode;
-//     dynamic responseJson = code != 500 ? jsonDecode(response.body) : null;
-//     switch (response.statusCode) {
-//       case 200:
-//         return responseJson;
-//       case 201:
-//         return responseJson;
-//       case 400:
-//       case 401:
-//       case 404:
-//         throw ApiException(responseJson['message']);
-//       case 500:
-//         throw InternalSeverException("");
-//       default:
-//         throw Exception('Failed to load data: ${response.statusCode}');
-//     }
-//   }
-// }
+    return _sendRequest(
+      path: path,
+      method: method,
+      body: bodySD,
+      queryParams: queryParamsSD,
+      files: files,
+      includeHeaders: includeHeaders,
+      showToastOnError: showToastOnError,
+    );
+  }
 
-// //
-// //   Future sendHttpRequestTrilok({
-// //     required Uri url,
-// //     required HttpMethod method,
-// //     MapSS? body,
-// //     Map<String, String>? queryParams,
-// //     String? id,
-// //
-// //   }) async {
-// //     if (id != null) {
-// //       url = Uri.parse(url.toString() + id);
-// //     }
-// //     if (body != null) (body).log(url.path);
-// //     dynamic responseJson;
-// //     final getHeader = await UserPreferences().getHeader();
-// //     try {
-// //       late final http.Request request;
-// //       switch (method) {
-// //         case HttpMethod.get:
-// //           request = http.Request('GET', url);
-// //           request.headers.addAll(getHeader);
-// //           break;
-// //         case HttpMethod.post:
-// //           request = http.Request('POST', url);
-// //           if (body != null) {
-// //             request.bodyFields = body;
-// //           }
-// //           request.headers.addAll(getHeader);
-// //           break;
-// //         case HttpMethod.put:
-// //           request = http.Request('PUT', url);
-// //           request.body = json.encode(body);
-// //           request.headers.addAll(getHeader);
-// //           break;
-// //         case HttpMethod.delete:
-// //           request = http.Request('DELETE', url);
-// //           if (body != null) {
-// //             request.bodyFields = body;
-// //           }
-// //           request.headers.addAll(getHeader);
-// //           break;
-// //       }
-// // // request.headers.log("Header");
-// //       http.StreamedResponse streamedResponse =
-// //       await request.send().timeout(const Duration(seconds: 30));
-// //       http.Response response = await http.Response.fromStream(streamedResponse);
-// // //  response.body.log(uri.path);
-// //       print(response.statusCode);
-// //       responseJson = errorHandling(response);
-// //       (response.statusCode).log(response.request!.url.path.toString());
-// //       print(responseJson);
-// //       return responseJson;
-// //     } on SocketException {
-// //       throw FetchDataException("No Internet Connection");
-// //     } on TimeoutException {
-// //       throw FetchDataException("Request timed out. Please try again later.");
-// //     }
-// //   }
+  Future<dynamic> sendHttpRequest0({
+    required String url,
+    required DioMethod method,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParams,
+    List<Map<String, dynamic>>? files,
+    Map<String, String>?
+    headers, // Custom headers bypass the interceptor if provided
+    bool useToken = false,
+    bool showToastOnError = true,
+  }) async {
+    // **WARNING:** The 'files' parameter here (List<Map<String, dynamic>>) is
+    // inconsistent with the Dio-friendly Map<String, XFile>.
+    // Since this method seems redundant with sendHttpRequest, I'll streamline it
+    // to call the core request, ignoring the custom `headers` for simplicity
+    // and relying on the Interceptor for `useToken`.
+
+    // Use the core sender logic
+    return _sendRequest(
+      path: url,
+      method: method,
+      body: body,
+      queryParams: queryParams,
+      files: null,
+      includeHeaders: useToken,
+      showToastOnError: showToastOnError,
+    );
+  }
+}

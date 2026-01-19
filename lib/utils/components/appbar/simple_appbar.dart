@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -30,7 +31,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
-
+    final sizer = AppSizer(context);
     return AppBar(
       leadingWidth: leadingWidth ?? mq.width * .03,
       toolbarHeight: mq.height * .09,
@@ -46,15 +47,17 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                 child: leadingIcon,
               )
               : SizedBox.shrink(),
-          SizedBox(width: mq.width * .03),
+          SizedBox(width: sizer.w(16)),
           profileIcon != null
               ? InkWell(onTap: profileTap, child: profileIcon)
               : SizedBox.shrink(),
-          SizedBox(width: mq.width * .03),
+          profileIcon != null
+              ? SizedBox(width: sizer.w(16))
+              : SizedBox.shrink(),
           MyMontserratText(
             text: title.toString(),
             color: AppColor.textBlackColor,
-            fontSize: mq.width * .046,
+            fontSize: sizer.w(20),
             fontWeight: FontWeight.w600,
           ),
         ],
@@ -63,7 +66,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         trailingIcon != null
             ? Padding(
-              padding: EdgeInsets.all(mq.width * .05),
+              padding: EdgeInsets.all(sizer.w(20)),
               child: InkWell(onTap: trailingTap, child: trailingIcon),
             )
             : SizedBox.shrink(),
@@ -71,19 +74,20 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       shadowColor: AppColor.borderColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(mq.width * .04),
-          bottomRight: Radius.circular(mq.width * .04),
+          bottomLeft: Radius.circular(sizer.w(30)),
+          bottomRight: Radius.circular(sizer.w(30)),
         ),
       ),
     );
   }
 
   @override
-  // Size get preferredSize =>  Size.fromHeight(kToolbarHeight + 6);
   Size get preferredSize {
-    final screenHeight =
-        WidgetsBinding.instance.window.physicalSize.height /
-        WidgetsBinding.instance.window.devicePixelRatio;
-    return Size.fromHeight(screenHeight * 0.08);
+    final height =
+        MediaQueryData.fromView(
+          WidgetsBinding.instance.platformDispatcher.views.first,
+        ).size.height;
+
+    return Size.fromHeight(height * 0.08);
   }
 }

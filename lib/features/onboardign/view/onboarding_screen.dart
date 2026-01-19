@@ -7,6 +7,7 @@ import 'package:seer_app_driver_side/features/onboardign/controller/onboarding_c
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 // ignore: must_be_immutable
 class OnboardingScreen extends StatelessWidget {
@@ -157,7 +158,7 @@ class OnboardingInfo extends StatelessWidget {
                 },
                 height: width * 0.11,
                 width: width * 0.34,
-                text: isLastPage ? "Get Started" : "Next",
+                text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
                 borderRadius: 50.0,

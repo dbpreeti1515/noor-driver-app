@@ -8,7 +8,7 @@ class AppSvg {
   static const String obboard2 = 'assets/svgs/Onboarding_2.svg';
   static const String warningIcon = "assets/homePageIcons/wraningIcon.svg";
   static const String obboard3 = 'assets/svgs/Onboarding_3.svg';
-  static const String signUpLogo = 'assets/svgs/signUp_Logo.svg';
+  static const String logo = 'assets/svgs/logo.svg';
   static const String profileLogo = 'assets/svgs/profile_icon.svg';
   static const String lock = 'assets/svgs/lock.svg';
   static const String eyeOpen = 'assets/svgs/eyeOpen.svg';
@@ -24,7 +24,6 @@ class AppSvg {
   static const String blackChat = 'assets/svgs/black_chat.svg';
   static const String blackDelivery = 'assets/svgs/black_delivery.svg';
   static const String greenDelivery = 'assets/svgs/green_delivery.svg';
-  static const String bottomIcon = 'assets/svgs/bottom_icon.svg';
   static const String emptyBidding = 'assets/svgs/empty_bidding.svg';
   static const String shipping = 'assets/svgs/shipping.svg';
   static const String notification2 = 'assets/svgs/notification2.svg';
@@ -107,4 +106,5 @@ class AppSvg {
   static const String greenProfile = 'assets/svgs/green_profile.svg';
   static const String location2 = 'assets/svgs/location_2.svg';
   static const String snackBarIcon = 'assets/svgs/snackbar_icon.svg';
+  static const String languageIcon = 'assets/svgs/language.svg';
 }

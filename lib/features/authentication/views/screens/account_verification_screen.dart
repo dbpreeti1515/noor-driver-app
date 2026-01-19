@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 class AccountVerificationScreen extends StatelessWidget {
   const AccountVerificationScreen({super.key});
@@ -41,7 +41,7 @@ class AccountVerificationScreen extends StatelessWidget {
             SizedBox(height: height * 0.05),
             MyMontserratText(
               textAlign: TextAlign.start,
-              text: AppStrings.accountVerification,
+              text: L10n.tr.accountVerification,
               fontSize: width * 0.074,
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
@@ -49,7 +49,7 @@ class AccountVerificationScreen extends StatelessWidget {
             ),
             SizedBox(height: height * 0.01),
             MyMontserratText(
-              text: AppStrings.accountVerificationDescription,
+              text: L10n.tr.accountVerificationDescription,
               fontSize: width * 0.037,
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
@@ -63,7 +63,7 @@ class AccountVerificationScreen extends StatelessWidget {
               },
               height: height * 0.05,
               width: width,
-              text: 'Okay',
+              text: L10n.tr.okay,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),

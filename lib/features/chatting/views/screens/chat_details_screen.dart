@@ -7,6 +7,7 @@ import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
   ChatDetailsScreen({super.key});
@@ -119,7 +120,7 @@ class ChatDetailsScreen extends StatelessWidget {
                             color: AppColor.textBlackColor,
                           ),
                           decoration: InputDecoration(
-                            hintText: 'Write your message here...',
+                            hintText: L10n.tr.writeYourMessageHere,
                             border: InputBorder.none,
                             hintStyle: TextStyle(
                               color: AppColor.textGreyColor,

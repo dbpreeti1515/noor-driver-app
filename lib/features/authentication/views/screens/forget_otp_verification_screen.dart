@@ -7,13 +7,14 @@ import 'package:seer_app_driver_side/features/authentication/controller/forget_o
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
-  ForgetOtpVerificationScreen({super.key});
+  final String origin;
+  ForgetOtpVerificationScreen({super.key, required this.origin});
   final ForgetOtpController controller = Get.put(ForgetOtpController());
   @override
   Widget build(BuildContext context) {
@@ -47,14 +48,14 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ),
               SizedBox(height: height * 0.02),
               MyMontserratText(
-                text: AppStrings.forgotOtpVerification,
+                text: L10n.tr.forgotOtpVerification,
                 fontSize: width * 0.060,
                 fontWeight: FontWeight.w700,
                 color: AppColor.primaryColor2,
               ),
               SizedBox(height: height * 0.01),
               MyMontserratText(
-                text: AppStrings.forgotOtpDescription,
+                text: L10n.tr.forgotOtpDescription,
                 fontSize: width * 0.036,
                 maxLines: 5,
                 fontWeight: FontWeight.w500,
@@ -110,28 +111,40 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ),
 
               Center(
-                child:
-                    controller.canResendCode.value
-                        ? const SizedBox()
-                        : MyMontserratText(
-                          textAlign: TextAlign.center,
-                          text: "You can resend the code in 30 seconds",
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.textGreyColor,
-                          fontSize: width * 0.038,
-                        ),
+                child: Obx(() {
+                  return MyMontserratText(
+                    textAlign: TextAlign.center,
+                    text:
+                        controller.countdown.value > 0
+                            ? "${L10n.tr.resendCodeIn}${controller.countdown.value} ${L10n.tr.seconds}"
+                            : '',
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textGreyColor,
+                    fontSize: width * 0.038,
+                  );
+                }),
               ),
               Center(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: MyMontserratText(
-                    textAlign: TextAlign.center,
-                    text: AppStrings.resendOtp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.primaryColor2,
-                    fontSize: width * 0.038,
-                  ),
-                ),
+                child: Obx(() {
+                  return GestureDetector(
+                    onTap:
+                        controller.countdown.value > 0
+                            ? null
+                            : () {
+                              controller.startTimer();
+                            },
+                    child: MyMontserratText(
+                      textAlign: TextAlign.center,
+                      text: L10n.tr.resendOtp,
+                      fontWeight: FontWeight.w600,
+                      color:
+                          controller.countdown.value > 0
+                              ? AppColor.textGreyColor
+                              : AppColor.primaryColor2,
+                      fontSize: width * 0.038,
+                    ),
+                  );
+                }),
               ),
             ],
           ),
@@ -146,13 +159,13 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
           borderRadius: 10.0,
           onTap: () {
             // if (controller.validateOtpInput()) {
-            //   context.pushNamed(RouteConstants.createPassword);
             // }
-            context.pushNamed(RouteConstants.createPassword);
+            // for profile flow
+            context.goNamed(RouteConstants.createPassword, extra: origin);
           },
           height: height * 0.05,
           width: width,
-          text: AppStrings.verifyOtp,
+          text: L10n.tr.verifyOtp,
           backgroundColor: AppColor.primaryColor2,
           textColor: AppColor.primaryColor1,
         ),

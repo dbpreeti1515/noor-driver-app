@@ -7,16 +7,19 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class ForgotPassScreen extends StatelessWidget {
-  ForgotPassScreen({super.key});
+  final String origin;
+  ForgotPassScreen({super.key, required this.origin});
+
   final ForgotPasswordController controller = Get.put(
     ForgotPasswordController(),
   );
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
@@ -35,31 +38,26 @@ class ForgotPassScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: height * 0.08),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        context.pop();
-                      },
-                      child: SvgPicture.asset(
-                        AppSvg.backbutton,
-                        height: height * 0.013,
-                        width: width * 0.014,
-                      ),
-                    ),
-                  ],
+                GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: SvgPicture.asset(
+                    AppSvg.backbutton,
+                    height: height * 0.013,
+                    width: width * 0.014,
+                  ),
                 ),
                 SizedBox(height: height * 0.02),
                 MyMontserratText(
-                  text: AppStrings.forgotYourPass,
+                  text: L10n.tr.forgotYourPass,
                   fontSize: width * 0.065,
                   fontWeight: FontWeight.w700,
                   color: AppColor.primaryColor2,
                 ),
                 SizedBox(height: height * 0.005),
                 MyMontserratText(
-                  text: AppStrings.forgetDescription,
+                  text: L10n.tr.forgetDescription,
                   fontSize: width * 0.035,
                   maxLines: 5,
                   fontWeight: FontWeight.w500,
@@ -67,25 +65,18 @@ class ForgotPassScreen extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.02),
                 CustomTextField(
-                  labalText: AppStrings.contactPhoneNumber,
-                  validator: Validator.validateContactNo,
+                  labalText: L10n.tr.email,
+                  controller: controller.emailController,
+                  hintText: L10n.tr.enterEmail,
                   borderRadius: width * .03,
-                  controller: controller.phoneController,
-                  hintText: "Enter contact phone number",
-                  keyboardType: TextInputType.phone,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.02,
-                      vertical: height * 0.02,
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvg.call,
-                      height: height * 0.03,
-                      width: width * 0.01,
-                      fit: BoxFit.scaleDown,
-                    ),
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.emailIcon,
+                    height: height * 0.03,
+                    width: width * 0.01,
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
+                  validator: Validator.validateContactNo,
                 ),
               ],
             ),
@@ -102,11 +93,14 @@ class ForgotPassScreen extends StatelessWidget {
           onTap: () {
             // if (controller.formKey.currentState!.validate()) {
             // }
-            context.pushNamed(RouteConstants.forgetOtpVerification);
+            context.pushNamed(
+              RouteConstants.forgetOtpVerification,
+              extra: origin,
+            );
           },
           height: height * 0.05,
           width: width,
-          text: AppStrings.getOtp,
+          text: L10n.tr.getOtp,
           backgroundColor: AppColor.primaryColor2,
           textColor: AppColor.primaryColor1,
         ),

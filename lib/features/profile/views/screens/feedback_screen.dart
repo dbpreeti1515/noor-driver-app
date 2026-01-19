@@ -6,8 +6,8 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:get/get.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 class FeedbackScreen extends StatelessWidget {
   FeedbackScreen({super.key});
@@ -21,7 +21,7 @@ class FeedbackScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: AppStrings.feedback,
+        title: L10n.tr.feedback,
 
         leadingIcon: Icon(Icons.arrow_back),
       ),
@@ -35,8 +35,7 @@ class FeedbackScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyMontserratText(
-                text:
-                    "Q1: How satisfied are you with your overall experience using the App?",
+                text: L10n.tr.q1Satisfied,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
@@ -76,8 +75,7 @@ class FeedbackScreen extends StatelessWidget {
               SizedBox(height: height * 0.02),
 
               MyMontserratText(
-                text:
-                    "Q2: Did you find the chat feature helpful for communication?",
+                text: L10n.tr.q2ChatHelpful,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
@@ -103,7 +101,7 @@ class FeedbackScreen extends StatelessWidget {
                                 : Colors.white,
                       ),
                       child: MyMontserratText(
-                        text: "Yes",
+                        text: L10n.tr.yes,
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
                         color:
@@ -130,7 +128,7 @@ class FeedbackScreen extends StatelessWidget {
                                 : Colors.white,
                       ),
                       child: MyMontserratText(
-                        text: "No",
+                        text: L10n.tr.no,
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
                         color:
@@ -146,8 +144,7 @@ class FeedbackScreen extends StatelessWidget {
 
               /// Q3
               MyMontserratText(
-                text:
-                    "Q3: What features would you like to see added in future updates?",
+                text: L10n.tr.q3AddedFeatures,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
@@ -157,7 +154,6 @@ class FeedbackScreen extends StatelessWidget {
                 controller: controller.q3FeaturesController,
                 maxLines: 6,
                 hintText: "Input should accept up to 500 characters",
-                textFieldHeight: height * 0.1,
                 isNotesField: true,
               ),
 
@@ -165,7 +161,7 @@ class FeedbackScreen extends StatelessWidget {
 
               /// Q4
               MyMontserratText(
-                text: "Q4: How easy was it to navigate the app?",
+                text: L10n.tr.q4NavigateApp,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
@@ -206,7 +202,7 @@ class FeedbackScreen extends StatelessWidget {
 
               /// Q5
               MyMontserratText(
-                text: "Q5: Additional comments or suggestions.",
+                text: L10n.tr.q5Comments,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
@@ -223,7 +219,7 @@ class FeedbackScreen extends StatelessWidget {
                 onTap: () {
                   context.pop();
                 },
-                text: 'Submit',
+                text: L10n.tr.submit,
                 backgroundColor: AppColor.greenText,
                 textColor: AppColor.white,
               ),

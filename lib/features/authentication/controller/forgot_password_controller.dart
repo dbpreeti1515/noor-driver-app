@@ -2,6 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 class ForgotPasswordController extends GetxController {
-  TextEditingController phoneController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 }

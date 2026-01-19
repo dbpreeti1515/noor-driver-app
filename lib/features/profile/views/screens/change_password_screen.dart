@@ -9,8 +9,9 @@ import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -27,7 +28,7 @@ class ChangePasswordScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: AppStrings.changePassword,
+        title: L10n.tr.changePassword,
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(
@@ -46,7 +47,7 @@ class ChangePasswordScreen extends StatelessWidget {
                   children: [
                     MyMontserratText(
                       textAlign: TextAlign.center,
-                      text: AppStrings.currentPassword,
+                      text: L10n.tr.currentPassword,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                       fontSize: width * 0.035,
@@ -55,44 +56,31 @@ class ChangePasswordScreen extends StatelessWidget {
                       () => CustomTextField(
                         validator: Validator.validatePassword,
                         controller: controller.currentPasswordController,
-                        hintText: "Enter your password",
+                        hintText: L10n.tr.enterYourPassword,
                         keyboardType: TextInputType.visiblePassword,
                         isPassword: controller.isObscure.value,
-                        prefixIcon: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.02,
-                            vertical: height * 0.02,
-                          ),
+                        prefixIcon: SvgPicture.asset(
+                          AppSvg.lock,
+                          height: height * 0.03,
+                          width: width * 0.01,
+                        ),
+                        suffixIcon: GestureDetector(
+                          onTap: controller.togglePasswordVisibility,
                           child: SvgPicture.asset(
-                            AppSvg.lock,
+                            controller.isObscure.value
+                                ? AppSvg.eyeClose
+                                : AppSvg.eyeOpen,
                             height: height * 0.03,
                             width: width * 0.01,
                           ),
                         ),
-                        suffixIcon: GestureDetector(
-                          onTap: controller.togglePasswordVisibility,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.02,
-                              vertical: height * 0.02,
-                            ),
-                            child: SvgPicture.asset(
-                              controller.isObscure.value
-                                  ? AppSvg.eyeClose
-                                  : AppSvg.eyeOpen,
-                              height: height * 0.03,
-                              width: width * 0.01,
-                            ),
-                          ),
-                        ),
                         fillColor: Colors.white,
-                        validation: Validator.validatePassword,
                       ),
                     ),
                     SizedBox(height: height * 0.01),
                     MyMontserratText(
                       textAlign: TextAlign.start,
-                      text: AppStrings.newpassword,
+                      text: L10n.tr.newPassword,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                       fontSize: width * 0.035,
@@ -100,36 +88,23 @@ class ChangePasswordScreen extends StatelessWidget {
                     Obx(
                       () => CustomTextField(
                         validator: Validator.validatePassword,
-
                         controller: controller.newPasswordController,
-                        hintText: "Create new password",
+                        hintText: L10n.tr.createNewPasswordHint,
                         keyboardType: TextInputType.visiblePassword,
                         isPassword: controller.isObscurenewpass.value,
-                        prefixIcon: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.02,
-                            vertical: height * 0.02,
-                          ),
-                          child: SvgPicture.asset(
-                            AppSvg.lock,
-                            height: height * 0.03,
-                            width: width * 0.01,
-                          ),
+                        prefixIcon: SvgPicture.asset(
+                          AppSvg.lock,
+                          height: height * 0.03,
+                          width: width * 0.01,
                         ),
                         suffixIcon: GestureDetector(
                           onTap: controller.toggleNewPasswordVisibility,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.02,
-                              vertical: height * 0.02,
-                            ),
-                            child: SvgPicture.asset(
-                              controller.isObscurenewpass.value
-                                  ? AppSvg.eyeClose
-                                  : AppSvg.eyeOpen,
-                              height: height * 0.03,
-                              width: width * 0.01,
-                            ),
+                          child: SvgPicture.asset(
+                            controller.isObscurenewpass.value
+                                ? AppSvg.eyeClose
+                                : AppSvg.eyeOpen,
+                            height: height * 0.03,
+                            width: width * 0.01,
                           ),
                         ),
                         fillColor: Colors.white,
@@ -138,7 +113,7 @@ class ChangePasswordScreen extends StatelessWidget {
                     SizedBox(height: height * 0.01),
                     MyMontserratText(
                       textAlign: TextAlign.center,
-                      text: AppStrings.confirmpassword,
+                      text: L10n.tr.confirmPassword,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                       fontSize: width * 0.035,
@@ -146,34 +121,22 @@ class ChangePasswordScreen extends StatelessWidget {
                     Obx(
                       () => CustomTextField(
                         controller: controller.confirmPasswordController,
-                        hintText: "Enter your confirm password",
+                        hintText: L10n.tr.enterYourConfirmPassword,
                         keyboardType: TextInputType.visiblePassword,
                         isPassword: controller.isObscureConfirm.value,
-                        prefixIcon: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.02,
-                            vertical: height * 0.02,
-                          ),
-                          child: SvgPicture.asset(
-                            AppSvg.lock,
-                            height: height * 0.03,
-                            width: width * 0.01,
-                          ),
+                        prefixIcon: SvgPicture.asset(
+                          AppSvg.lock,
+                          height: height * 0.03,
+                          width: width * 0.01,
                         ),
                         suffixIcon: GestureDetector(
                           onTap: controller.toggleConfirmPasswordVisibility,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.02,
-                              vertical: height * 0.02,
-                            ),
-                            child: SvgPicture.asset(
-                              controller.isObscureConfirm.value
-                                  ? AppSvg.eyeClose
-                                  : AppSvg.eyeOpen,
-                              height: height * 0.03,
-                              width: width * 0.01,
-                            ),
+                          child: SvgPicture.asset(
+                            controller.isObscureConfirm.value
+                                ? AppSvg.eyeClose
+                                : AppSvg.eyeOpen,
+                            height: height * 0.03,
+                            width: width * 0.01,
                           ),
                         ),
                         fillColor: Colors.white,
@@ -183,6 +146,24 @@ class ChangePasswordScreen extends StatelessWidget {
                               valController:
                                   controller.newPasswordController.text,
                             ),
+                      ),
+                    ),
+                    SizedBox(height: height * 0.01),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: GestureDetector(
+                        onTap: () {
+                          context.pushNamed(
+                            RouteConstants.forgotPass,
+                            extra: 'Profile',
+                          );
+                        },
+                        child: MyMontserratText(
+                          text: L10n.tr.forgotpass,
+                          fontSize: width * 0.037,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.textGreyColor,
+                        ),
                       ),
                     ),
                   ],
@@ -200,14 +181,16 @@ class ChangePasswordScreen extends StatelessWidget {
             onTap: () {
               // if (_formKey.currentState!.validate()) {
               //   // Submit the form
+              //   showSuccessSnackbar(context, L10n.tr.passwordChangedSuccess);
+              //   context.pop();
               // }
               // controller.updateProfile(context);
-              showSuccessSnackbar(context, "Password changed successfully !");
+              showSuccessSnackbar(context, L10n.tr.passwordChangedSuccess);
               context.pop();
             },
             height: height * 0.06,
             width: width,
-            text: AppStrings.submit,
+            text: L10n.tr.submit,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,
           ),

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/components/tabbar/tab_bar_controller.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class TripsTabBar extends StatelessWidget {
   final List<String> tabs;
@@ -14,18 +15,19 @@ class TripsTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    // final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return Obx(
       () => Column(
         children: [
           Container(
-            height: mq.width * .12,
-            width: mq.width * .88,
-            margin: EdgeInsets.symmetric(horizontal: mq.width * 0.04),
+            height: sizer.w(44),
+            width: sizer.w(382),
+            margin: EdgeInsets.symmetric(horizontal: sizer.w(20)),
             decoration: BoxDecoration(
               color: AppColor.chatContainer,
-              borderRadius: BorderRadius.circular(mq.width * .013),
+              borderRadius: BorderRadius.circular(sizer.w(13)),
             ),
             child: Row(
               children: List.generate(tabs.length, (index) {
@@ -40,14 +42,14 @@ class TripsTabBar extends StatelessWidget {
                             isSelected
                                 ? AppColor.greenText
                                 : Colors.transparent,
-                        borderRadius: BorderRadius.circular(mq.width * .013),
+                        borderRadius: BorderRadius.circular(sizer.w(6)),
                       ),
                       child: MyMontserratText(
                         text: tabs[index],
                         color:
                             isSelected ? AppColor.white : AppColor.transBlack,
-                        fontSize: mq.width * .037,
-                        fontWeight: FontWeight.w600,
+                        fontSize: sizer.w(16),
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),

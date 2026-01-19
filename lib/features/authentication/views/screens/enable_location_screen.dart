@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 class EnableLocationScreen extends StatelessWidget {
   const EnableLocationScreen({super.key});
@@ -39,7 +39,7 @@ class EnableLocationScreen extends StatelessWidget {
             ),
             MyMontserratText(
               textAlign: TextAlign.start,
-              text: AppStrings.enableLocation,
+              text: L10n.tr.enableLocation,
               fontSize: width * 0.074,
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
@@ -47,7 +47,7 @@ class EnableLocationScreen extends StatelessWidget {
             ),
             SizedBox(height: height * 0.02),
             MyMontserratText(
-              text: AppStrings.enableLocationDescription,
+              text: L10n.tr.enableLocationDescription,
               fontSize: width * 0.039,
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
@@ -60,7 +60,7 @@ class EnableLocationScreen extends StatelessWidget {
               },
               height: height * 0.05,
               width: width,
-              text: 'Enable',
+              text: L10n.tr.enable,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),
@@ -71,7 +71,7 @@ class EnableLocationScreen extends StatelessWidget {
               },
               height: height * 0.05,
               width: width,
-              text: 'May be Later',
+              text: L10n.tr.maybeLater,
               backgroundColor: AppColor.white,
               textColor: AppColor.greenText,
               borderSide: BorderSide(

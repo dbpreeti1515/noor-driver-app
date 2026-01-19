@@ -12,7 +12,7 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
@@ -43,8 +43,8 @@ class BookingBottomSheet extends StatelessWidget {
         case BookingStage.arrivedAtPickup:
           return _buildArrivedCard(
             context,
-            'Pick Up',
-            'Arrived at Pickup Location',
+            L10n.tr.pickup,
+            L10n.tr.arrivedPickUp,
             AppSvg.pickUp,
             "Cameron Williamson", // You can replace with dynamic sender data if needed
             "1231231234",
@@ -60,10 +60,7 @@ class BookingBottomSheet extends StatelessWidget {
           );
 
         case BookingStage.verifyPickUpOtp:
-          return _buildOtpCard(
-            context,
-            'Please enter the 4 digit OTP sent to the sender’s mobile number',
-          );
+          return _buildOtpCard(context, L10n.tr.pickUpOtpInstruction);
 
         case BookingStage.selectDropDetail:
           return _buildSelectDropDetail(context);
@@ -75,8 +72,8 @@ class BookingBottomSheet extends StatelessWidget {
           }
           return _buildArrivedCard(
             context,
-            'Drop Off',
-            'Arrived at Delivery Location',
+            L10n.tr.dropoff,
+            L10n.tr.arrivedDropOff,
             AppSvg.dropOff,
             drop.name,
             drop.phone,
@@ -87,17 +84,14 @@ class BookingBottomSheet extends StatelessWidget {
           if (drop == null) return const SizedBox();
           return _buildUploadCard(
             context,
-            'Attach Delivery Documents',
+            L10n.tr.attachDeliveryDocs,
             drop.name,
             drop.phone,
             controller.dropOffImages,
           );
 
         case BookingStage.verifyDropOtp:
-          return _buildOtpCard(
-            context,
-            'Enter 4 digit OTP sent to receiver’s number',
-          );
+          return _buildOtpCard(context, L10n.tr.dropOffOtpInstruction);
 
         case BookingStage.tripCompleted:
           return _buildTripCompleted(context);
@@ -154,11 +148,13 @@ class BookingBottomSheet extends StatelessWidget {
             ],
           ),
           SizedBox(height: mq.height * .04),
-          ReusableButton(
-            onTap: controller.nextStage,
-            text: buttonText,
-            backgroundColor: AppColor.greenText,
-            textColor: AppColor.white,
+          SafeArea(
+            child: ReusableButton(
+              onTap: controller.nextStage,
+              text: buttonText,
+              backgroundColor: AppColor.greenText,
+              textColor: AppColor.white,
+            ),
           ),
           SizedBox(height: mq.height * 0.035),
         ],
@@ -177,9 +173,7 @@ class BookingBottomSheet extends StatelessWidget {
 
     return _baseContainer(
       ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: mq.height * 0.85, // Prevent infinite height
-        ),
+        constraints: BoxConstraints(maxHeight: mq.height * 0.85),
         child: SingleChildScrollView(
           padding: EdgeInsets.all(16),
           child: Column(
@@ -220,11 +214,13 @@ class BookingBottomSheet extends StatelessWidget {
                         ),
               ),
               SizedBox(height: mq.height * .04),
-              ReusableButton(
-                onTap: controller.nextStage,
-                text: buttonText,
-                backgroundColor: AppColor.greenText,
-                textColor: AppColor.white,
+              SafeArea(
+                child: ReusableButton(
+                  onTap: controller.nextStage,
+                  text: buttonText,
+                  backgroundColor: AppColor.greenText,
+                  textColor: AppColor.white,
+                ),
               ),
               SizedBox(height: mq.height * 0.035),
             ],
@@ -241,7 +237,7 @@ class BookingBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyMontserratText(
-            text: AppStrings.otpVerification,
+            text: L10n.tr.otpVerification,
             fontSize: mq.width * .055,
             color: AppColor.greenText,
             fontWeight: FontWeight.w600,
@@ -295,11 +291,13 @@ class BookingBottomSheet extends StatelessWidget {
             ),
           ),
           SizedBox(height: mq.height * .04),
-          ReusableButton2(
-            onTap: controller.nextStage,
-            text: 'Verify OTP',
-            textColor: AppColor.white,
-            isEnable: true,
+          SafeArea(
+            child: ReusableButton2(
+              onTap: controller.nextStage,
+              text: L10n.tr.verifyOtp,
+              textColor: AppColor.white,
+              isEnable: true,
+            ),
           ),
           SizedBox(height: mq.height * 0.035),
         ],
@@ -314,15 +312,14 @@ class BookingBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyMontserratText(
-            text: 'Select a Delivery Address',
+            text: L10n.tr.selectDeliveryAddress,
             fontSize: mq.width * .037,
             color: AppColor.greenText,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: mq.width * .01),
           MyMontserratText(
-            text:
-                'Select an address from below to start delivering on that address.',
+            text: L10n.tr.selectAddressDescription,
             fontSize: mq.width * .032,
             color: AppColor.black,
             maxLines: 2,
@@ -341,15 +338,15 @@ class BookingBottomSheet extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () => controller.selectDrop(index),
                     child: DeliveryPointCard(
-                      label: "Drop-Off",
+                      label: L10n.tr.dropoff,
                       address: drop.address,
-                      nameTitle: "Receiver Name",
+                      nameTitle: L10n.tr.receiverName,
                       name: drop.name,
-                      dateTitle: "Drop-Off Date",
+                      dateTitle: L10n.tr.dropOffDate,
                       date: drop.date,
-                      phoneTitle: "Phone Number",
+                      phoneTitle: L10n.tr.phoneNumber,
                       phoneNumber: drop.phone,
-                      timeTitle: "Drop-Off Time",
+                      timeTitle: L10n.tr.dropOffTime,
                       time: drop.time,
                       svgIconPath: AppSvg.dropOff,
                       isSelected: controller.selectedDropIndex.value == index,
@@ -361,11 +358,13 @@ class BookingBottomSheet extends StatelessWidget {
           ),
           SizedBox(height: mq.height * .04),
           Obx(
-            () => ReusableButton2(
-              onTap: controller.nextStage,
-              text: 'Select and Start Delivery',
-              textColor: AppColor.white,
-              isEnable: controller.isDropSelected.value,
+            () => SafeArea(
+              child: ReusableButton2(
+                onTap: controller.nextStage,
+                text: L10n.tr.selectAndStartDelivery,
+                textColor: AppColor.white,
+                isEnable: controller.isDropSelected.value,
+              ),
             ),
           ),
           SizedBox(height: mq.height * 0.035),
@@ -387,7 +386,7 @@ class BookingBottomSheet extends StatelessWidget {
           ),
           SizedBox(height: mq.height * 0.02),
           MyMontserratText(
-            text: 'Trip Completed Successfully!',
+            text: L10n.tr.tripCompletedSuccess,
             fontSize: mq.width * .046,
             color: AppColor.greenText,
             fontWeight: FontWeight.bold,
@@ -395,8 +394,7 @@ class BookingBottomSheet extends StatelessWidget {
           ),
           SizedBox(height: mq.width * 0.01),
           MyMontserratText(
-            text:
-                'Your effort is greatly appreciated! The cargo has reached its destination.',
+            text: L10n.tr.tripCompletedDesc,
             fontSize: mq.width * .032,
             color: AppColor.sheltenGrey,
             fontWeight: FontWeight.w400,
@@ -404,14 +402,16 @@ class BookingBottomSheet extends StatelessWidget {
             maxLines: 2,
           ),
           SizedBox(height: mq.height * 0.03),
-          ReusableButton2(
-            width: mq.width * .85,
-            onTap: () {
-              context.go(AppRoutes.bottomBar);
-            },
-            text: 'Go to Bookings',
-            textColor: AppColor.white,
-            isEnable: true,
+          SafeArea(
+            child: ReusableButton2(
+              width: mq.width * .85,
+              onTap: () {
+                context.go(AppRoutes.bottomBar);
+              },
+              text: L10n.tr.goToBookings,
+              textColor: AppColor.white,
+              isEnable: true,
+            ),
           ),
           SizedBox(height: mq.height * 0.035),
         ],

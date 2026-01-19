@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/delivery_point_card.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
@@ -16,7 +17,7 @@ class BookingDetailScreen extends StatelessWidget {
     var mq = MediaQuery.of(context).size;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: 'Booking Detail',
+        title: L10n.tr.bookingDetail,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
         trailingIcon: SvgPicture.asset(AppSvg.blackChat),
         trailingTap: () {
@@ -87,7 +88,7 @@ class BookingDetailScreen extends StatelessWidget {
             onTap: () {
               context.pushNamed(RouteConstants.bookingMapDetail);
             },
-            text: 'Start Trip',
+            text: L10n.tr.startTrip,
             backgroundColor: AppColor.greenText,
             textColor: AppColor.white,
           ),

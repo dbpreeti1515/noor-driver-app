@@ -156,15 +156,13 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
           vertical: height * 0.09,
         ),
         child: ReusableButton(
-          borderRadius: 10.0,
           onTap: () {
             // if (controller.validateOtpInput()) {
             // }
             // for profile flow
             context.goNamed(RouteConstants.createPassword, extra: origin);
           },
-          height: height * 0.05,
-          width: width,
+
           text: L10n.tr.verifyOtp,
           backgroundColor: AppColor.primaryColor2,
           textColor: AppColor.primaryColor1,

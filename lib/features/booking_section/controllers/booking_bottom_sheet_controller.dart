@@ -121,13 +121,44 @@ class BookingBottomSheetController extends GetxController {
     selectedDropIndex.value = -1;
     isDropSelected.value = false;
     currentDropPoint = null;
-    dropOffImages.clear(); // reset images for next drop if needed
+    dropOffImages.clear();
 
     if (remainingDropPoints.isNotEmpty) {
       stage.value = BookingStage.selectDropDetail;
     } else {
       stage.value = BookingStage.tripCompleted;
     }
+  }
+
+  /// Resets the booking flow to its initial state
+  void resetBookingFlow() {
+    stage.value = BookingStage.arrivedAtPickup;
+    hasError.value = false;
+    otpController.clear();
+    pickUpImages.clear();
+    dropOffImages.clear();
+
+    // Restore initial mock data
+    remainingDropPoints.assignAll([
+      DropPoint(
+        address: "4517 Washington Ave. Manchester, Kentucky 39495",
+        name: "Archit Barman",
+        date: "26/08/2025",
+        phone: "987 987 9876",
+        time: "12:30pm",
+      ),
+      DropPoint(
+        address: "8734 Preston Rd. Inglewood, Maine 98380",
+        name: "Shivam Das",
+        date: "26/08/2025",
+        phone: "878 787 7878",
+        time: "3:00pm",
+      ),
+    ]);
+
+    selectedDropIndex.value = -1;
+    isDropSelected.value = false;
+    currentDropPoint = null;
   }
 
   @override

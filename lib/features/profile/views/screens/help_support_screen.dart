@@ -6,6 +6,7 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
@@ -16,6 +17,7 @@ class HelpSupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.helpSupport,
@@ -60,11 +62,11 @@ class HelpSupportScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(20)),
                   MyMontserratText(
                     text: L10n.tr.writeUs,
-                    fontSize: width * 0.046,
-                    fontWeight: FontWeight.w700,
+                    fontSize: sizer.w(16),
+                    fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
                   ),
                   SizedBox(height: height * 0.01),
@@ -78,7 +80,6 @@ class HelpSupportScreen extends StatelessWidget {
                   SizedBox(height: height * 0.03),
 
                   ReusableButton(
-                    borderRadius: width * 0.03,
                     onTap: () {
                       context.pop();
                     },

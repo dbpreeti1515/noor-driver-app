@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -7,20 +8,21 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 
 class BookingMapScreenController extends GetxController {
-  Rx<GoogleMapController?> mapController = Rx<GoogleMapController?>(null);
-  RxBool isLocationGranted = false.obs;
-  Rx<LatLng> currentLocation = const LatLng(46.5, -119.5).obs;
+  // ********************* Initializations *********************
+  final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
+  final Rx<GoogleMapController?> mapController = Rx<GoogleMapController?>(null);
+  final RxDouble zoom = 14.0.obs;
+
+  // ********************* Variables *********************
+  final RxBool isLocationGranted = false.obs;
+  static const LatLng _fallbackLocation = LatLng(22.7196, 75.8577);
+  final Rx<LatLng> currentLocation = _fallbackLocation.obs;
 
   final RxSet<Polyline> polylines = <Polyline>{}.obs;
   final RxSet<Marker> markers = <Marker>{}.obs;
 
-  final CameraPosition initialPosition = const CameraPosition(
-    target: LatLng(46.5, -119.5),
-    zoom: 1.0,
-  );
-
-  // Replace with your actual key (KEEP PRIVATE)
-  final String googleApiKey = 'AIzaSyCQ4pjqi6m2VKB2Wp83L4rtnEKZD9eWUy0';
+  CameraPosition get initialPosition =>
+      CameraPosition(target: currentLocation.value, zoom: zoom.value);
 
   @override
   void onInit() {
@@ -30,6 +32,22 @@ class BookingMapScreenController extends GetxController {
 
   void onMapCreated(GoogleMapController controller) {
     mapController.value = controller;
+    _setStaticMarkersAndRoute();
+  }
+
+  void onCameraMove(CameraPosition position) {
+    zoom.value = position.zoom;
+  }
+
+  void _setStaticMarkersAndRoute() {
+    // Define points near current location
+    final lat = currentLocation.value.latitude;
+    final lng = currentLocation.value.longitude;
+
+    final LatLng drop1 = LatLng(lat + 0.010, lng + 0.010);
+    final LatLng drop2 = LatLng(lat + 0.015, lng + 0.015);
+
+    drawMultiPointRoute([currentLocation.value, drop1, drop2]);
   }
 
   Future<void> requestLocationPermission() async {
@@ -44,76 +62,93 @@ class BookingMapScreenController extends GetxController {
 
   Future<void> getCurrentLocation() async {
     try {
-      Position position = await Geolocator.getCurrentPosition(
+      final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
 
       currentLocation.value = LatLng(position.latitude, position.longitude);
-
+    } catch (e) {
+      print("Error getting location, using fallback: $e");
+      currentLocation.value = _fallbackLocation;
+    } finally {
       mapController.value?.animateCamera(
         CameraUpdate.newLatLngZoom(currentLocation.value, 14),
       );
-
-      markers.add(
-        Marker(
-          markerId: const MarkerId("currentLocation"),
-          position: currentLocation.value,
-          infoWindow: const InfoWindow(title: "You are here"),
-        ),
-      );
-    } catch (e) {
-      print("Error getting location: $e");
     }
   }
 
-  Future<void> drawRouteBetweenPoints(LatLng start, LatLng end) async {
-    final polylinePoints = PolylinePoints(
-      apiKey: 'AIzaSyCQ4pjqi6m2VKB2Wp83L4rtnEKZD9eWUy0',
-    );
+  Future<void> drawMultiPointRoute(List<LatLng> points) async {
+    if (apiKey == null || apiKey!.isEmpty) {
+      print("❌ Error: Google Maps API Key is missing");
+      return;
+    }
 
-    final request = PolylineRequest(
-      origin: PointLatLng(start.latitude, start.longitude),
-      destination: PointLatLng(end.latitude, end.longitude),
-      mode: TravelMode.driving,
-    );
+    final polylinePoints = PolylinePoints(apiKey: apiKey!);
+    List<LatLng> totalRouteCoords = [];
 
-    final result = await polylinePoints.getRouteBetweenCoordinates(
-      request: request,
-    );
+    markers.clear();
+    for (int i = 0; i < points.length; i++) {
+      BitmapDescriptor icon;
+      String title;
+      if (i == 0) {
+        icon = BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue);
+        title = "Current Location";
+      } else if (i == 1) {
+        icon = BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
+        title = "Pickup Location";
+      } else {
+        icon = BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
+        title = "Drop-off ${i - 1}";
+      }
 
-    if (result.points.isNotEmpty) {
-      final routeCoords =
-          result.points.map((e) => LatLng(e.latitude, e.longitude)).toList();
+      markers.add(
+        Marker(
+          markerId: MarkerId('point_$i'),
+          position: points[i],
+          icon: icon,
+          infoWindow: InfoWindow(title: title),
+        ),
+      );
+    }
 
+    for (int i = 0; i < points.length - 1; i++) {
+      final request = PolylineRequest(
+        origin: PointLatLng(points[i].latitude, points[i].longitude),
+        destination: PointLatLng(
+          points[i + 1].latitude,
+          points[i + 1].longitude,
+        ),
+        mode: TravelMode.driving,
+      );
+
+      final result = await polylinePoints.getRouteBetweenCoordinates(
+        request: request,
+      );
+
+      if (result.points.isNotEmpty) {
+        totalRouteCoords.addAll(
+          result.points.map((e) => LatLng(e.latitude, e.longitude)),
+        );
+      }
+    }
+
+    if (totalRouteCoords.isNotEmpty) {
       polylines.clear();
       polylines.add(
         Polyline(
           polylineId: const PolylineId("route"),
-          points: routeCoords,
+          points: totalRouteCoords,
           color: AppColor.buttonColor,
           width: 5,
         ),
       );
 
-      markers.clear();
-      markers.addAll([
-        Marker(
-          markerId: const MarkerId('start'),
-          position: start,
-          infoWindow: const InfoWindow(title: 'Start'),
-        ),
-        Marker(
-          markerId: const MarkerId('end'),
-          position: end,
-          infoWindow: const InfoWindow(title: 'End'),
-        ),
-      ]);
-
       mapController.value?.animateCamera(
-        CameraUpdate.newLatLngBounds(_boundsFromLatLngList(routeCoords), 50),
+        CameraUpdate.newLatLngBounds(
+          _boundsFromLatLngList(totalRouteCoords),
+          50,
+        ),
       );
-    } else {
-      print('❌ Error fetching polyline: ${result.errorMessage}');
     }
   }
 

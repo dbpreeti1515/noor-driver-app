@@ -495,4 +495,16 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get errPlatformUidExists =>
       'فراہم کردہ صارف ID پہلے سے ہی کسی دوسرے صارف کے زیر استعمال ہے۔';
+
+  @override
+  String get enableLocationPermissionFromSettings =>
+      'براہ کرم ترتیبات سے مقام کی اجازت فعال کریں۔';
+
+  @override
+  String get locationPermissionRequired =>
+      'آگے بڑھنے کے لیے مقام کی اجازت درکار ہے۔';
+
+  @override
+  String get failedToRequestLocationPermission =>
+      'مقام کی اجازت طلب کرنے میں ناکام۔';
 }

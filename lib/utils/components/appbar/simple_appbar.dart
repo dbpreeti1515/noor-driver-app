@@ -36,6 +36,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       leadingWidth: leadingWidth ?? mq.width * .03,
       toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
+      scrolledUnderElevation: 0.0,
       centerTitle: centerTitle ?? false,
       title: Row(
         children: [

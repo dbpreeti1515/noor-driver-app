@@ -406,6 +406,7 @@ class BookingBottomSheet extends StatelessWidget {
             child: ReusableButton2(
               width: mq.width * .85,
               onTap: () {
+                controller.resetBookingFlow();
                 context.go(AppRoutes.bottomBar);
               },
               text: L10n.tr.goToBookings,

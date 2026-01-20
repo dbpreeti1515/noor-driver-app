@@ -491,4 +491,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errPlatformUidExists =>
       'The provided user ID is already in use by another user.';
+
+  @override
+  String get enableLocationPermissionFromSettings =>
+      'Please enable location permission from settings.';
+
+  @override
+  String get locationPermissionRequired =>
+      'Location permission is required to continue.';
+
+  @override
+  String get failedToRequestLocationPermission =>
+      'Failed to request location permission.';
 }

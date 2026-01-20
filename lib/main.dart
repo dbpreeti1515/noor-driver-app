@@ -7,9 +7,11 @@ import 'package:seer_app_driver_side/l10n/arb/app_localizations.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/routes/app_routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load();
   await GetStorage.init();
   Get.put(LanguageController());
 

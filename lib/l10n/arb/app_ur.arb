@@ -153,5 +153,8 @@
   "errPlatformInvalidArgument": "تصدیق کے طریقہ کار کو غلط دلیل فراہم کی گئی۔",
   "errPlatformOperationNotAllowed": "آپ کے Firebase پروجیکٹ کے لیے سائن ان فراہم کنندہ غیر فعال ہے۔",
   "errPlatformSessionExpired": "Firebase سیشن کوکی کی میعاد ختم ہو گئی ہے۔ براہ کرم دوبارہ سائن ان کریں۔",
-  "errPlatformUidExists": "فراہم کردہ صارف ID پہلے سے ہی کسی دوسرے صارف کے زیر استعمال ہے۔"
+  "errPlatformUidExists": "فراہم کردہ صارف ID پہلے سے ہی کسی دوسرے صارف کے زیر استعمال ہے۔",
+  "enableLocationPermissionFromSettings": "براہ کرم ترتیبات سے مقام کی اجازت فعال کریں۔",
+  "locationPermissionRequired": "آگے بڑھنے کے لیے مقام کی اجازت درکار ہے۔",
+  "failedToRequestLocationPermission": "مقام کی اجازت طلب کرنے میں ناکام۔"
 }

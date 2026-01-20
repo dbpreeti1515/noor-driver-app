@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app_driver_side/features/authentication/controller/enable_location_controller.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -13,6 +15,9 @@ class EnableLocationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LocationAccessController controller = Get.put(
+      LocationAccessController(),
+    );
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
@@ -54,12 +59,12 @@ class EnableLocationScreen extends StatelessWidget {
             ),
             SizedBox(height: height * 0.02),
             ReusableButton(
-              borderRadius: 10.0,
-              onTap: () {
-                context.go(AppRoutes.accountVerification);
-              },
-              height: height * 0.05,
-              width: width,
+              onTap:
+                  controller.isLoading.value
+                      ? null
+                      : () {
+                        controller.requestLocationPermission(context);
+                      },
               text: L10n.tr.enable,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
@@ -69,8 +74,6 @@ class EnableLocationScreen extends StatelessWidget {
               onTap: () {
                 context.go(AppRoutes.accountVerification);
               },
-              height: height * 0.05,
-              width: width,
               text: L10n.tr.maybeLater,
               backgroundColor: AppColor.white,
               textColor: AppColor.greenText,

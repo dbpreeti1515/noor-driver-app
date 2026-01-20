@@ -152,5 +152,8 @@
   "errPlatformInvalidArgument": "Invalid argument provided to the authentication method.",
   "errPlatformOperationNotAllowed": "The sign-in provider is disabled for your Firebase project.",
   "errPlatformSessionExpired": "The Firebase session cookie has expired. Please sign in again.",
-  "errPlatformUidExists": "The provided user ID is already in use by another user."
+  "errPlatformUidExists": "The provided user ID is already in use by another user.",
+  "enableLocationPermissionFromSettings": "Please enable location permission from settings.",
+  "locationPermissionRequired": "Location permission is required to continue.",
+  "failedToRequestLocationPermission": "Failed to request location permission."
 }

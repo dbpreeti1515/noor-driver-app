@@ -6,6 +6,7 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/features/onboardign/controller/onboarding_controller.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
@@ -82,7 +83,6 @@ class OnboardingScreen extends StatelessWidget {
 
 class OnboardingInfo extends StatelessWidget {
   final String title;
-  // final String title2;
   final String description;
 
   final PageController pageController;
@@ -92,7 +92,6 @@ class OnboardingInfo extends StatelessWidget {
   const OnboardingInfo({
     super.key,
     required this.title,
-    // required this.title2,
     required this.description,
     required this.pageController,
     this.pageCount = 3,
@@ -103,6 +102,7 @@ class OnboardingInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     final controller = Get.find<OnbaordingController>();
 
     return Column(
@@ -124,7 +124,7 @@ class OnboardingInfo extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: height * 0.01),
+        SizedBox(height: sizer.w(12)),
         MyMontserratText(
           text: description,
           fontSize: width * 0.039,
@@ -132,42 +132,44 @@ class OnboardingInfo extends StatelessWidget {
           fontWeight: FontWeight.w500,
           maxLines: 4,
         ),
-
-        SizedBox(height: height * 0.07),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SmoothPageIndicator(
-              controller: pageController,
-              count: pageCount,
-              onDotClicked: onDotClicked,
-              effect: ExpandingDotsEffect(
-                dotHeight: height * 0.012,
-                dotWidth: width * 0.035,
-                dotColor: AppColor.primaryColor2.withAlpha((0.5 * 255).round()),
-                activeDotColor: AppColor.primaryColor2,
-                spacing: width * 0.02,
+        SizedBox(height: sizer.h(100)),
+        SafeArea(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SmoothPageIndicator(
+                controller: pageController,
+                count: pageCount,
+                onDotClicked: onDotClicked,
+                effect: ExpandingDotsEffect(
+                  dotHeight: height * 0.012,
+                  dotWidth: width * 0.035,
+                  dotColor: AppColor.primaryColor2.withAlpha(
+                    (0.5 * 255).round(),
+                  ),
+                  activeDotColor: AppColor.primaryColor2,
+                  spacing: sizer.w(4),
+                ),
               ),
-            ),
-            Obx(() {
-              final isLastPage = controller.currentIndex.value == pageCount - 1;
+              Obx(() {
+                final isLastPage =
+                    controller.currentIndex.value == pageCount - 1;
 
-              return ReusableButton(
-                onTap: () {
-                  controller.nextPage(context);
-                },
-                height: width * 0.11,
-                width: width * 0.34,
-                text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
-                backgroundColor: AppColor.primaryColor2,
-                textColor: AppColor.primaryColor1,
-                borderRadius: 50.0,
-                fontSize: 16,
-              );
-            }),
-          ],
+                return ReusableButton(
+                  onTap: () {
+                    controller.nextPage(context);
+                  },
+                  width: sizer.w(150),
+                  borderRadius: sizer.w(25),
+                  text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
+                  backgroundColor: AppColor.primaryColor2,
+                  textColor: AppColor.primaryColor1,
+                );
+              }),
+            ],
+          ),
         ),
-        SizedBox(height: height * 0.05),
+        SizedBox(height: sizer.h(15)),
       ],
     );
   }

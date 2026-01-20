@@ -57,12 +57,9 @@ class AccountVerificationScreen extends StatelessWidget {
             ),
             SizedBox(height: height * 0.08),
             ReusableButton(
-              borderRadius: 10.0,
               onTap: () {
                 context.go(AppRoutes.bottomBar);
               },
-              height: height * 0.05,
-              width: width,
               text: L10n.tr.okay,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,

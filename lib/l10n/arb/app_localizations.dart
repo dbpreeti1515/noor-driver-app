@@ -1005,6 +1005,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The provided user ID is already in use by another user.'**
   String get errPlatformUidExists;
+
+  /// No description provided for @enableLocationPermissionFromSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable location permission from settings.'**
+  String get enableLocationPermissionFromSettings;
+
+  /// No description provided for @locationPermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is required to continue.'**
+  String get locationPermissionRequired;
+
+  /// No description provided for @failedToRequestLocationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to request location permission.'**
+  String get failedToRequestLocationPermission;
 }
 
 class _AppLocalizationsDelegate

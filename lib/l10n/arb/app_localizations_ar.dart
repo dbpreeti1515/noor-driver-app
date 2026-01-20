@@ -485,4 +485,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errPlatformUidExists =>
       'معرف المستخدم المقدم مستخدم بالفعل من قبل مستخدم آخر.';
+
+  @override
+  String get enableLocationPermissionFromSettings =>
+      'يرجى تمكين إذن الموقع من الإعدادات.';
+
+  @override
+  String get locationPermissionRequired => 'إذن الموقع مطلوب للمتابعة.';
+
+  @override
+  String get failedToRequestLocationPermission => 'فشل في طلب إذن الموقع.';
 }

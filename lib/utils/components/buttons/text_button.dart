@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ReusableButton extends StatelessWidget {
-  final VoidCallback onTap; // Function to execute when tapped
+  final Function()? onTap; // Function to execute when tapped
   final double? height; // Button height
   final double? width; // Button width
   final double? fontSize; // Button width
@@ -34,20 +33,20 @@ class ReusableButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final AppSizer sizer = AppSizer(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         alignment: Alignment.center,
-        height: height ?? mq.width * .11,
-        width: width ?? mq.width * .9,
+        height: height ?? sizer.h(48),
+        width: width ?? sizer.w(390),
         decoration: BoxDecoration(
           color: backgroundColor,
           border:
               borderSide != null
                   ? Border.fromBorderSide(borderSide!)
                   : Border.all(color: backgroundColor, width: 1),
-          borderRadius: BorderRadius.circular(borderRadius ?? mq.width * .018),
+          borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -56,20 +55,17 @@ class ReusableButton extends StatelessWidget {
                 ? Row(
                   children: [
                     Icon(iconData, color: textColor),
-                    SizedBox(width: mq.width * .05),
+                    SizedBox(width: sizer.w(5)),
                   ],
                 )
                 : const SizedBox.shrink(),
-            Text(
-              text,
-              style:
-                  textStyle ??
-                  GoogleFonts.montserrat(
-                    color: textColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: fontSize ?? mq.width * .037,
-                  ),
+            MyMontserratText(
+              text: text,
+              fontSize: fontSize ?? sizer.w(16),
+              fontWeight: FontWeight.w600,
+              color: textColor,
               textAlign: TextAlign.center,
+              maxLines: 1,
             ),
           ],
         ),
@@ -84,7 +80,7 @@ class ReusableButton2 extends StatelessWidget {
   final double? width;
   final String text;
   final Color textColor;
-  final double borderRadius;
+  final double? borderRadius;
   final TextStyle? textStyle;
   final bool isEnable;
   final Widget? iconImage;
@@ -101,7 +97,7 @@ class ReusableButton2 extends StatelessWidget {
     this.width,
     required this.text,
     required this.textColor,
-    this.borderRadius = 50.0,
+    this.borderRadius,
     this.textStyle,
     this.isEnable = true,
     this.iconImage,
@@ -126,7 +122,7 @@ class ReusableButton2 extends StatelessWidget {
               (isEnable && !isLoading)
                   ? buttonColor ?? AppColor.greenText
                   : AppColor.textfieldColor,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
 
           border: Border.all(
             color: borderColor ?? Colors.transparent,

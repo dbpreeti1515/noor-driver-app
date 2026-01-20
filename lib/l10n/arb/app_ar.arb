@@ -153,5 +153,8 @@
   "errPlatformInvalidArgument": "تم توفير وسيطة غير صالحة لطريقة المصادقة.",
   "errPlatformOperationNotAllowed": "تم تعطيل موفر تسجيل الدخول لمشروع Firebase الخاص بك.",
   "errPlatformSessionExpired": "انتهت صلاحية ملف تعريف ارتباط جلسة Firebase. يرجى تسجيل الدخول مرة أخرى.",
-  "errPlatformUidExists": "معرف المستخدم المقدم مستخدم بالفعل من قبل مستخدم آخر."
+  "errPlatformUidExists": "معرف المستخدم المقدم مستخدم بالفعل من قبل مستخدم آخر.",
+  "enableLocationPermissionFromSettings": "يرجى تمكين إذن الموقع من الإعدادات.",
+  "locationPermissionRequired": "إذن الموقع مطلوب للمتابعة.",
+  "failedToRequestLocationPermission": "فشل في طلب إذن الموقع."
 }

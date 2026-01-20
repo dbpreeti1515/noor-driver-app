@@ -8,6 +8,7 @@ import 'package:seer_app_driver_side/utils/components/textfields/customeTextFiel
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class FeedbackScreen extends StatelessWidget {
   FeedbackScreen({super.key});
@@ -19,6 +20,7 @@ class FeedbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.feedback,
@@ -36,7 +38,7 @@ class FeedbackScreen extends StatelessWidget {
             children: [
               MyMontserratText(
                 text: L10n.tr.q1Satisfied,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
@@ -72,11 +74,10 @@ class FeedbackScreen extends StatelessWidget {
                   }),
                 ),
               ),
-              SizedBox(height: height * 0.02),
-
+              SizedBox(height: sizer.h(20)),
               MyMontserratText(
                 text: L10n.tr.q2ChatHelpful,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
@@ -140,12 +141,12 @@ class FeedbackScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(20)),
 
               /// Q3
               MyMontserratText(
                 text: L10n.tr.q3AddedFeatures,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
@@ -157,12 +158,12 @@ class FeedbackScreen extends StatelessWidget {
                 isNotesField: true,
               ),
 
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(20)),
 
               /// Q4
               MyMontserratText(
                 text: L10n.tr.q4NavigateApp,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
@@ -198,12 +199,12 @@ class FeedbackScreen extends StatelessWidget {
                   }),
                 ),
               ),
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(20)),
 
               /// Q5
               MyMontserratText(
                 text: L10n.tr.q5Comments,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),

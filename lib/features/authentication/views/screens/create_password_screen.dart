@@ -7,8 +7,9 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
+import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
@@ -24,6 +25,7 @@ class CreatePasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -76,7 +78,7 @@ class CreatePasswordScreen extends StatelessWidget {
                     text: L10n.tr.newPassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.037,
+                    fontSize: sizer.w(16),
                   ),
                   Obx(
                     () => CustomTextField(
@@ -112,7 +114,7 @@ class CreatePasswordScreen extends StatelessWidget {
                     text: L10n.tr.confirmPassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.037,
+                    fontSize: sizer.w(16),
                   ),
                   Obx(
                     () => CustomTextField(
@@ -167,9 +169,6 @@ class CreatePasswordScreen extends StatelessWidget {
                   : () {
                     context.goNamed(RouteConstants.bottomBar);
                   },
-          height: height * 0.05,
-          borderRadius: 10.0,
-          width: width,
           text: L10n.tr.createPassword,
           backgroundColor: AppColor.primaryColor2,
           textColor: AppColor.primaryColor1,

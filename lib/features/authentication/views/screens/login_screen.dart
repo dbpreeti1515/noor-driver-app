@@ -10,6 +10,7 @@ import 'package:seer_app_driver_side/utils/components/textfields/customeTextFiel
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
@@ -22,6 +23,7 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -54,19 +56,21 @@ class LoginScreen extends StatelessWidget {
                   SizedBox(height: height * 0.03),
                   MyMontserratText(
                     text: L10n.tr.welcomeBack,
-                    fontSize: width * 0.055,
+                    fontSize: sizer.w(24),
                     fontWeight: FontWeight.w700,
                     color: AppColor.textBlackColor,
                   ),
                   MyMontserratText(
                     text: L10n.tr.signInToContinue,
-                    fontSize: width * 0.038,
+                    fontSize: sizer.w(16),
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
                   ),
                   SizedBox(height: height * 0.03),
                   CustomTextField(
                     labalText: L10n.tr.email,
+                    labalSize: sizer.w(16),
+                    labalFontWeight: FontWeight.w600,
                     controller: controller.emailController,
                     hintText: L10n.tr.enterEmail,
                     borderRadius: width * .03,
@@ -79,10 +83,12 @@ class LoginScreen extends StatelessWidget {
                     fillColor: Colors.white,
                     validator: Validator.validateContactNo,
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(12)),
                   Obx(
                     () => CustomTextField(
                       labalText: L10n.tr.password,
+                      labalSize: sizer.w(16),
+                      labalFontWeight: FontWeight.w600,
                       controller: controller.passwordController,
                       hintText: L10n.tr.enterYourPassword,
                       keyboardType: TextInputType.visiblePassword,
@@ -139,12 +145,10 @@ class LoginScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: ReusableButton(
-            borderRadius: 10.0,
             onTap: () {
               context.go(AppRoutes.enableLocation);
             },
-            height: height * 0.05,
-            width: width,
+
             text: L10n.tr.login,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

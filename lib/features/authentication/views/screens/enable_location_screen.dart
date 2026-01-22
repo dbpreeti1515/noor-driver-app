@@ -19,15 +19,13 @@ class EnableLocationScreen extends StatelessWidget {
     final LocationAccessController controller = Get.put(
       LocationAccessController(),
     );
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.023,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(21),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,27 +37,27 @@ class EnableLocationScreen extends StatelessWidget {
                   AppSvg.enableLocation,
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
-                  height: width * 1.06,
-                  width: width * .9,
+                  height: sizer.w(455),
+                  width: sizer.w(387),
                 ),
               ),
             ),
             MyMontserratText(
               textAlign: TextAlign.start,
               text: L10n.tr.enableLocation,
-              fontSize: width * 0.074,
+              fontSize: sizer.w(32),
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
               maxLines: 1,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(20)),
             MyMontserratText(
               text: L10n.tr.enableLocationDescription,
-              fontSize: width * 0.039,
+              fontSize: sizer.w(16),
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap:
                   controller.isLoading.value
@@ -71,7 +69,7 @@ class EnableLocationScreen extends StatelessWidget {
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap: () {
                 context.go(AppRoutes.accountVerification);
@@ -80,11 +78,11 @@ class EnableLocationScreen extends StatelessWidget {
               backgroundColor: AppColor.white,
               textColor: AppColor.greenText,
               borderSide: BorderSide(
-                width: width * 0.003,
+                width: sizer.w(1),
                 color: AppColor.greenText,
               ),
             ),
-            SizedBox(height: height * 0.1),
+            SizedBox(height: sizer.h(93)),
           ],
         ),
       ),

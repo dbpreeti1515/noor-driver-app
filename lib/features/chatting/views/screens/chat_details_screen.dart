@@ -17,9 +17,7 @@ class ChatDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -28,7 +26,7 @@ class ChatDetailsScreen extends StatelessWidget {
         title: 'Cameron Williamson',
         leadingIcon: SvgPicture.asset(AppSvg.backbutton),
         profileIcon: CircleAvatar(
-          radius: width * 0.05,
+          radius: sizer.w(21),
           backgroundImage: AssetImage(AppImages.profileDummy),
         ),
       ),
@@ -36,7 +34,7 @@ class ChatDetailsScreen extends StatelessWidget {
         children: [
           SingleChildScrollView(
             reverse: true,
-            padding: EdgeInsets.only(top: height * 0.01),
+            padding: EdgeInsets.only(top: sizer.h(10)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -74,7 +72,7 @@ class ChatDetailsScreen extends StatelessWidget {
                   isSender: true,
                   time: "Friday 5:50pm",
                 ),
-                SizedBox(height: height * .1),
+                SizedBox(height: sizer.h(93)),
               ],
             ),
           ),
@@ -85,8 +83,8 @@ class ChatDetailsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColor.white,
                   borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(width * 0.03),
-                    topRight: Radius.circular(width * 0.03),
+                    topLeft: Radius.circular(sizer.w(13)),
+                    topRight: Radius.circular(sizer.w(13)),
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -97,8 +95,8 @@ class ChatDetailsScreen extends StatelessWidget {
                   ],
                 ),
                 padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.04,
-                  vertical: height * 0.015,
+                  horizontal: sizer.w(17),
+                  vertical: sizer.h(14),
                 ),
                 child: SafeArea(
                   child: Row(
@@ -106,22 +104,22 @@ class ChatDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.04,
+                            horizontal: sizer.w(17),
                           ),
                           decoration: BoxDecoration(
                             color: AppColor.textfieldColor.withAlpha(
                               (.1 * 255).round(),
                             ),
-                            borderRadius: BorderRadius.circular(width * 0.03),
+                            borderRadius: BorderRadius.circular(sizer.w(13)),
                             border: Border.all(
-                              width: width * .0002,
+                              width: sizer.w(1),
                               color: AppColor.textBlackColor,
                             ),
                           ),
                           child: TextField(
                             controller: textController,
                             style: TextStyle(
-                              fontSize: width * 0.035,
+                              fontSize: sizer.w(15),
                               color: AppColor.textBlackColor,
                             ),
                             decoration: InputDecoration(
@@ -129,21 +127,21 @@ class ChatDetailsScreen extends StatelessWidget {
                               border: InputBorder.none,
                               hintStyle: TextStyle(
                                 color: AppColor.textGreyColor,
-                                fontSize: width * 0.035,
+                                fontSize: sizer.w(15),
                               ),
                             ),
                             cursorColor: AppColor.greenText,
                           ),
                         ),
                       ),
-                      SizedBox(width: width * 0.03),
+                      SizedBox(width: sizer.w(13)),
                       GestureDetector(
                         onTap: () {
                           textController.clear();
                         },
                         child: CircleAvatar(
                           backgroundColor: AppColor.greenText,
-                          radius: width * 0.06,
+                          radius: sizer.w(26),
                           child: Icon(
                             Icons.send,
                             color: Colors.white,

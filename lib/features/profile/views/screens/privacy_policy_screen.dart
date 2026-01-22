@@ -3,29 +3,28 @@ import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart'
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.privacyPolicy,
-
         leadingIcon: Icon(Icons.arrow_back),
       ),
       backgroundColor: AppColor.primaryColor1,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: width * 0.06,
-                vertical: height * 0.01,
+                horizontal: sizer.w(26),
+                vertical: sizer.h(10),
               ),
               child: SingleChildScrollView(
                 child: Column(
@@ -33,34 +32,33 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   children: [
                     MyMontserratText(
                       text: "Lorem ipsum dolor sit amet consectetur.",
-                      fontSize: width * 0.04,
+                      fontSize: sizer.w(17),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                     ),
-                    SizedBox(height: height * 0.03),
+                    SizedBox(height: sizer.h(28)),
                     MyMontserratText(
                       maxLines: 20,
                       text:
                           """Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.""",
-                      fontSize: width * 0.03,
+                      fontSize: sizer.w(13),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textGreyColor,
                     ),
-                    SizedBox(height: height * 0.03),
-
+                    SizedBox(height: sizer.h(28)),
                     MyMontserratText(
                       text:
                           "Lorem ipsum dolor sit amet consectetur adwfsdfd  hfgfg.",
-                      fontSize: width * 0.04,
+                      fontSize: sizer.w(17),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                     ),
-                    SizedBox(height: height * 0.025),
+                    SizedBox(height: sizer.h(23)),
                     MyMontserratText(
                       maxLines: 30,
                       text:
                           """Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.""",
-                      fontSize: width * 0.03,
+                      fontSize: sizer.w(13),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textGreyColor,
                     ),

@@ -25,8 +25,6 @@ class ChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
@@ -36,11 +34,11 @@ class ChangePasswordScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05,
-                vertical: height * 0.00,
+                horizontal: sizer.w(21),
+                vertical: sizer.h(0),
               ),
               child: Form(
                 key: _formKey,
@@ -63,8 +61,8 @@ class ChangePasswordScreen extends StatelessWidget {
                         isPassword: controller.isObscure.value,
                         prefixIcon: SvgPicture.asset(
                           AppSvg.lock,
-                          height: height * 0.03,
-                          width: width * 0.01,
+                          height: sizer.h(28),
+                          width: sizer.w(4),
                         ),
                         suffixIcon: GestureDetector(
                           onTap: controller.togglePasswordVisibility,
@@ -72,8 +70,8 @@ class ChangePasswordScreen extends StatelessWidget {
                             controller.isObscure.value
                                 ? AppSvg.eyeClose
                                 : AppSvg.eyeOpen,
-                            height: height * 0.03,
-                            width: width * 0.01,
+                            height: sizer.h(28),
+                            width: sizer.w(4),
                           ),
                         ),
                         fillColor: Colors.white,
@@ -96,8 +94,8 @@ class ChangePasswordScreen extends StatelessWidget {
                         isPassword: controller.isObscurenewpass.value,
                         prefixIcon: SvgPicture.asset(
                           AppSvg.lock,
-                          height: height * 0.03,
-                          width: width * 0.01,
+                          height: sizer.h(28),
+                          width: sizer.w(4),
                         ),
                         suffixIcon: GestureDetector(
                           onTap: controller.toggleNewPasswordVisibility,
@@ -105,8 +103,8 @@ class ChangePasswordScreen extends StatelessWidget {
                             controller.isObscurenewpass.value
                                 ? AppSvg.eyeClose
                                 : AppSvg.eyeOpen,
-                            height: height * 0.03,
-                            width: width * 0.01,
+                            height: sizer.h(28),
+                            width: sizer.w(4),
                           ),
                         ),
                         fillColor: Colors.white,
@@ -128,8 +126,8 @@ class ChangePasswordScreen extends StatelessWidget {
                         isPassword: controller.isObscureConfirm.value,
                         prefixIcon: SvgPicture.asset(
                           AppSvg.lock,
-                          height: height * 0.03,
-                          width: width * 0.01,
+                          height: sizer.h(28),
+                          width: sizer.w(4),
                         ),
                         suffixIcon: GestureDetector(
                           onTap: controller.toggleConfirmPasswordVisibility,
@@ -137,8 +135,8 @@ class ChangePasswordScreen extends StatelessWidget {
                             controller.isObscureConfirm.value
                                 ? AppSvg.eyeClose
                                 : AppSvg.eyeOpen,
-                            height: height * 0.03,
-                            width: width * 0.01,
+                            height: sizer.h(28),
+                            width: sizer.w(4),
                           ),
                         ),
                         fillColor: Colors.white,
@@ -150,7 +148,7 @@ class ChangePasswordScreen extends StatelessWidget {
                             ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(height: sizer.h(10)),
                     Align(
                       alignment: Alignment.centerRight,
                       child: GestureDetector(
@@ -162,7 +160,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         },
                         child: MyMontserratText(
                           text: L10n.tr.forgotpass,
-                          fontSize: width * 0.037,
+                          fontSize: sizer.w(16),
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                         ),
@@ -177,7 +175,7 @@ class ChangePasswordScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(width * 0.05),
+          padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
             onTap: () {
               // if (_formKey.currentState!.validate()) {

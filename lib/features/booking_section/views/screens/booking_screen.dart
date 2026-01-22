@@ -11,9 +11,7 @@ class BookingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
 
     List<String> tabs = [L10n.tr.scheduledTrips, L10n.tr.completedTrips];
     List<Widget> tabViews = [ScheduledTripsScreen(), CompletedTripScreen()];
@@ -25,7 +23,7 @@ class BookingScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: height * .02),
+            SizedBox(height: sizer.h(20)),
             Expanded(child: TripsTabBar(tabs: tabs, tabViews: tabViews)),
           ],
         ),

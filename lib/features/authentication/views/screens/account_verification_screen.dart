@@ -14,20 +14,18 @@ class AccountVerificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.04,
-          vertical: height * 0.023,
+          horizontal: sizer.w(17),
+          vertical: sizer.h(21),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: height * 0.1),
+            SizedBox(height: sizer.h(93)),
             Expanded(
               child: Align(
                 alignment: Alignment.center,
@@ -35,29 +33,29 @@ class AccountVerificationScreen extends StatelessWidget {
                   AppSvg.verificationTruck,
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
-                  height: width * 1.06,
-                  width: width * .9,
+                  height: sizer.w(455),
+                  width: sizer.w(387),
                 ),
               ),
             ),
-            SizedBox(height: height * 0.05),
+            SizedBox(height: sizer.h(45)),
             MyMontserratText(
               textAlign: TextAlign.start,
               text: L10n.tr.accountVerification,
-              fontSize: width * 0.074,
+              fontSize: sizer.w(32),
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
               maxLines: 1,
             ),
-            SizedBox(height: height * 0.01),
+            SizedBox(height: sizer.h(10)),
             MyMontserratText(
               text: L10n.tr.accountVerificationDescription,
-              fontSize: width * 0.037,
+              fontSize: sizer.w(16),
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
               maxLines: 4,
             ),
-            SizedBox(height: height * 0.08),
+            SizedBox(height: sizer.h(75)),
             ReusableButton(
               onTap: () {
                 context.go(AppRoutes.bottomBar);
@@ -66,7 +64,7 @@ class AccountVerificationScreen extends StatelessWidget {
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),
-            SizedBox(height: height * 0.1),
+            SizedBox(height: sizer.h(93)),
           ],
         ),
       ),

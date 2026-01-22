@@ -22,8 +22,6 @@ class MyProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -34,13 +32,13 @@ class MyProfileScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
             Center(
               child: Stack(
                 children: [
                   Obx(
                     () => CircleAvatar(
-                      radius: 50,
+                      radius: sizer.w(50),
                       backgroundColor: AppColor.profileBlack,
                       backgroundImage:
                           controller.pickedImage.value != null
@@ -99,8 +97,8 @@ class MyProfileScreen extends StatelessWidget {
                     keyboardType: TextInputType.visiblePassword,
                     prefixIcon: SvgPicture.asset(
                       AppSvg.profileLogo,
-                      height: height * 0.03,
-                      width: width * 0.01,
+                      height: sizer.h(28),
+                      width: sizer.w(4),
                     ),
 
                     fillColor: Colors.white,
@@ -122,8 +120,8 @@ class MyProfileScreen extends StatelessWidget {
                     keyboardType: TextInputType.phone,
                     prefixIcon: SvgPicture.asset(
                       AppSvg.lock,
-                      height: height * 0.03,
-                      width: width * 0.01,
+                      height: sizer.h(28),
+                      width: sizer.w(4),
                     ),
                     fillColor: Colors.white,
                     validator: Validator.validateContactNo,
@@ -142,8 +140,8 @@ class MyProfileScreen extends StatelessWidget {
                     keyboardType: TextInputType.emailAddress,
                     prefixIcon: SvgPicture.asset(
                       AppSvg.emailIcon,
-                      height: height * 0.03,
-                      width: width * 0.01,
+                      height: sizer.h(28),
+                      width: sizer.w(4),
                     ),
                     fillColor: Colors.white,
                     validator: Validator.validateEmail,
@@ -160,15 +158,15 @@ class MyProfileScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(width * 0.05),
+          padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
             onTap: () {
               // controller.updateProfile(context);
               showSuccessSnackbar(context, "Profile Updated successfully !");
               context.pop();
             },
-            height: height * 0.06,
-            width: width,
+            height: sizer.h(56),
+            width: double.infinity,
             text: L10n.tr.submit,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

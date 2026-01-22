@@ -8,16 +8,14 @@ class CompletedTripScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Center(
           child: Column(
-            spacing: width * 0.035,
+            spacing: sizer.w(15),
             children: [
-              SizedBox(height: width * .005),
+              SizedBox(height: sizer.w(2)),
               TripContainer(
                 tripId: "08764892",
                 imageUrl: AppImages.profileDummy,

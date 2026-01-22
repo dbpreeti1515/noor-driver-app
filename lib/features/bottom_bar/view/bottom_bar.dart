@@ -34,7 +34,7 @@ class BottomBarScreen extends StatelessWidget {
               BoxShadow(
                 color: AppColor.black.withAlpha((0.05 * 255).round()),
                 blurRadius: sizer.w(15),
-                offset: Offset(0, 3),
+                offset: Offset(0, sizer.h(3)),
               ),
             ],
           ),

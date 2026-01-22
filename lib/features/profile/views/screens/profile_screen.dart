@@ -86,7 +86,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        SizedBox(height: sizer.w(5)),
+                        SizedBox(height: sizer.h(5)),
 
                         MyMontserratText(
                           text: '9991239992',

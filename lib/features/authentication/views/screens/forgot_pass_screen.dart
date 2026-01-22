@@ -23,15 +23,13 @@ class ForgotPassScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = AppSizer.width;
-    final height = AppSizer.height;
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(10),
         ),
         child: SingleChildScrollView(
           child: Form(
@@ -39,25 +37,25 @@ class ForgotPassScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.08),
+                SizedBox(height: sizer.h(80)),
                 GestureDetector(
                   onTap: () {
                     context.pop();
                   },
                   child: SvgPicture.asset(
                     AppSvg.backbutton,
-                    height: height * 0.013,
-                    width: width * 0.014,
+                    height: sizer.h(12),
+                    width: sizer.w(6),
                   ),
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: sizer.h(20)),
                 MyMontserratText(
                   text: L10n.tr.forgotYourPass,
                   fontSize: sizer.w(24),
                   fontWeight: FontWeight.w700,
                   color: AppColor.primaryColor2,
                 ),
-                SizedBox(height: height * 0.005),
+                SizedBox(height: sizer.h(5)),
                 MyMontserratText(
                   text: L10n.tr.forgetDescription,
                   fontSize: sizer.w(15),
@@ -72,11 +70,11 @@ class ForgotPassScreen extends StatelessWidget {
                   labalFontWeight: FontWeight.w600,
                   controller: controller.emailController,
                   hintText: L10n.tr.enterEmail,
-                  borderRadius: width * .03,
+                  borderRadius: sizer.w(12),
                   prefixIcon: SvgPicture.asset(
                     AppSvg.emailIcon,
-                    height: height * 0.03,
-                    width: width * 0.01,
+                    height: sizer.h(28),
+                    width: sizer.w(4),
                     fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
@@ -89,8 +87,8 @@ class ForgotPassScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.09,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(85),
         ),
         child: ReusableButton(
           onTap: () {

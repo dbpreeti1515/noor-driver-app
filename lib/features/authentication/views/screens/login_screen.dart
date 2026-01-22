@@ -48,7 +48,7 @@ class LoginScreen extends StatelessWidget {
                 children: [
                   SizedBox(height: height * 0.03),
                   SvgPicture.asset(
-                    AppSvg.logo,
+                    AppSvg.logo2,
                     height: width * 0.14,
                     width: width * 0.517,
                     fit: BoxFit.contain,

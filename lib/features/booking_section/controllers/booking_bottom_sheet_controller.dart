@@ -19,6 +19,10 @@ class DropPoint {
   final String date;
   final String phone;
   final String time;
+  final String orderType;
+  final String approximateWeight;
+  final String dimensions;
+  final String description;
 
   DropPoint({
     required this.address,
@@ -26,6 +30,11 @@ class DropPoint {
     required this.date,
     required this.phone,
     required this.time,
+    this.orderType = "Liquid Product",
+    this.approximateWeight = "40 Kg",
+    this.dimensions = "30 X 20 X 10 cm",
+    this.description =
+        "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
   });
 }
 
@@ -48,6 +57,11 @@ class BookingBottomSheetController extends GetxController {
           date: "26/08/2025",
           phone: "987 987 9876",
           time: "12:30pm",
+          orderType: "Liquid Product",
+          approximateWeight: "40 Kg",
+          dimensions: "30 X 20 X 10 cm",
+          description:
+              "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
         ),
         DropPoint(
           address: "8734 Preston Rd. Inglewood, Maine 98380",
@@ -55,6 +69,10 @@ class BookingBottomSheetController extends GetxController {
           date: "26/08/2025",
           phone: "878 787 7878",
           time: "3:00pm",
+          orderType: "Electronics",
+          approximateWeight: "5 Kg",
+          dimensions: "10 X 10 X 5 cm",
+          description: "Latest model smartphone with high resolution camera.",
         ),
       ].obs;
 
@@ -146,6 +164,11 @@ class BookingBottomSheetController extends GetxController {
         date: "26/08/2025",
         phone: "987 987 9876",
         time: "12:30pm",
+        orderType: "Liquid Product",
+        approximateWeight: "40 Kg",
+        dimensions: "30 X 20 X 10 cm",
+        description:
+            "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
       ),
       DropPoint(
         address: "8734 Preston Rd. Inglewood, Maine 98380",
@@ -153,6 +176,10 @@ class BookingBottomSheetController extends GetxController {
         date: "26/08/2025",
         phone: "878 787 7878",
         time: "3:00pm",
+        orderType: "Electronics",
+        approximateWeight: "5 Kg",
+        dimensions: "10 X 10 X 5 cm",
+        description: "Latest model smartphone with high resolution camera.",
       ),
     ]);
 

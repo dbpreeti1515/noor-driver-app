@@ -11,6 +11,7 @@ import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
   final String origin;
@@ -18,8 +19,9 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
   final ForgetOtpController controller = Get.put(ForgetOtpController());
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    AppSizer(context);
+    final width = AppSizer.width;
+    final height = AppSizer.height;
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(

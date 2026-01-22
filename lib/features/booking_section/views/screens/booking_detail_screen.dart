@@ -8,13 +8,16 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class BookingDetailScreen extends StatelessWidget {
   const BookingDetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    AppSizer(context);
+    final width = AppSizer.width;
+    final height = AppSizer.height;
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.bookingDetail,
@@ -27,9 +30,9 @@ class BookingDetailScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Center(
           child: Column(
-            spacing: mq.height * 0.02,
+            spacing: height * 0.02,
             children: [
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: height * .01),
               DeliveryPointCard(
                 heading: "Pickup Detail",
                 label: "Pick-Up",
@@ -73,7 +76,7 @@ class BookingDetailScreen extends StatelessWidget {
                 svgIconPath: AppSvg.dropOff,
               ),
 
-              SizedBox(height: mq.height * .1),
+              SizedBox(height: height * .1),
             ],
           ),
         ),
@@ -81,8 +84,8 @@ class BookingDetailScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: mq.width * 0.05,
-            vertical: mq.width * 0.1,
+            horizontal: width * 0.05,
+            vertical: width * 0.1,
           ),
           child: ReusableButton(
             onTap: () {

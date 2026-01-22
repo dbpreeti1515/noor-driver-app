@@ -17,8 +17,8 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final width = AppSizer.width;
+    final height = AppSizer.height;
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -42,6 +42,7 @@ class OnboardingScreen extends StatelessWidget {
                 child: PageView.builder(
                   controller: controller.pageController,
                   onPageChanged: controller.onPageUpdateIndicator,
+
                   itemCount: controller.heading.length,
                   itemBuilder: (context, index) {
                     return Align(
@@ -100,8 +101,8 @@ class OnboardingInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final width = AppSizer.width;
+    final height = AppSizer.height;
     final sizer = AppSizer(context);
     final controller = Get.find<OnbaordingController>();
 

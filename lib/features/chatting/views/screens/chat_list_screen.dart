@@ -4,17 +4,19 @@ import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/chatting/views/widgets/chat_tile.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ChatListScreen extends StatelessWidget {
   const ChatListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    AppSizer(context);
+    final width = AppSizer.width;
     return Scaffold(
       appBar: SimpleAppbar(title: L10n.tr.chat),
       body: Padding(
-        padding: EdgeInsets.all(mq.width * .01),
+        padding: EdgeInsets.all(width * .01),
         child: ListView(
           children: [
             ChatTile(

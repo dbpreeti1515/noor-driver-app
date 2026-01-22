@@ -3,13 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/trip_container.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ScheduledTripsScreen extends StatelessWidget {
   const ScheduledTripsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // var mq = MediaQuery.of(context).size;
+    AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Center(

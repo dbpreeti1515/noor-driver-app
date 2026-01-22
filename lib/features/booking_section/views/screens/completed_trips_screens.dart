@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/trip_container.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class CompletedTripScreen extends StatelessWidget {
   const CompletedTripScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    AppSizer(context);
+    final width = AppSizer.width;
+    final height = AppSizer.height;
     return Scaffold(
       body: SingleChildScrollView(
         child: Center(
           child: Column(
-            spacing: mq.width * 0.035,
+            spacing: width * 0.035,
             children: [
-              SizedBox(height: mq.width * .005),
+              SizedBox(height: width * .005),
               TripContainer(
                 tripId: "08764892",
                 imageUrl: AppImages.profileDummy,

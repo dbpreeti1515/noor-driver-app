@@ -4,6 +4,7 @@ import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class TripContainer extends StatelessWidget {
   final String? tripId;
@@ -25,18 +26,19 @@ class TripContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    AppSizer(context);
+    final width = AppSizer.width;
 
     return Container(
-      height: mq.width * 0.42,
-      width: mq.width * 0.9,
-      padding: EdgeInsets.all(mq.width * 0.025),
+      height: width * 0.42,
+      width: width * 0.9,
+      padding: EdgeInsets.all(width * 0.025),
       decoration: BoxDecoration(
         border: Border.all(
-          width: mq.width * 0.005,
+          width: width * 0.005,
           color: AppColor.black.withAlpha((.08 * 255).round()),
         ),
-        borderRadius: BorderRadius.circular(mq.width * 0.03),
+        borderRadius: BorderRadius.circular(width * 0.03),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,7 +47,7 @@ class TripContainer extends StatelessWidget {
           MyMontserratText(
             text: 'Trip ID : ${tripId ?? ''}',
             color: AppColor.greenText,
-            fontSize: mq.width * 0.027,
+            fontSize: width * 0.027,
           ),
           CustumerCard(
             imageUrl: imageUrl ?? AppImages.profileDummy,
@@ -57,12 +59,12 @@ class TripContainer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SvgPicture.asset(AppSvg.location2),
-              SizedBox(width: mq.width * 0.01),
+              SizedBox(width: width * 0.01),
               Expanded(
                 child: MyMontserratText(
                   text: address ?? '',
                   color: AppColor.textGreyColor,
-                  fontSize: mq.width * 0.032,
+                  fontSize: width * 0.032,
                   fontWeight: FontWeight.w500,
                   maxLines: 2,
                 ),
@@ -93,7 +95,8 @@ class CustumerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    AppSizer(context);
+    final width = AppSizer.width;
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -103,36 +106,36 @@ class CustumerCard extends StatelessWidget {
                 ? Image.asset(
                   imageUrl!,
                   fit: BoxFit.cover,
-                  width: mq.width * 0.14,
-                  height: mq.width * 0.14,
+                  width: width * 0.14,
+                  height: width * 0.14,
                 )
                 : SvgPicture.asset(
                   AppSvg.dummyNoProfile,
-                  width: mq.width * 0.14,
-                  height: mq.width * 0.14,
+                  width: width * 0.14,
+                  height: width * 0.14,
                 ),
       ),
       title: MyMontserratText(
         text: name ?? '',
         color: AppColor.black,
-        fontSize: mq.width * 0.037,
+        fontSize: width * 0.037,
         fontWeight: FontWeight.w500,
       ),
       subtitle: MyMontserratText(
         text: 'Contact No. ${number ?? ''}',
         color: AppColor.textGrey,
-        fontSize: mq.width * 0.027,
+        fontSize: width * 0.027,
         fontWeight: FontWeight.w500,
       ),
       trailing:
           trailingIcon
               ? Padding(
-                padding: EdgeInsets.all(mq.width * .03),
+                padding: EdgeInsets.all(width * .03),
                 child: InkWell(
                   onTap: onTap,
                   child: Icon(
                     Icons.arrow_forward_ios,
-                    size: mq.width * 0.055,
+                    size: width * 0.055,
                     color: AppColor.sheltenGrey,
                   ),
                 ),

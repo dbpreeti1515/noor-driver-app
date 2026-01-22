@@ -23,8 +23,8 @@ class CreatePasswordScreen extends StatelessWidget {
   final formKey1 = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final width = AppSizer.width;
+    final height = AppSizer.height;
     final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(

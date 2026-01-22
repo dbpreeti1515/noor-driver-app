@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/booking_bottom_sheet_controller.dart';
-import 'package:seer_app_driver_side/features/booking_section/views/widgets/delivery_point_card.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/widgets/expandable_delivery_card.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/trip_container.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
@@ -317,67 +317,72 @@ class BookingBottomSheet extends StatelessWidget {
     final width = AppSizer.width;
     final height = AppSizer.height;
     return _baseContainer(
-      Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MyMontserratText(
-            text: L10n.tr.selectDeliveryAddress,
-            fontSize: width * .037,
-            color: AppColor.greenText,
-            fontWeight: FontWeight.w600,
-          ),
-          SizedBox(height: width * .01),
-          MyMontserratText(
-            text: L10n.tr.selectAddressDescription,
-            fontSize: width * .032,
-            color: AppColor.black,
-            maxLines: 2,
-            textAlign: TextAlign.center,
-            fontWeight: FontWeight.w500,
-          ),
-          SizedBox(height: height * .04),
-          Obx(
-            () => Column(
-              children: List.generate(controller.remainingDropPoints.length, (
-                index,
-              ) {
-                final drop = controller.remainingDropPoints[index];
-                return Padding(
-                  padding: EdgeInsets.only(bottom: height * .01),
-                  child: GestureDetector(
-                    onTap: () => controller.selectDrop(index),
-                    child: DeliveryPointCard(
-                      label: L10n.tr.dropoff,
-                      address: drop.address,
-                      nameTitle: L10n.tr.receiverName,
-                      name: drop.name,
-                      dateTitle: L10n.tr.dropOffDate,
-                      date: drop.date,
-                      phoneTitle: L10n.tr.phoneNumber,
-                      phoneNumber: drop.phone,
-                      timeTitle: L10n.tr.dropOffTime,
-                      time: drop.time,
-                      svgIconPath: AppSvg.dropOff,
-                      isSelected: controller.selectedDropIndex.value == index,
-                    ),
-                  ),
-                );
-              }),
-            ),
-          ),
-          SizedBox(height: height * .04),
-          Obx(
-            () => SafeArea(
-              child: ReusableButton2(
-                onTap: controller.nextStage,
-                text: L10n.tr.selectAndStartDelivery,
-                textColor: AppColor.white,
-                isEnable: controller.isDropSelected.value,
+      ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: height * 0.8),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MyMontserratText(
+                text: L10n.tr.selectDeliveryAddress,
+                fontSize: width * .037,
+                color: AppColor.greenText,
+                fontWeight: FontWeight.w600,
               ),
-            ),
+              SizedBox(height: width * .01),
+              MyMontserratText(
+                text: L10n.tr.selectAddressDescription,
+                fontSize: width * .032,
+                color: AppColor.black,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                fontWeight: FontWeight.w500,
+              ),
+              SizedBox(height: height * .04),
+              Obx(
+                () => Column(
+                  children: List.generate(
+                    controller.remainingDropPoints.length,
+                    (index) {
+                      final drop = controller.remainingDropPoints[index];
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: height * .01),
+                        child: GestureDetector(
+                          onTap: () => controller.selectDrop(index),
+                          child: ExpandableDeliveryCard(
+                            title: L10n.tr.dropoff,
+                            address: drop.address,
+                            reviverName: drop.name,
+                            reviverNumber: drop.phone,
+                            orderType: drop.orderType,
+                            approximateWeight: drop.approximateWeight,
+                            dimensions: drop.dimensions,
+                            description: drop.description,
+                            svgIconPath: AppSvg.dropOff,
+                            isSelected:
+                                controller.selectedDropIndex.value == index,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(height: height * .04),
+              Obx(
+                () => SafeArea(
+                  child: ReusableButton2(
+                    onTap: controller.nextStage,
+                    text: L10n.tr.selectAndStartDelivery,
+                    textColor: AppColor.white,
+                    isEnable: controller.isDropSelected.value,
+                  ),
+                ),
+              ),
+              SizedBox(height: height * 0.035),
+            ],
           ),
-          SizedBox(height: height * 0.035),
-        ],
+        ),
       ),
     );
   }

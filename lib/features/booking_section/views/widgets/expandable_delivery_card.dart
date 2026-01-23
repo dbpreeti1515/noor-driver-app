@@ -53,16 +53,14 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
 
     return Container(
-      width: width * 0.9,
-      padding: EdgeInsets.all(width * 0.04),
+      width: sizer.w(387),
+      padding: EdgeInsets.all(sizer.w(17)),
       decoration: BoxDecoration(
         color: widget.isSelected ? AppColor.lightGreenBg : Colors.white,
-        borderRadius: BorderRadius.circular(width * 0.035),
+        borderRadius: BorderRadius.circular(sizer.w(15)),
         border: Border.all(
           width: 1,
           color:
@@ -85,8 +83,8 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SvgPicture.asset(widget.svgIconPath, width: width * 0.11),
-                SizedBox(width: width * 0.03),
+                SvgPicture.asset(widget.svgIconPath, width: sizer.w(47)),
+                SizedBox(width: sizer.w(13)),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +94,7 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                         children: [
                           MyMontserratText(
                             text: widget.title,
-                            fontSize: width * 0.038, // Slightly larger
+                            fontSize: sizer.w(16), // Slightly larger
                             fontWeight: FontWeight.w700,
                             color: AppColor.shelterBlack,
                           ),
@@ -104,18 +102,18 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                             _isExpanded
                                 ? Icons.keyboard_arrow_up
                                 : Icons.keyboard_arrow_down,
-                            size: width * 0.057,
+                            size: sizer.w(25),
                             color: AppColor.shelterBlack,
                           ),
                         ],
                       ),
-                      SizedBox(height: width * 0.01),
+                      SizedBox(height: sizer.w(4)),
                       MyMontserratText(
                         text: widget.address,
                         color: AppColor.grey,
                         fontWeight: FontWeight.w500,
                         maxLines: 2,
-                        fontSize: width * 0.03, // Slightly larger
+                        fontSize: sizer.w(13), // Slightly larger
                       ),
                     ],
                   ),
@@ -130,19 +128,19 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
             secondChild: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.02),
+                SizedBox(height: sizer.h(19)),
                 if (widget.senderName != null) ...[
                   // Pick Up Layout
                   _buildGridRow(
-                    width,
+                    sizer,
                     label1: "Sender Name",
                     value1: widget.senderName ?? '',
                     label2: "Phone Number",
                     value2: widget.senderNumber ?? '',
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(19)),
                   _buildGridRow(
-                    width,
+                    sizer,
                     label1: "Pick-Up Date",
                     value1: widget.pickupDate ?? '',
                     label2: "Pick-Up Time",
@@ -151,29 +149,29 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                 ] else ...[
                   // Drop Off Layout
                   _buildGridRow(
-                    width,
+                    sizer,
                     label1: "Reviver Name",
                     value1: widget.reviverName ?? '',
                     label2: "Reviver Number",
                     value2: widget.reviverNumber ?? '',
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(19)),
                   _buildGridRow(
-                    width,
+                    sizer,
                     label1: "Order Type",
                     value1: widget.orderType ?? '',
                     label2: "Approximate Weight",
                     value2: widget.approximateWeight ?? '',
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(19)),
                   _buildDataBlock(
-                    width,
+                    sizer,
                     "Length X Width X Height",
                     widget.dimensions ?? '',
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(19)),
                   _buildDataBlock(
-                    width,
+                    sizer,
                     "Delivery Product Description",
                     widget.description ?? '',
                   ),
@@ -192,7 +190,7 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
   }
 
   Widget _buildGridRow(
-    double width, {
+    AppSizer sizer, {
     required String label1,
     required String value1,
     required String label2,
@@ -201,27 +199,27 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: _buildDataBlock(width, label1, value1)),
-        SizedBox(width: width * 0.02),
-        Expanded(child: _buildDataBlock(width, label2, value2)),
+        Expanded(child: _buildDataBlock(sizer, label1, value1)),
+        SizedBox(width: sizer.w(9)),
+        Expanded(child: _buildDataBlock(sizer, label2, value2)),
       ],
     );
   }
 
-  Widget _buildDataBlock(double width, String label, String value) {
+  Widget _buildDataBlock(AppSizer sizer, String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyMontserratText(
           text: label,
-          fontSize: width * 0.033,
+          fontSize: sizer.w(14),
           fontWeight: FontWeight.w600,
           color: AppColor.shelterBlack,
         ),
-        SizedBox(height: width * 0.01),
+        SizedBox(height: sizer.w(4)),
         MyMontserratText(
           text: value,
-          fontSize: width * 0.03, // Consistent font size
+          fontSize: sizer.w(13), // Consistent font size
           fontWeight: FontWeight.w500,
           color: AppColor.grey,
           maxLines: 10,

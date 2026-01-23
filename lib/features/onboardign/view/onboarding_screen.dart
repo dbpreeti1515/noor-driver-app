@@ -19,8 +19,6 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final height = AppSizer.height;
-    final width = AppSizer.width;
 
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
@@ -34,8 +32,8 @@ class OnboardingScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.023,
+          horizontal: sizer.w(22),
+          vertical: sizer.h(21),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,8 +73,8 @@ class OnboardingScreen extends StatelessWidget {
                                 controller.items[index].svgPath,
                                 fit: BoxFit.cover,
                                 alignment: Alignment.center,
-                                height: width * 1.06,
-                                width: width * .9,
+                                height: sizer.w(456),
+                                width: sizer.w(387),
                               ),
                             );
                           }),
@@ -118,8 +116,8 @@ class OnboardingScreen extends StatelessWidget {
                       );
                     },
                     effect: ExpandingDotsEffect(
-                      dotHeight: height * 0.012,
-                      dotWidth: width * 0.035,
+                      dotHeight: sizer.h(11),
+                      dotWidth: sizer.w(15),
                       dotColor: AppColor.primaryColor2.withAlpha(
                         (0.5 * 255).round(),
                       ),
@@ -174,15 +172,13 @@ class OnboardingInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = AppSizer.width;
-
     final sizer = AppSizer(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: width * 0.8,
+          width: sizer.w(344),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -204,7 +200,7 @@ class OnboardingInfo extends StatelessWidget {
                   child: MyMontserratText(
                     textAlign: TextAlign.start,
                     text: item.title,
-                    fontSize: width * 0.074,
+                    fontSize: sizer.w(32),
                     fontWeight: FontWeight.w700,
                     color: AppColor.textColor,
                     maxLines: 2,
@@ -232,7 +228,7 @@ class OnboardingInfo extends StatelessWidget {
             },
             child: MyMontserratText(
               text: item.description,
-              fontSize: width * 0.039,
+              fontSize: sizer.w(17),
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
               maxLines: 4,

@@ -16,15 +16,20 @@ class ScheduledTripsScreen extends StatelessWidget {
         child: Center(
           child: Column(
             children: [
-              TripContainer(
-                tripId: "08764892",
-                imageUrl: AppImages.profileDummy,
-                name: "Cameron Williamson",
-                number: "9876543210",
-                address: "4517 Washington Ave. Manchester, Kentucky 39495",
+              GestureDetector(
                 onTap: () {
                   context.pushNamed(RouteConstants.bookingDetailScreen);
                 },
+                child: TripContainer(
+                  tripId: "08764892",
+                  imageUrl: AppImages.profileDummy,
+                  name: "Cameron Williamson",
+                  number: "9876543210",
+                  address: "4517 Washington Ave. Manchester, Kentucky 39495",
+                  onTap: () {
+                    context.pushNamed(RouteConstants.bookingDetailScreen);
+                  },
+                ),
               ),
             ],
           ),

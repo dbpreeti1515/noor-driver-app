@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/booking_bottom_sheet_controller.dart';
-import 'package:seer_app_driver_side/features/booking_section/views/widgets/delivery_point_card.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/widgets/expandable_delivery_card.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/trip_container.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
@@ -366,10 +366,22 @@ class BookingBottomSheet extends StatelessWidget {
                 textColor: AppColor.white,
                 isEnable: controller.isDropSelected.value,
               ),
-            ),
+              SizedBox(height: height * .04),
+              Obx(
+                () => SafeArea(
+                  child: ReusableButton2(
+                    onTap: controller.nextStage,
+                    text: L10n.tr.selectAndStartDelivery,
+                    textColor: AppColor.white,
+                    isEnable: controller.isDropSelected.value,
+                  ),
+                ),
+              ),
+              SizedBox(height: height * 0.035),
+            ],
           ),
-          SizedBox(height: sizer.h(33)),
         ],
+
       ),
     );
   }

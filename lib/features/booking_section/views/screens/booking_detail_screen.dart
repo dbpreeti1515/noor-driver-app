@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
-import 'package:seer_app_driver_side/features/booking_section/views/widgets/delivery_point_card.dart';
+import 'package:seer_app_driver_side/features/booking_section/views/widgets/expandable_delivery_card.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -34,43 +34,36 @@ class BookingDetailScreen extends StatelessWidget {
               DeliveryPointCard(
                 heading: "Pickup Detail",
                 label: "Pick-Up",
+
                 address: "2972 Westheimer Rd. Santa Ana, Illinois 85486",
-                nameTitle: "Sender Name",
-                name: "Abdulla Noor",
-                dateTitle: "Pick-Up Date",
-                date: "25/08/2025",
-                phoneTitle: "Phone Number",
-                phoneNumber: "123 123 1234",
-                timeTitle: "Pick-Up Time",
-                time: "10:00pm",
+                senderName: "Abdullah Noor",
+                senderNumber: "123 123 1234",
+                pickupDate: "20/07/2025",
+                pickupTime: "03:00 PM",
                 svgIconPath: AppSvg.pickUp,
               ),
-              DeliveryPointCard(
-                heading: "Drop-off Detail",
-                label: "Drop-Off",
-                address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                nameTitle: "Receiver Name",
-                name: "Prashant Kushwaha",
-                dateTitle: "Drop-Off Date",
-                date: "26/08/2025",
-                phoneTitle: "Phone Number",
-                phoneNumber: "987 987 9876",
-                timeTitle: "Drop-Off Time",
-                time: "12:30pm",
+              ExpandableDeliveryCard(
+                title: "Drop Off",
+                address: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+                reviverName: "Prashant Kushwaha",
+                reviverNumber: "999 399 9257",
+                orderType: "Liquid Product",
+                approximateWeight: "40 Kg",
+                dimensions: "30 X 20 X 10 cm",
+                description:
+                    "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
                 svgIconPath: AppSvg.dropOff,
               ),
-              DeliveryPointCard(
-                heading: "Drop-off Detail",
-                label: "Drop-Off",
+              ExpandableDeliveryCard(
+                title: "Drop Off",
                 address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                nameTitle: "Receiver Name",
-                name: "Archit Barman",
-                dateTitle: "Drop-Off Date",
-                date: "26/08/2025",
-                phoneTitle: "Phone Number",
-                phoneNumber: "987 987 9876",
-                timeTitle: "Drop-Off Time",
-                time: "12:30pm",
+                reviverName: "Archit Barman",
+                reviverNumber: "987 987 9876",
+                orderType: "Liquid Product",
+                approximateWeight: "40 Kg",
+                dimensions: "30 X 20 X 10 cm",
+                description:
+                    "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
                 svgIconPath: AppSvg.dropOff,
               ),
 

@@ -9,6 +9,7 @@ class AppSvg {
   static const String warningIcon = "assets/homePageIcons/wraningIcon.svg";
   static const String obboard3 = 'assets/svgs/Onboarding_3.svg';
   static const String logo = 'assets/svgs/logo.svg';
+  static const String logo2 = 'assets/svgs/logo2.svg';
   static const String profileLogo = 'assets/svgs/profile_icon.svg';
   static const String lock = 'assets/svgs/lock.svg';
   static const String eyeOpen = 'assets/svgs/eyeOpen.svg';

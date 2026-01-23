@@ -23,15 +23,13 @@ class CreatePasswordScreen extends StatelessWidget {
   final formKey1 = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    final width = AppSizer.width;
-    final height = AppSizer.height;
     final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.01,
+            horizontal: sizer.w(21),
+            vertical: sizer.h(10),
           ),
           child: SingleChildScrollView(
             child: Form(
@@ -39,7 +37,7 @@ class CreatePasswordScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: height * 0.08),
+                  SizedBox(height: sizer.h(80)),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -49,30 +47,30 @@ class CreatePasswordScreen extends StatelessWidget {
                         },
                         child: SvgPicture.asset(
                           AppSvg.backbutton,
-                          height: height * 0.013,
-                          width: width * 0.014,
+                          height: sizer.h(12),
+                          width: sizer.w(6),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: sizer.h(30)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.createPassword,
                     fontWeight: FontWeight.w700,
                     color: AppColor.primaryColor2,
-                    fontSize: width * 0.060,
+                    fontSize: sizer.w(26),
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(10)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
                     text: L10n.tr.createPassDescription,
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
                     maxLines: 5,
-                    fontSize: width * 0.031,
+                    fontSize: sizer.w(13),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(20)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.newPassword,
@@ -84,14 +82,14 @@ class CreatePasswordScreen extends StatelessWidget {
                     () => CustomTextField(
                       validator: Validator.validatePassword,
                       controller: controller.newPasswordController,
-                      borderRadius: width * .03,
+                      borderRadius: sizer.w(12),
                       hintText: L10n.tr.createNewPasswordHint,
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscure.value,
                       prefixIcon: SvgPicture.asset(
                         AppSvg.lock,
-                        height: height * 0.03,
-                        width: width * 0.01,
+                        height: sizer.h(28),
+                        width: sizer.w(4),
                         fit: BoxFit.scaleDown,
                       ),
                       suffixIcon: GestureDetector(
@@ -100,15 +98,15 @@ class CreatePasswordScreen extends StatelessWidget {
                           controller.isObscure.value
                               ? AppSvg.eyeClose
                               : AppSvg.eyeOpen,
-                          height: height * 0.03,
-                          width: width * 0.01,
+                          height: sizer.h(28),
+                          width: sizer.w(4),
                           fit: BoxFit.scaleDown,
                         ),
                       ),
                       fillColor: Colors.white,
                     ),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(20)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
                     text: L10n.tr.confirmPassword,
@@ -124,15 +122,15 @@ class CreatePasswordScreen extends StatelessWidget {
                             valController:
                                 controller.newPasswordController.text,
                           ),
-                      borderRadius: width * .03,
+                      borderRadius: sizer.w(12),
                       controller: controller.confirmPasswordController,
                       hintText: L10n.tr.confirmPasswordHint,
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscureConfirm.value,
                       prefixIcon: SvgPicture.asset(
                         AppSvg.lock,
-                        height: height * 0.03,
-                        width: width * 0.01,
+                        height: sizer.h(28),
+                        width: sizer.w(4),
                         fit: BoxFit.scaleDown,
                       ),
                       suffixIcon: GestureDetector(
@@ -141,8 +139,8 @@ class CreatePasswordScreen extends StatelessWidget {
                           controller.isObscureConfirm.value
                               ? AppSvg.eyeClose
                               : AppSvg.eyeOpen,
-                          height: height * 0.03,
-                          width: width * 0.01,
+                          height: sizer.h(28),
+                          width: sizer.w(4),
                           fit: BoxFit.scaleDown,
                         ),
                       ),
@@ -157,8 +155,8 @@ class CreatePasswordScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.09,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(85),
         ),
         child: ReusableButton(
           onTap:

@@ -15,8 +15,6 @@ class HelpSupportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
@@ -26,23 +24,23 @@ class HelpSupportScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(19)),
             SvgPicture.asset(
               AppSvg.helpSupportImage,
-              height: height * 0.382,
-              width: width * 0.83,
+              height: sizer.h(356),
+              width: sizer.w(357),
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(19)),
             MyMontserratText(
               text: L10n.tr.howCanWeHelpYou,
-              fontSize: width * 0.041,
+              fontSize: sizer.w(18),
               fontWeight: FontWeight.w700,
               color: AppColor.black,
               letterSpacing: 1,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(19)),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -50,13 +48,13 @@ class HelpSupportScreen extends StatelessWidget {
                     children: [
                       SvgPicture.asset(
                         AppSvg.mailGreenIcon,
-                        height: width * 0.07,
-                        width: width * 0.05,
+                        height: sizer.w(30),
+                        width: sizer.w(21),
                       ),
-                      SizedBox(width: width * 0.02),
+                      SizedBox(width: sizer.w(9)),
                       MyMontserratText(
                         text: "support@gastaire.com",
-                        fontSize: width * 0.04,
+                        fontSize: sizer.w(17),
                         fontWeight: FontWeight.w500,
                         color: AppColor.mainBlack,
                       ),
@@ -69,7 +67,7 @@ class HelpSupportScreen extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(10)),
                   CustomTextField(
                     hintText: L10n.tr.haveAnyQuery,
                     maxLines: 3,
@@ -77,14 +75,14 @@ class HelpSupportScreen extends StatelessWidget {
                     isNotesField: true,
                     fillColor: Colors.white,
                   ),
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: sizer.h(28)),
 
                   ReusableButton(
                     onTap: () {
                       context.pop();
                     },
-                    height: height * 0.06,
-                    width: width,
+                    height: sizer.h(56),
+                    width: double.infinity,
                     text: L10n.tr.submit,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.primaryColor1,

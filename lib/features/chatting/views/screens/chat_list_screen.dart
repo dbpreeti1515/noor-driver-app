@@ -11,12 +11,11 @@ class ChatListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(title: L10n.tr.chat),
       body: Padding(
-        padding: EdgeInsets.all(width * .01),
+        padding: EdgeInsets.all(sizer.w(4)),
         child: ListView(
           children: [
             ChatTile(

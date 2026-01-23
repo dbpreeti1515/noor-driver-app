@@ -108,9 +108,7 @@ class BookingBottomSheet extends StatelessWidget {
     String name,
     String number,
   ) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return _baseContainer(
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,35 +120,35 @@ class BookingBottomSheet extends StatelessWidget {
             number: number,
             trailingIcon: false,
           ),
-          SizedBox(height: height * .02),
+          SizedBox(height: sizer.h(20)),
           Row(
             children: [
-              SvgPicture.asset(icon, width: width * 0.11),
-              SizedBox(width: width * 0.025),
+              SvgPicture.asset(icon, width: sizer.w(47)),
+              SizedBox(width: sizer.w(11)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     MyMontserratText(
                       text: label,
-                      fontSize: width * 0.033,
+                      fontSize: sizer.w(14),
                       fontWeight: FontWeight.w600,
                       color: AppColor.shelterBlack,
                     ),
-                    SizedBox(height: width * 0.01),
+                    SizedBox(height: sizer.w(4)),
                     MyMontserratText(
                       text: '4517 Washington Ave. Manchester, Kentucky 39495',
                       color: AppColor.grey,
                       fontWeight: FontWeight.w500,
                       maxLines: 1,
-                      fontSize: width * 0.027,
+                      fontSize: sizer.w(12),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          SizedBox(height: height * .04),
+          SizedBox(height: sizer.h(40)),
           SafeArea(
             child: ReusableButton(
               onTap: controller.nextStage,
@@ -159,7 +157,7 @@ class BookingBottomSheet extends StatelessWidget {
               textColor: AppColor.white,
             ),
           ),
-          SizedBox(height: height * 0.035),
+          SizedBox(height: sizer.h(33)),
         ],
       ),
     );
@@ -172,13 +170,11 @@ class BookingBottomSheet extends StatelessWidget {
     String number,
     List<File> targetList,
   ) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
 
     return _baseContainer(
       ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: height * 0.85),
+        constraints: BoxConstraints(maxHeight: sizer.h(790)),
         child: SingleChildScrollView(
           padding: EdgeInsets.all(16),
           child: Column(
@@ -190,13 +186,13 @@ class BookingBottomSheet extends StatelessWidget {
                 number: number,
                 trailingIcon: false,
               ),
-              SizedBox(height: width * .02),
+              SizedBox(height: sizer.w(9)),
               Obx(
                 () =>
                     targetList.isEmpty
                         ? GestureDetector(
                           onTap: () => pickImage(targetList),
-                          child: _addImagePlaceholder(width),
+                          child: _addImagePlaceholder(sizer),
                         )
                         : Wrap(
                           spacing: 10,
@@ -208,17 +204,17 @@ class BookingBottomSheet extends StatelessWidget {
                                 targetList[index],
                                 index,
                                 (i) => removeImage(targetList, i),
-                                width,
+                                sizer,
                               ),
                             ),
                             GestureDetector(
                               onTap: () => pickImage(targetList),
-                              child: _addImagePlaceholder(width),
+                              child: _addImagePlaceholder(sizer),
                             ),
                           ],
                         ),
               ),
-              SizedBox(height: height * .04),
+              SizedBox(height: sizer.h(40)),
               SafeArea(
                 child: ReusableButton(
                   onTap: controller.nextStage,
@@ -227,7 +223,7 @@ class BookingBottomSheet extends StatelessWidget {
                   textColor: AppColor.white,
                 ),
               ),
-              SizedBox(height: height * 0.035),
+              SizedBox(height: sizer.h(33)),
             ],
           ),
         ),
@@ -236,28 +232,26 @@ class BookingBottomSheet extends StatelessWidget {
   }
 
   Widget _buildOtpCard(BuildContext context, String instruction) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return _baseContainer(
       Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           MyMontserratText(
             text: L10n.tr.otpVerification,
-            fontSize: width * .055,
+            fontSize: sizer.w(24),
             color: AppColor.greenText,
             fontWeight: FontWeight.w600,
           ),
-          SizedBox(height: width * .01),
+          SizedBox(height: sizer.w(4)),
           MyMontserratText(
             text: instruction,
-            fontSize: width * .037,
+            fontSize: sizer.w(16),
             color: AppColor.black,
             fontWeight: FontWeight.w500,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: height * .04),
+          SizedBox(height: sizer.h(40)),
           Obx(
             () => PinCodeTextField(
               appContext: context,
@@ -266,14 +260,14 @@ class BookingBottomSheet extends StatelessWidget {
               keyboardType: TextInputType.number,
               textStyle: TextStyle(
                 color: AppColor.textBlackColor,
-                fontSize: width * 0.047,
+                fontSize: sizer.w(20),
                 fontWeight: FontWeight.w600,
               ),
               pinTheme: PinTheme(
                 shape: PinCodeFieldShape.box,
-                borderRadius: BorderRadius.circular(width * 0.02),
-                fieldHeight: width * 0.12,
-                fieldWidth: width * 0.12,
+                borderRadius: BorderRadius.circular(sizer.w(9)),
+                fieldHeight: sizer.w(52),
+                fieldWidth: sizer.w(52),
                 activeFillColor: AppColor.textfieldColor2,
                 inactiveFillColor: AppColor.textfieldColor2,
                 selectedFillColor: AppColor.textfieldColor2,
@@ -297,7 +291,7 @@ class BookingBottomSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             ),
           ),
-          SizedBox(height: height * .04),
+          SizedBox(height: sizer.h(40)),
           SafeArea(
             child: ReusableButton2(
               onTap: controller.nextStage,
@@ -306,67 +300,71 @@ class BookingBottomSheet extends StatelessWidget {
               isEnable: true,
             ),
           ),
-          SizedBox(height: height * 0.035),
+          SizedBox(height: sizer.h(33)),
         ],
       ),
     );
   }
 
   Widget _buildSelectDropDetail(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return _baseContainer(
-      ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: height * 0.8),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              MyMontserratText(
-                text: L10n.tr.selectDeliveryAddress,
-                fontSize: width * .037,
-                color: AppColor.greenText,
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: width * .01),
-              MyMontserratText(
-                text: L10n.tr.selectAddressDescription,
-                fontSize: width * .032,
-                color: AppColor.black,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                fontWeight: FontWeight.w500,
-              ),
-              SizedBox(height: height * .04),
-              Obx(
-                () => Column(
-                  children: List.generate(
-                    controller.remainingDropPoints.length,
-                    (index) {
-                      final drop = controller.remainingDropPoints[index];
-                      return Padding(
-                        padding: EdgeInsets.only(bottom: height * .01),
-                        child: GestureDetector(
-                          onTap: () => controller.selectDrop(index),
-                          child: ExpandableDeliveryCard(
-                            title: L10n.tr.dropoff,
-                            address: drop.address,
-                            reviverName: drop.name,
-                            reviverNumber: drop.phone,
-                            orderType: drop.orderType,
-                            approximateWeight: drop.approximateWeight,
-                            dimensions: drop.dimensions,
-                            description: drop.description,
-                            svgIconPath: AppSvg.dropOff,
-                            isSelected:
-                                controller.selectedDropIndex.value == index,
-                          ),
-                        ),
-                      );
-                    },
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MyMontserratText(
+            text: L10n.tr.selectDeliveryAddress,
+            fontSize: sizer.w(16),
+            color: AppColor.greenText,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: sizer.w(4)),
+          MyMontserratText(
+            text: L10n.tr.selectAddressDescription,
+            fontSize: sizer.w(14),
+            color: AppColor.black,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            fontWeight: FontWeight.w500,
+          ),
+          SizedBox(height: sizer.h(40)),
+          Obx(
+            () => Column(
+              children: List.generate(controller.remainingDropPoints.length, (
+                index,
+              ) {
+                final drop = controller.remainingDropPoints[index];
+                return Padding(
+                  padding: EdgeInsets.only(bottom: sizer.h(10)),
+                  child: GestureDetector(
+                    onTap: () => controller.selectDrop(index),
+                    child: DeliveryPointCard(
+                      label: L10n.tr.dropoff,
+                      address: drop.address,
+                      nameTitle: L10n.tr.receiverName,
+                      name: drop.name,
+                      dateTitle: L10n.tr.dropOffDate,
+                      date: drop.date,
+                      phoneTitle: L10n.tr.phoneNumber,
+                      phoneNumber: drop.phone,
+                      timeTitle: L10n.tr.dropOffTime,
+                      time: drop.time,
+                      svgIconPath: AppSvg.dropOff,
+                      isSelected: controller.selectedDropIndex.value == index,
+                    ),
                   ),
-                ),
+                );
+              }),
+            ),
+          ),
+          SizedBox(height: sizer.h(40)),
+          Obx(
+            () => SafeArea(
+              child: ReusableButton2(
+                onTap: controller.nextStage,
+                text: L10n.tr.selectAndStartDelivery,
+                textColor: AppColor.white,
+                isEnable: controller.isDropSelected.value,
               ),
               SizedBox(height: height * .04),
               Obx(
@@ -382,45 +380,44 @@ class BookingBottomSheet extends StatelessWidget {
               SizedBox(height: height * 0.035),
             ],
           ),
-        ),
+        ],
+
       ),
     );
   }
 
   Widget _buildTripCompleted(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return _baseContainer(
       Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
-            width: width * .095,
-            height: width * .095,
+            width: sizer.w(41),
+            height: sizer.w(41),
             child: SvgPicture.asset(AppSvg.snackBarIcon, fit: BoxFit.cover),
           ),
-          SizedBox(height: height * 0.02),
+          SizedBox(height: sizer.h(20)),
           MyMontserratText(
             text: L10n.tr.tripCompletedSuccess,
-            fontSize: width * .046,
+            fontSize: sizer.w(20),
             color: AppColor.greenText,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: width * 0.01),
+          SizedBox(height: sizer.w(4)),
           MyMontserratText(
             text: L10n.tr.tripCompletedDesc,
-            fontSize: width * .032,
+            fontSize: sizer.w(14),
             color: AppColor.sheltenGrey,
             fontWeight: FontWeight.w400,
             textAlign: TextAlign.center,
             maxLines: 2,
           ),
-          SizedBox(height: height * 0.03),
+          SizedBox(height: sizer.h(30)),
           SafeArea(
             child: ReusableButton2(
-              width: width * .85,
+              width: sizer.w(365),
               onTap: () {
                 controller.resetBookingFlow();
                 context.go(AppRoutes.bottomBar);
@@ -430,7 +427,7 @@ class BookingBottomSheet extends StatelessWidget {
               isEnable: true,
             ),
           ),
-          SizedBox(height: height * 0.035),
+          SizedBox(height: sizer.h(33)),
         ],
       ),
     );
@@ -448,10 +445,10 @@ class BookingBottomSheet extends StatelessWidget {
     );
   }
 
-  Widget _addImagePlaceholder(double width) {
+  Widget _addImagePlaceholder(AppSizer sizer) {
     return Container(
-      width: width * 0.25,
-      height: width * 0.25,
+      width: sizer.w(108),
+      height: sizer.w(108),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: Colors.grey.shade400),
@@ -465,22 +462,22 @@ class BookingBottomSheet extends StatelessWidget {
     File image,
     int index,
     Function(int) onRemove,
-    double width,
+    AppSizer sizer,
   ) {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(width * .04),
+          borderRadius: BorderRadius.circular(sizer.w(17)),
           child: Image.file(
             image,
-            width: width * 0.25,
-            height: width * 0.25,
+            width: sizer.w(108),
+            height: sizer.w(108),
             fit: BoxFit.cover,
           ),
         ),
         Positioned(
-          top: width * .001,
-          right: width * .001,
+          top: sizer.w(1),
+          right: sizer.w(1),
           child: GestureDetector(
             onTap: () => onRemove(index),
             child: Container(
@@ -491,7 +488,7 @@ class BookingBottomSheet extends StatelessWidget {
               padding: const EdgeInsets.all(4),
               child: Icon(
                 Icons.close,
-                size: width * .05,
+                size: sizer.w(22),
                 color: AppColor.white,
               ),
             ),

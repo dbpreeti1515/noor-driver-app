@@ -19,21 +19,19 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
   final ForgetOtpController controller = Get.put(ForgetOtpController());
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(10),
         ),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.08),
+              SizedBox(height: sizer.h(80)),
               Row(
                 children: [
                   GestureDetector(
@@ -42,28 +40,28 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                     },
                     child: SvgPicture.asset(
                       AppSvg.backbutton,
-                      height: height * 0.013,
-                      width: width * 0.014,
+                      height: sizer.h(12),
+                      width: sizer.w(6),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(20)),
               MyMontserratText(
                 text: L10n.tr.forgotOtpVerification,
-                fontSize: width * 0.060,
+                fontSize: sizer.w(26),
                 fontWeight: FontWeight.w700,
                 color: AppColor.primaryColor2,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               MyMontserratText(
                 text: L10n.tr.forgotOtpDescription,
-                fontSize: width * 0.036,
+                fontSize: sizer.w(15),
                 maxLines: 5,
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(30)),
               Obx(
                 () => PinCodeTextField(
                   hintCharacter: '_',
@@ -78,16 +76,16 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   keyboardType: TextInputType.number,
                   textStyle: TextStyle(
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.05,
+                    fontSize: sizer.w(21),
                     fontWeight: FontWeight.w600,
                   ),
-                  errorTextSpace: height * 0.04,
-                  errorTextMargin: EdgeInsets.only(top: height * 0.01),
+                  errorTextSpace: sizer.h(40),
+                  errorTextMargin: EdgeInsets.only(top: sizer.h(10)),
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(width * 0.02),
-                    fieldHeight: width * 0.15,
-                    fieldWidth: width * 0.17,
+                    borderRadius: BorderRadius.circular(sizer.w(8)),
+                    fieldHeight: sizer.w(65),
+                    fieldWidth: sizer.w(73),
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -122,7 +120,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                             : '',
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
-                    fontSize: width * 0.038,
+                    fontSize: sizer.w(16),
                   );
                 }),
               ),
@@ -143,7 +141,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                           controller.countdown.value > 0
                               ? AppColor.textGreyColor
                               : AppColor.primaryColor2,
-                      fontSize: width * 0.038,
+                      fontSize: sizer.w(16),
                     ),
                   );
                 }),
@@ -154,8 +152,8 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.09,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(85),
         ),
         child: ReusableButton(
           onTap: () {

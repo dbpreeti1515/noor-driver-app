@@ -18,8 +18,6 @@ class FeedbackScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
@@ -30,8 +28,8 @@ class FeedbackScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.01,
+            horizontal: sizer.w(21),
+            vertical: sizer.h(10),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +40,7 @@ class FeedbackScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               Obx(
                 () => Row(
                   children: List.generate(5, (index) {
@@ -50,8 +48,8 @@ class FeedbackScreen extends StatelessWidget {
                     return GestureDetector(
                       onTap: () => controller.q1Rating.value = value,
                       child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: width * 0.03),
-                        padding: EdgeInsets.all(16),
+                        margin: EdgeInsets.symmetric(horizontal: sizer.w(13)),
+                        padding: EdgeInsets.all(sizer.w(16)),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color:
@@ -62,7 +60,7 @@ class FeedbackScreen extends StatelessWidget {
                         ),
                         child: MyMontserratText(
                           text: "$value",
-                          fontSize: width * 0.04,
+                          fontSize: sizer.w(17),
                           fontWeight: FontWeight.w600,
                           color:
                               controller.q1Rating.value == value
@@ -81,7 +79,7 @@ class FeedbackScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               Obx(
                 () => Row(
                   children: [
@@ -93,8 +91,8 @@ class FeedbackScreen extends StatelessWidget {
                           side: BorderSide(color: AppColor.textfieldColor),
                         ),
                         padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.01,
+                          horizontal: sizer.w(9),
+                          vertical: sizer.h(10),
                         ),
                         backgroundColor:
                             controller.chatHelpful.value == true
@@ -103,7 +101,7 @@ class FeedbackScreen extends StatelessWidget {
                       ),
                       child: MyMontserratText(
                         text: L10n.tr.yes,
-                        fontSize: width * 0.04,
+                        fontSize: sizer.w(17),
                         fontWeight: FontWeight.w500,
                         color:
                             controller.chatHelpful.value == true
@@ -111,7 +109,7 @@ class FeedbackScreen extends StatelessWidget {
                                 : AppColor.textBlackColor,
                       ),
                     ),
-                    SizedBox(width: width * 0.02),
+                    SizedBox(width: sizer.w(9)),
                     ElevatedButton(
                       onPressed: () => controller.chatHelpful.value = false,
                       style: ElevatedButton.styleFrom(
@@ -120,8 +118,8 @@ class FeedbackScreen extends StatelessWidget {
                           side: BorderSide(color: AppColor.textfieldColor),
                         ),
                         padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.01,
+                          horizontal: sizer.w(9),
+                          vertical: sizer.h(10),
                         ),
                         backgroundColor:
                             controller.chatHelpful.value == false
@@ -130,7 +128,7 @@ class FeedbackScreen extends StatelessWidget {
                       ),
                       child: MyMontserratText(
                         text: L10n.tr.no,
-                        fontSize: width * 0.04,
+                        fontSize: sizer.w(17),
                         fontWeight: FontWeight.w500,
                         color:
                             controller.chatHelpful.value == false
@@ -150,7 +148,7 @@ class FeedbackScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               CustomTextField(
                 controller: controller.q3FeaturesController,
                 maxLines: 6,
@@ -167,7 +165,7 @@ class FeedbackScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               Obx(
                 () => Row(
                   children: List.generate(5, (index) {
@@ -175,8 +173,8 @@ class FeedbackScreen extends StatelessWidget {
                     return GestureDetector(
                       onTap: () => controller.q4Rating.value = value,
                       child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: width * 0.03),
-                        padding: EdgeInsets.all(16),
+                        margin: EdgeInsets.symmetric(horizontal: sizer.w(13)),
+                        padding: EdgeInsets.all(sizer.w(16)),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color:
@@ -187,7 +185,7 @@ class FeedbackScreen extends StatelessWidget {
                         ),
                         child: MyMontserratText(
                           text: "$value",
-                          fontSize: width * 0.04,
+                          fontSize: sizer.w(17),
                           fontWeight: FontWeight.w600,
                           color:
                               controller.q4Rating.value == value
@@ -208,14 +206,14 @@ class FeedbackScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.textBlackColor,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               CustomTextField(
                 controller: controller.q5CommentsController,
                 maxLines: 4,
                 hintText: "Input should accept up to 500 characters",
                 isNotesField: true,
               ),
-              SizedBox(height: height * 0.025),
+              SizedBox(height: sizer.h(23)),
               ReusableButton(
                 onTap: () {
                   context.pop();
@@ -224,7 +222,7 @@ class FeedbackScreen extends StatelessWidget {
                 backgroundColor: AppColor.greenText,
                 textColor: AppColor.white,
               ),
-              SizedBox(height: height * 0.05),
+              SizedBox(height: sizer.h(47)),
             ],
           ),
         ),

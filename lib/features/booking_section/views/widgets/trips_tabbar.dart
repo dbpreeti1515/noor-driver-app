@@ -57,7 +57,7 @@ class TripsTabBar extends StatelessWidget {
               }),
             ),
           ),
-          SizedBox(height: 16),
+          SizedBox(height: sizer.h(16)),
           Expanded(child: tabViews[controller.selectedIndex.value]),
         ],
       ),

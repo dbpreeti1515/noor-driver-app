@@ -15,9 +15,7 @@ class BookingDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppSizer(context);
-    final width = AppSizer.width;
-    final height = AppSizer.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.bookingDetail,
@@ -30,9 +28,9 @@ class BookingDetailScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Center(
           child: Column(
-            spacing: height * 0.02,
+            spacing: sizer.h(19),
             children: [
-              SizedBox(height: height * .01),
+              SizedBox(height: sizer.h(9)),
               ExpandableDeliveryCard(
                 title: "Pick-Up",
                 address: "2972 Westheimer Rd. Santa Ana, Illinois 85486",
@@ -66,8 +64,6 @@ class BookingDetailScreen extends StatelessWidget {
                     "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
                 svgIconPath: AppSvg.dropOff,
               ),
-
-              SizedBox(height: height * .1),
             ],
           ),
         ),
@@ -75,8 +71,8 @@ class BookingDetailScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: width * 0.1,
+            horizontal: sizer.w(22),
+            vertical: sizer.w(43),
           ),
           child: ReusableButton(
             onTap: () {

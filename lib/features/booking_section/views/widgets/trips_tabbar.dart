@@ -15,7 +15,6 @@ class TripsTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final mq = MediaQuery.of(context).size;
     final sizer = AppSizer(context);
 
     return Obx(

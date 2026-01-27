@@ -72,85 +72,77 @@ class ChatDetailsScreen extends StatelessWidget {
                   isSender: true,
                   time: "Friday 5:50pm",
                 ),
-                SizedBox(height: sizer.h(93)),
+                SizedBox(height: sizer.h(120)),
               ],
             ),
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColor.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(sizer.w(13)),
-                    topRight: Radius.circular(sizer.w(13)),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColor.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(sizer.w(13)),
+                  topRight: Radius.circular(sizer.w(13)),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColor.sheltenGrey,
+                    blurRadius: 6,
+                    offset: Offset(0, 3),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColor.sheltenGrey,
-                      blurRadius: 6,
-                      offset: Offset(0, 3),
+                ],
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(17),
+                vertical: sizer.h(14),
+              ),
+              child: SafeArea(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+                        decoration: BoxDecoration(
+                          color: AppColor.textfieldColor.withAlpha(
+                            (.1 * 255).round(),
+                          ),
+                          borderRadius: BorderRadius.circular(sizer.w(13)),
+                          border: Border.all(
+                            width: sizer.w(1),
+                            color: AppColor.textBlackColor,
+                          ),
+                        ),
+                        child: TextField(
+                          controller: textController,
+                          style: TextStyle(
+                            fontSize: sizer.w(15),
+                            color: AppColor.textBlackColor,
+                          ),
+                          decoration: InputDecoration(
+                            hintText: L10n.tr.writeYourMessageHere,
+                            border: InputBorder.none,
+                            hintStyle: TextStyle(
+                              color: AppColor.textGreyColor,
+                              fontSize: sizer.w(15),
+                            ),
+                          ),
+                          cursorColor: AppColor.greenText,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: sizer.w(13)),
+                    GestureDetector(
+                      onTap: () {
+                        textController.clear();
+                      },
+                      child: CircleAvatar(
+                        backgroundColor: AppColor.greenText,
+                        radius: sizer.w(26),
+                        child: Icon(Icons.send, color: Colors.white, size: 20),
+                      ),
                     ),
                   ],
-                ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizer.w(17),
-                  vertical: sizer.h(14),
-                ),
-                child: SafeArea(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: sizer.w(17),
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColor.textfieldColor.withAlpha(
-                              (.1 * 255).round(),
-                            ),
-                            borderRadius: BorderRadius.circular(sizer.w(13)),
-                            border: Border.all(
-                              width: sizer.w(1),
-                              color: AppColor.textBlackColor,
-                            ),
-                          ),
-                          child: TextField(
-                            controller: textController,
-                            style: TextStyle(
-                              fontSize: sizer.w(15),
-                              color: AppColor.textBlackColor,
-                            ),
-                            decoration: InputDecoration(
-                              hintText: L10n.tr.writeYourMessageHere,
-                              border: InputBorder.none,
-                              hintStyle: TextStyle(
-                                color: AppColor.textGreyColor,
-                                fontSize: sizer.w(15),
-                              ),
-                            ),
-                            cursorColor: AppColor.greenText,
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: sizer.w(13)),
-                      GestureDetector(
-                        onTap: () {
-                          textController.clear();
-                        },
-                        child: CircleAvatar(
-                          backgroundColor: AppColor.greenText,
-                          radius: sizer.w(26),
-                          child: Icon(
-                            Icons.send,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ),

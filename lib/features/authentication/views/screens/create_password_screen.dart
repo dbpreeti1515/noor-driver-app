@@ -15,7 +15,8 @@ import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class CreatePasswordScreen extends StatelessWidget {
   final String origin;
-  CreatePasswordScreen({super.key, required this.origin});
+  final String email;
+  CreatePasswordScreen({super.key, required this.origin, required this.email});
 
   final CreatePasswordController controller = Get.put(
     CreatePasswordController(),
@@ -158,18 +159,25 @@ class CreatePasswordScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.h(85),
         ),
-        child: ReusableButton(
-          onTap:
-              origin == 'Login'
-                  ? () {
+        child: Obx(
+          () => ReusableButton(
+            isLoading: controller.isLoading.value,
+            onTap: () async {
+              if (formKey1.currentState!.validate()) {
+                final success = await controller.resetPassword(email);
+                if (success) {
+                  if (origin == 'Login') {
                     context.pushNamed(RouteConstants.login);
-                  }
-                  : () {
+                  } else {
                     context.goNamed(RouteConstants.bottomBar);
-                  },
-          text: L10n.tr.createPassword,
-          backgroundColor: AppColor.primaryColor2,
-          textColor: AppColor.primaryColor1,
+                  }
+                }
+              }
+            },
+            text: L10n.tr.createPassword,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ),
         ),
       ),
     );

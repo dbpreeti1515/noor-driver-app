@@ -38,79 +38,77 @@ class BottomBarScreen extends StatelessWidget {
               ),
             ],
           ),
-          child: SafeArea(
-            child: ClipRRect(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(sizer.w(30)),
-                topRight: Radius.circular(sizer.w(30)),
-              ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(sizer.w(30)),
+              topRight: Radius.circular(sizer.w(30)),
+            ),
 
-              child: Container(
-                decoration: BoxDecoration(color: AppColor.white),
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizer.w(20),
-                  vertical: sizer.h(13),
+            child: Container(
+              decoration: BoxDecoration(color: AppColor.white),
+              padding: EdgeInsets.symmetric(
+                horizontal: sizer.w(20),
+                vertical: sizer.h(13),
+              ),
+              child: Theme(
+                data: Theme.of(context).copyWith(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
                 ),
-                child: Theme(
-                  data: Theme.of(context).copyWith(
-                    splashColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
+                child: BottomNavigationBar(
+                  elevation: 0,
+                  backgroundColor: Colors.transparent,
+                  type: BottomNavigationBarType.fixed,
+                  selectedItemColor: AppColor.greenText,
+                  unselectedItemColor: Colors.grey,
+                  currentIndex: controller.selectedIndex.value,
+                  onTap: controller.changeIndex,
+                  selectedLabelStyle: GoogleFonts.montserrat(
+                    color: AppColor.greenText,
+                    fontSize: sizer.w(13),
+                    fontWeight: FontWeight.w500,
                   ),
-                  child: BottomNavigationBar(
-                    elevation: 0,
-                    backgroundColor: Colors.transparent,
-                    type: BottomNavigationBarType.fixed,
-                    selectedItemColor: AppColor.greenText,
-                    unselectedItemColor: Colors.grey,
-                    currentIndex: controller.selectedIndex.value,
-                    onTap: controller.changeIndex,
-                    selectedLabelStyle: GoogleFonts.montserrat(
-                      color: AppColor.greenText,
-                      fontSize: sizer.w(13),
-                      fontWeight: FontWeight.w500,
-                    ),
-                    unselectedLabelStyle: GoogleFonts.montserrat(
-                      color: Colors.grey,
-                      fontSize: sizer.w(13),
-                      fontWeight: FontWeight.w500,
-                    ),
-                    items: [
-                      BottomNavigationBarItem(
-                        icon: Padding(
-                          padding: EdgeInsets.only(bottom: sizer.h(5)),
-                          child: SvgPicture.asset(
-                            controller.selectedIndex.value == 0
-                                ? AppSvg.greenDelivery
-                                : AppSvg.blackDelivery,
-                          ),
-                        ),
-                        label: L10n.tr.bookings,
-                      ),
-                      BottomNavigationBarItem(
-                        icon: Padding(
-                          padding: EdgeInsets.only(bottom: sizer.h(5)),
-                          child: SvgPicture.asset(
-                            controller.selectedIndex.value == 1
-                                ? AppSvg.greenChat
-                                : AppSvg.blackChat,
-                          ),
-                        ),
-                        label: L10n.tr.chat,
-                      ),
-                      BottomNavigationBarItem(
-                        icon: Padding(
-                          padding: EdgeInsets.only(bottom: sizer.h(5)),
-                          child: SvgPicture.asset(
-                            controller.selectedIndex.value == 2
-                                ? AppSvg.greenProfile
-                                : AppSvg.blackProfile,
-                          ),
-                        ),
-                        label: L10n.tr.profile,
-                      ),
-                    ],
+                  unselectedLabelStyle: GoogleFonts.montserrat(
+                    color: Colors.grey,
+                    fontSize: sizer.w(13),
+                    fontWeight: FontWeight.w500,
                   ),
+                  items: [
+                    BottomNavigationBarItem(
+                      icon: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(5)),
+                        child: SvgPicture.asset(
+                          controller.selectedIndex.value == 0
+                              ? AppSvg.greenDelivery
+                              : AppSvg.blackDelivery,
+                        ),
+                      ),
+                      label: L10n.tr.bookings,
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(5)),
+                        child: SvgPicture.asset(
+                          controller.selectedIndex.value == 1
+                              ? AppSvg.greenChat
+                              : AppSvg.blackChat,
+                        ),
+                      ),
+                      label: L10n.tr.chat,
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(5)),
+                        child: SvgPicture.asset(
+                          controller.selectedIndex.value == 2
+                              ? AppSvg.greenProfile
+                              : AppSvg.blackProfile,
+                        ),
+                      ),
+                      label: L10n.tr.profile,
+                    ),
+                  ],
                 ),
               ),
             ),

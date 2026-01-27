@@ -52,6 +52,7 @@ class TripContainer extends StatelessWidget {
             imageUrl: imageUrl ?? AppImages.profileDummy,
             name: name ?? '',
             number: number ?? '',
+            trailingIcon: false,
             onTap: onTap,
           ),
           Row(

@@ -82,11 +82,13 @@ class AppRouter {
         name: RouteConstants.createPassword,
         path: AppRoutes.createPassword,
         pageBuilder: (context, state) {
-          final origin = state.extra as String;
+          final extra = state.extra as Map<String, dynamic>;
+          final origin = extra['origin'] as String;
+          final email = extra['email'] as String;
           return _buildTransitionPage(
             context,
             state,
-            CreatePasswordScreen(origin: origin),
+            CreatePasswordScreen(origin: origin, email: email),
           );
         },
       ),
@@ -94,11 +96,13 @@ class AppRouter {
         name: RouteConstants.forgetOtpVerification,
         path: AppRoutes.forgetOtpVerification,
         pageBuilder: (context, state) {
-          final origin = state.extra as String;
+          final extra = state.extra as Map<String, dynamic>;
+          final origin = extra['origin'] as String;
+          final email = extra['email'] as String;
           return _buildTransitionPage(
             context,
             state,
-            ForgetOtpVerificationScreen(origin: origin),
+            ForgetOtpVerificationScreen(origin: origin, email: email),
           );
         },
       ),

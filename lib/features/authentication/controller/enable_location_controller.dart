@@ -7,9 +7,9 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 
-class LocationAccessController extends GetxController {
-  final RxBool isLoading = false.obs;
+import 'package:seer_app_driver_side/utils/components/loaders/full_screen_loader.dart';
 
+class LocationAccessController extends GetxController {
   @visibleForTesting
   Future<bool> isLocationServiceEnabled() {
     return Geolocator.isLocationServiceEnabled();
@@ -41,14 +41,16 @@ class LocationAccessController extends GetxController {
 
   Future<void> requestLocationPermission(BuildContext context) async {
     try {
-      isLoading.value = true;
+      FullScreenLoader.show();
 
       final serviceEnabled = await isLocationServiceEnabled();
       if (!serviceEnabled) {
         if (context.mounted) {
           showToast(L10n.tr.enableLocation);
         }
-        isLoading.value = false;
+        if (context.mounted) {
+          showToast(L10n.tr.enableLocation);
+        }
         return;
       }
 
@@ -74,7 +76,7 @@ class LocationAccessController extends GetxController {
         showToast(L10n.tr.failedToRequestLocationPermission);
       }
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
     }
   }
 }

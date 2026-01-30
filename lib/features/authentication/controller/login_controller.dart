@@ -2,6 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:get/state_manager.dart';
 import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 import 'package:seer_app_driver_side/data/datasources/local/user_prefrence.dart';
+import '../../../data/datasources/remote/api_response_handler.dart';
+import '../../../utils/ApiConstants/api_params.dart';
+import '../../../utils/components/loaders/full_screen_loader.dart';
+import '../model/auth_model.dart';
 
 class LoginController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
@@ -10,8 +14,7 @@ class LoginController extends GetxController {
   //------------------------------var/control-----------
   var isObscure = true.obs;
   var isChecked = false.obs;
-  var isLoading = false.obs;
-  TextEditingController emailController = TextEditingController();
+  TextEditingController phoneNumber = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   //------------------------------helper func-----------
@@ -23,29 +26,36 @@ class LoginController extends GetxController {
     isChecked.value = !isChecked.value;
   }
 
-  Future<bool> login() async {
-    isLoading.value = true;
+  @override
+  void onClose() {
+    phoneNumber.dispose();
+    passwordController.dispose();
+    super.onClose();
+  }
+
+  Future<bool> login(BuildContext context) async {
+    FullScreenLoader.show();
     try {
       final Map<String, String> data = {
-        "email": emailController.text.trim(),
-        "password": passwordController.text.trim(),
+        ApiParams.key.phoneNumber: phoneNumber.text.trim(),
+        ApiParams.key.password: passwordController.text.trim(),
       };
-
-      final response = await _authRepository.login(data);
-
-      if (response.containsKey('token')) {
-        await _userPreferences.setToken(response['token']);
-        await _userPreferences.setIsLoggedIn(true);
-        if (response.containsKey('user')) {
-          await _userPreferences.setUserData(response['user']);
-        }
-        return true;
-      }
-      return false;
+      bool loginSuccess = false;
+      loginSuccess = ApiResponseHandler.handleResponse(
+        response: await _authRepository.login(data),
+        context: context,
+        onSuccess: (message, response) async {
+          AuthDataModel authModel = AuthDataModel.fromJson(response.data);
+          _userPreferences.saveTokens(response.token!);
+          _userPreferences.setDriverId(authModel.sId ?? '');
+          _userPreferences.setDriverName(authModel.fullName ?? '');
+        },
+      );
+      return loginSuccess;
     } catch (e) {
       return false;
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
     }
   }
 }

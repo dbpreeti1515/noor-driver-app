@@ -16,9 +16,17 @@ class EnableLocationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final LocationAccessController controller = Get.put(
-      LocationAccessController(),
-    );
+    if (!Get.isRegistered<LocationAccessController>(
+      tag: 'location_controller',
+    )) {
+      Get.put(
+        LocationAccessController(),
+        tag: 'location_controller',
+        permanent: true,
+      );
+    }
+    final LocationAccessController controller =
+        Get.find<LocationAccessController>(tag: 'location_controller');
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
@@ -59,12 +67,9 @@ class EnableLocationScreen extends StatelessWidget {
             ),
             SizedBox(height: sizer.h(20)),
             ReusableButton(
-              onTap:
-                  controller.isLoading.value
-                      ? null
-                      : () {
-                        controller.requestLocationPermission(context);
-                      },
+              onTap: () {
+                controller.requestLocationPermission(context);
+              },
               text: L10n.tr.enable,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,

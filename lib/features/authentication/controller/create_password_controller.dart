@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 
+import '../../../data/datasources/remote/api_response_handler.dart';
+import '../../../utils/ApiConstants/api_params.dart';
+import '../../../utils/components/loaders/full_screen_loader.dart';
+
 class CreatePasswordController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
 
   //------------------------------------var/controller------------------------------------
   var isObscure = true.obs;
   var isObscureConfirm = true.obs;
-  var isLoading = false.obs;
   TextEditingController newPasswordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   //------------------------------------methods------------------------------------
@@ -16,26 +19,39 @@ class CreatePasswordController extends GetxController {
     isObscureConfirm.value = !isObscureConfirm.value;
   }
 
+  @override
+  void onClose() {
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
+    super.onClose();
+  }
+
   togglePasswordVisibility() {
     isObscure.value = !isObscure.value;
   }
 
-  Future<bool> resetPassword(String email) async {
-    isLoading.value = true;
+  Future<bool> resetPassword(String phoneNumber, BuildContext context) async {
+    FullScreenLoader.show();
     try {
       final Map<String, String> data = {
-        "email": email,
-        "password": newPasswordController.text.trim(),
-        "password_confirmation": confirmPasswordController.text.trim(),
+        ApiParams.key.phoneNumber: phoneNumber,
+        ApiParams.key.password: confirmPasswordController.text.trim(),
       };
 
-      /* final response = */
-      await _authRepository.resetPassword(data);
-      return true;
+      bool forgetPasswordSuccess = false;
+      forgetPasswordSuccess = ApiResponseHandler.handleResponse(
+        response: await _authRepository.resetPassword(data),
+        context: context,
+        onSuccess: (message, response) {
+          return true;
+        },
+      );
+
+      return forgetPasswordSuccess;
     } catch (e) {
       return false;
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
     }
   }
 }

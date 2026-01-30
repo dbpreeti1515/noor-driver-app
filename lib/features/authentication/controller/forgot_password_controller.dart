@@ -1,29 +1,41 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:seer_app_driver_side/data/datasources/remote/api_response_handler.dart';
 import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
+import '../../../utils/ApiConstants/api_params.dart';
+import '../../../utils/components/loaders/full_screen_loader.dart';
 
 class ForgotPasswordController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
 
-  TextEditingController emailController = TextEditingController();
+  TextEditingController phoneNumberController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  var isLoading = false.obs;
 
-  Future<bool> sendOtp() async {
-    if (!formKey.currentState!.validate()) return false;
 
-    isLoading.value = true;
+
+  Future<bool> sendOtp(BuildContext context) async {
+    if (!(formKey.currentState?.validate() ?? false)) return false;
+
+    FullScreenLoader.show();
     try {
-      final Map<String, String> data = {"email": emailController.text.trim()};
+      final Map<String, String> data = {
+        ApiParams.key.phoneNumber: phoneNumberController.text.trim(),
+      };
 
-      /* final response = */
-      await _authRepository.forgotPassword(data);
-      // Assuming success if no exception is thrown, or check response content
-      return true;
+      bool forgetPasswordSuccess = false;
+      forgetPasswordSuccess = ApiResponseHandler.handleResponse(
+        response: await _authRepository.forgotPassword(data),
+        context: context,
+        onSuccess: (message, response) {
+          return true;
+        },
+      );
+
+      return forgetPasswordSuccess;
     } catch (e) {
       return false;
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
     }
   }
 }

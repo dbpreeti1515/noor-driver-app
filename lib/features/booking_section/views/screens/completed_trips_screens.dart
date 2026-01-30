@@ -22,7 +22,9 @@ class CompletedTripScreen extends StatelessWidget {
                 name: "Cameron Williamson",
                 number: "9876543210",
                 address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                onTap: () {},
+                onTap: () {
+                  
+                },
               ),
               TripContainer(
                 tripId: "08764892",
@@ -30,7 +32,9 @@ class CompletedTripScreen extends StatelessWidget {
                 name: "Cameron Williamson",
                 number: "9876543210",
                 address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                onTap: () {},
+                onTap: () {
+                  
+                },
               ),
               TripContainer(
                 tripId: "08764892",
@@ -38,7 +42,9 @@ class CompletedTripScreen extends StatelessWidget {
                 name: "Cameron Williamson",
                 number: "9876543210",
                 address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                onTap: () {},
+                onTap: () {
+
+                },
               ),
             ],
           ),

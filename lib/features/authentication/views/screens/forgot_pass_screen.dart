@@ -78,7 +78,7 @@ class ForgotPassScreen extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
-                  validator: Validator.validateContactNo,
+                  validator: Validator.validateEmail,
                 ),
               ],
             ),
@@ -90,19 +90,25 @@ class ForgotPassScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.h(85),
         ),
-        child: ReusableButton(
-          onTap: () {
-            // if (controller.formKey.currentState!.validate()) {
-            // }
-            context.pushNamed(
-              RouteConstants.forgetOtpVerification,
-              extra: origin,
-            );
-          },
-
-          text: L10n.tr.getOtp,
-          backgroundColor: AppColor.primaryColor2,
-          textColor: AppColor.primaryColor1,
+        child: Obx(
+          () => ReusableButton(
+            isLoading: controller.isLoading.value,
+            onTap: () async {
+              final success = await controller.sendOtp();
+              if (success) {
+                context.pushNamed(
+                  RouteConstants.forgetOtpVerification,
+                  extra: {
+                    'origin': origin,
+                    'email': controller.emailController.text.trim(),
+                  },
+                );
+              }
+            },
+            text: L10n.tr.getOtp,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ),
         ),
       ),
     );

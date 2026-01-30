@@ -68,12 +68,12 @@ class BookingDetailScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(22),
-            vertical: sizer.w(43),
-          ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(16),
+          vertical: sizer.w(16),
+        ),
+        child: SafeArea(
           child: ReusableButton(
             onTap: () {
               context.pushNamed(RouteConstants.bookingMapDetail);

@@ -15,6 +15,7 @@ class ReusableButton extends StatelessWidget {
   final TextStyle? textStyle; // Optional text style
   final BorderSide? borderSide; // Optional border style
   final IconData? iconData;
+  final bool isLoading;
 
   const ReusableButton({
     super.key,
@@ -29,13 +30,14 @@ class ReusableButton extends StatelessWidget {
     this.borderSide,
     this.iconData,
     this.fontSize,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
     return GestureDetector(
-      onTap: onTap,
+      onTap: isLoading ? null : onTap,
       child: Container(
         alignment: Alignment.center,
         height: height ?? sizer.h(48),
@@ -48,27 +50,37 @@ class ReusableButton extends StatelessWidget {
                   : Border.all(color: backgroundColor, width: 1),
           borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            iconData != null
-                ? Row(
-                  children: [
-                    Icon(iconData, color: textColor),
-                    SizedBox(width: sizer.w(5)),
-                  ],
+        child:
+            isLoading
+                ? SizedBox(
+                  height: sizer.w(22),
+                  width: sizer.w(22),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    valueColor: AlwaysStoppedAnimation<Color>(textColor),
+                  ),
                 )
-                : const SizedBox.shrink(),
-            MyMontserratText(
-              text: text,
-              fontSize: fontSize ?? sizer.w(16),
-              fontWeight: FontWeight.w600,
-              color: textColor,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-            ),
-          ],
-        ),
+                : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    iconData != null
+                        ? Row(
+                          children: [
+                            Icon(iconData, color: textColor),
+                            SizedBox(width: sizer.w(5)),
+                          ],
+                        )
+                        : const SizedBox.shrink(),
+                    MyMontserratText(
+                      text: text,
+                      fontSize: fontSize ?? sizer.w(16),
+                      fontWeight: FontWeight.w600,
+                      color: textColor,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                    ),
+                  ],
+                ),
       ),
     );
   }

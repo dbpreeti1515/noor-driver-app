@@ -1,12 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:get/state_manager.dart';
+import 'package:get/get.dart';
+import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class ForgetOtpController extends GetxController {
+  final AuthRepository _authRepository = AuthRepository();
+
   var canResendCode = false.obs;
   var hasError = false.obs;
+  var isLoading = false.obs;
   TextEditingController otpController = TextEditingController();
 
   Timer? _timer;
@@ -20,6 +24,26 @@ class ForgetOtpController extends GetxController {
     final result = Validator.validateOtp(otpController.text);
     hasError.value = result != null;
     return result == null;
+  }
+
+  Future<bool> verifyOtp(String email) async {
+    if (!validateOtpInput()) return false;
+
+    isLoading.value = true;
+    try {
+      final Map<String, String> data = {
+        "email": email,
+        "otp": otpController.text.trim(),
+      };
+
+      /* final response = */
+      await _authRepository.verifyOtp(data);
+      return true;
+    } catch (e) {
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   @override

@@ -15,7 +15,12 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
   final String origin;
-  ForgetOtpVerificationScreen({super.key, required this.origin});
+  final String email;
+  ForgetOtpVerificationScreen({
+    super.key,
+    required this.origin,
+    required this.email,
+  });
   final ForgetOtpController controller = Get.put(ForgetOtpController());
   @override
   Widget build(BuildContext context) {
@@ -67,7 +72,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   hintCharacter: '_',
                   appContext: context,
                   length: 4,
-                  // controller: controller.otpController,
+                  controller: controller.otpController,
                   onChanged: (value) {
                     if (controller.hasError.value) {
                       controller.hasError.value = false;
@@ -155,17 +160,23 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.h(85),
         ),
-        child: ReusableButton(
-          onTap: () {
-            // if (controller.validateOtpInput()) {
-            // }
-            // for profile flow
-            context.goNamed(RouteConstants.createPassword, extra: origin);
-          },
+        child: Obx(
+          () => ReusableButton(
+            isLoading: controller.isLoading.value,
+            onTap: () async {
+              final success = await controller.verifyOtp(email);
+              if (success) {
+                context.goNamed(
+                  RouteConstants.createPassword,
+                  extra: {'origin': origin, 'email': email},
+                );
+              }
+            },
 
-          text: L10n.tr.verifyOtp,
-          backgroundColor: AppColor.primaryColor2,
-          textColor: AppColor.primaryColor1,
+            text: L10n.tr.verifyOtp,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ),
         ),
       ),
     );

@@ -150,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen>
                       fit: BoxFit.scaleDown,
                     ),
                     fillColor: Colors.white,
-                    validator: Validator.validateContactNo,
+                    validator: Validator.validateEmail,
                   ),
                   SizedBox(height: sizer.h(12)),
                   Obx(
@@ -212,13 +212,21 @@ class _LoginScreenState extends State<LoginScreen>
           vertical: sizer.h(45),
         ),
         child: SafeArea(
-          child: ReusableButton(
-            onTap: () {
-              context.go(AppRoutes.enableLocation);
-            },
-            text: L10n.tr.login,
-            backgroundColor: AppColor.primaryColor2,
-            textColor: AppColor.primaryColor1,
+          child: Obx(
+            () => ReusableButton(
+              isLoading: controller.isLoading.value,
+              onTap: () async {
+                if (_formKey.currentState!.validate()) {
+                  final success = await controller.login();
+                  if (success) {
+                    context.go(AppRoutes.enableLocation);
+                  }
+                }
+              },
+              text: L10n.tr.login,
+              backgroundColor: AppColor.primaryColor2,
+              textColor: AppColor.primaryColor1,
+            ),
           ),
         ),
       ),

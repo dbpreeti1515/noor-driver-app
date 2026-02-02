@@ -14,6 +14,7 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
+import '../../../../utils/components/textfields/phone_field.dart';
 import '../../../../utils/constants/app_images.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -142,26 +143,23 @@ class _LoginScreenState extends State<LoginScreen>
                     ],
                   ),
                   SizedBox(height: sizer.h(30)),
-                  // PhoneInputField(
+                  PhoneInputField(controller: controller.phoneNumber),
+                  // CustomTextField(
+                  //   labalText: L10n.tr.phoneNumber,
+                  //   labalSize: sizer.w(16),
+                  //   labalFontWeight: FontWeight.w600,
                   //   controller: controller.phoneNumber,
-                  //   hintText: "please enter phoner",
+                  //   hintText: L10n.tr.enterYourPhoneNumber,
+                  //   borderRadius: sizer.w(12),
+                  //   prefixIcon: SvgPicture.asset(
+                  //     AppSvg.call,
+                  //     height: sizer.h(28),
+                  //     width: sizer.w(4),
+                  //     fit: BoxFit.scaleDown,
+                  //   ),
+                  //   fillColor: Colors.white,
+                  //   validator: Validator.validateContactNo,
                   // ),
-                  CustomTextField(
-                    labalText: L10n.tr.phoneNumber,
-                    labalSize: sizer.w(16),
-                    labalFontWeight: FontWeight.w600,
-                    controller: controller.phoneNumber,
-                    hintText: L10n.tr.enterYourPhoneNumber,
-                    borderRadius: sizer.w(12),
-                    prefixIcon: SvgPicture.asset(
-                      AppSvg.call,
-                      height: sizer.h(28),
-                      width: sizer.w(4),
-                      fit: BoxFit.scaleDown,
-                    ),
-                    fillColor: Colors.white,
-                    validator: Validator.validateContactNo,
-                  ),
                   SizedBox(height: sizer.h(12)),
                   Obx(
                     () => CustomTextField(

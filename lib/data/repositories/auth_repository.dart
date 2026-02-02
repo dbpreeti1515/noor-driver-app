@@ -1,8 +1,8 @@
 
 import '../../utils/ApiConstants/api_constants.dart';
 import '../../utils/constants/enum.dart';
-import '../datasources/remote/network_api_service.dart';
-import '../datasources/remote/api_response_model.dart';
+import '../datasources/ApiManager/network_api_service.dart';
+import '../datasources/ApiManager/api_response_model.dart';
 
 class AuthRepository {
   final NetworkApiServices _apiService = NetworkApiServices();

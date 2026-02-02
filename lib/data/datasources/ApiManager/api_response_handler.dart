@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:seer_app_driver_side/data/datasources/remote/api_response_model.dart';
+import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 
 import '../../../utils/constants/enum.dart';
 import '../../snackbar/app_snackbar.dart';

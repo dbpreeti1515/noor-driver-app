@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:seer_app_driver_side/features/splash/splashScreen/controllers/splash_screen_controller.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/routes/app_routes.dart';
 
 import '../../../../data/datasources/local/user_prefrence.dart';
 import '../../../../utils/routes/route_constant.dart';

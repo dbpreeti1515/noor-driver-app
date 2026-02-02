@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 
-import '../../../data/datasources/remote/api_response_handler.dart';
+import '../../../data/datasources/ApiManager/api_response_handler.dart';
 import '../../../utils/ApiConstants/api_params.dart';
 import '../../../utils/components/loaders/full_screen_loader.dart';
 

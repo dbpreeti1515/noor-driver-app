@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:seer_app_driver_side/data/datasources/remote/api_response_model.dart';
+import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 
 import 'storage_utility.dart';
 

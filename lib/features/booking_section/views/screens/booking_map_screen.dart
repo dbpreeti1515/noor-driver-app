@@ -7,6 +7,7 @@ import 'package:seer_app_driver_side/features/booking_section/controllers/bookin
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/booking_bottomsheets.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 
 class BookingMapScreen extends StatelessWidget {
@@ -19,7 +20,7 @@ class BookingMapScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: SimpleAppbar(
-        title: 'Booking Detail',
+        title: L10n.tr.bookingDetail,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
         trailingIcon: SvgPicture.asset(AppSvg.blackChat),
         trailingTap: () {
@@ -28,7 +29,7 @@ class BookingMapScreen extends StatelessWidget {
       ),
       body: Obx(() {
         if (!controller.isLocationGranted.value) {
-          return const Center(child: Text("Location permission not granted"));
+          return Center(child: Text(L10n.tr.locationPermissionNotGranted));
         }
 
         return Stack(
@@ -36,22 +37,19 @@ class BookingMapScreen extends StatelessWidget {
             GoogleMap(
               onMapCreated: (GoogleMapController gController) {
                 controller.onMapCreated(gController);
-                controller.drawRouteBetweenPoints(
-                  const LatLng(46.5, -119.5),
-                  const LatLng(47.5, -117.48),
-                );
               },
+              onCameraMove: controller.onCameraMove,
               initialCameraPosition: controller.initialPosition,
-              markers: controller.markers.toSet(),
-              polylines: controller.polylines.toSet(),
               myLocationEnabled: true,
-              myLocationButtonEnabled: true,
-              zoomControlsEnabled: false,
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: true,
+              polylines: controller.polylines.toSet(),
+              markers: controller.markers.toSet(),
               mapType: MapType.normal,
             ),
             Align(
               alignment: Alignment.bottomCenter,
-              child: SafeArea(child: BookingBottomSheet()),
+              child: BookingBottomSheet(),
             ),
           ],
         );

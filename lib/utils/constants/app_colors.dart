@@ -14,6 +14,7 @@ class AppColor {
   static const Color textGreyColor3 = Color(0xFF4B5563);
   static const Color textFieldColor4 = Color(0xFFE0E0E0);
   static const Color chatContainer = Color(0xFFF2F2F2);
+  static const Color lightGreenBg = Color(0xFFE8F5E9);
 
   //Prashant
   static Color borderColor = Color(0XFFB1B1B1);

@@ -7,30 +7,43 @@ import 'package:seer_app_driver_side/features/authentication/controller/forget_o
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
-  ForgetOtpVerificationScreen({super.key});
-  final ForgetOtpController controller = Get.put(ForgetOtpController());
+  final String origin;
+  final String phoneNumber;
+  ForgetOtpVerificationScreen({
+    super.key,
+    required this.origin,
+    required this.phoneNumber,
+  });
+
+  ForgetOtpController get controller {
+    if (!Get.isRegistered<ForgetOtpController>()) {
+      Get.put(ForgetOtpController(), permanent: true);
+    }
+    return Get.find<ForgetOtpController>();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(10),
         ),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.08),
+              SizedBox(height: sizer.h(80)),
               Row(
                 children: [
                   GestureDetector(
@@ -39,34 +52,34 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                     },
                     child: SvgPicture.asset(
                       AppSvg.backbutton,
-                      height: height * 0.013,
-                      width: width * 0.014,
+                      height: sizer.h(12),
+                      width: sizer.w(6),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(20)),
               MyMontserratText(
-                text: AppStrings.forgotOtpVerification,
-                fontSize: width * 0.060,
+                text: L10n.tr.forgotOtpVerification,
+                fontSize: sizer.w(26),
                 fontWeight: FontWeight.w700,
                 color: AppColor.primaryColor2,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(10)),
               MyMontserratText(
-                text: AppStrings.forgotOtpDescription,
-                fontSize: width * 0.036,
+                text: L10n.tr.forgotOtpDescription,
+                fontSize: sizer.w(15),
                 maxLines: 5,
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(30)),
               Obx(
                 () => PinCodeTextField(
                   hintCharacter: '_',
                   appContext: context,
                   length: 4,
-                  // controller: controller.otpController,
+                  controller: controller.otpController,
                   onChanged: (value) {
                     if (controller.hasError.value) {
                       controller.hasError.value = false;
@@ -75,16 +88,16 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   keyboardType: TextInputType.number,
                   textStyle: TextStyle(
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.05,
+                    fontSize: sizer.w(21),
                     fontWeight: FontWeight.w600,
                   ),
-                  errorTextSpace: height * 0.04,
-                  errorTextMargin: EdgeInsets.only(top: height * 0.01),
+                  errorTextSpace: sizer.h(40),
+                  errorTextMargin: EdgeInsets.only(top: sizer.h(10)),
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(width * 0.02),
-                    fieldHeight: width * 0.15,
-                    fieldWidth: width * 0.17,
+                    borderRadius: BorderRadius.circular(sizer.w(8)),
+                    fieldHeight: sizer.w(65),
+                    fieldWidth: sizer.w(73),
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -110,28 +123,41 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ),
 
               Center(
-                child:
-                    controller.canResendCode.value
-                        ? const SizedBox()
-                        : MyMontserratText(
-                          textAlign: TextAlign.center,
-                          text: "You can resend the code in 30 seconds",
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.textGreyColor,
-                          fontSize: width * 0.038,
-                        ),
+                child: Obx(() {
+                  return MyMontserratText(
+                    textAlign: TextAlign.center,
+                    text:
+                        controller.countdown.value > 0
+                            ? "${L10n.tr.resendCodeIn}${controller.countdown.value} ${L10n.tr.seconds}"
+                            : '',
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textGreyColor,
+                    fontSize: sizer.w(16),
+                  );
+                }),
               ),
               Center(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: MyMontserratText(
-                    textAlign: TextAlign.center,
-                    text: AppStrings.resendOtp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.primaryColor2,
-                    fontSize: width * 0.038,
-                  ),
-                ),
+                child: Obx(() {
+                  return GestureDetector(
+                    onTap:
+                        controller.countdown.value > 0
+                            ? null
+                            : () async {
+                              controller.startTimer();
+                              await controller.resendOTP(context, phoneNumber);
+                            },
+                    child: MyMontserratText(
+                      textAlign: TextAlign.center,
+                      text: L10n.tr.resendOtp,
+                      fontWeight: FontWeight.w600,
+                      color:
+                          controller.countdown.value > 0
+                              ? AppColor.textGreyColor
+                              : AppColor.primaryColor2,
+                      fontSize: sizer.w(16),
+                    ),
+                  );
+                }),
               ),
             ],
           ),
@@ -139,20 +165,21 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.09,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(85),
         ),
         child: ReusableButton(
-          borderRadius: 10.0,
-          onTap: () {
-            // if (controller.validateOtpInput()) {
-            //   context.pushNamed(RouteConstants.createPassword);
-            // }
-            context.pushNamed(RouteConstants.createPassword);
+          onTap: () async {
+            final success = await controller.verifyOtp(context, phoneNumber);
+            if (success) {
+              context.goNamed(
+                RouteConstants.createPassword,
+                extra: {'origin': origin, 'phoneNumber': phoneNumber},
+              );
+            }
           },
-          height: height * 0.05,
-          width: width,
-          text: AppStrings.verifyOtp,
+
+          text: L10n.tr.verifyOtp,
           backgroundColor: AppColor.primaryColor2,
           textColor: AppColor.primaryColor1,
         ),

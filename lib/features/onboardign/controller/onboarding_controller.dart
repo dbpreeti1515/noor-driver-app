@@ -1,36 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/features/onboardign/model/onboarding_item.dart';
+
+import '../../../data/datasources/local/user_prefrence.dart';
 
 class OnbaordingController extends GetxController {
   //---------------variables/cont/list----------------
   Rx<int> currentIndex = 0.obs;
   final PageController pageController = PageController();
-
-  List<String> heading = [
-    AppStrings.onboardingHeading1_1,
-    AppStrings.onboardingHeading1_2,
-    AppStrings.onboardingHeading1_3,
-  ];
-
-  // List<String> heading2 = [
-  //   AppStrings.onboardingHeading2_1,
-  //   AppStrings.onboardingHeading2_2,
-  //   AppStrings.onboardingHeading2_3,
-  // ];
-
-  List<String> description = [
-    AppStrings.onboardingDesc1,
-    AppStrings.onboardingDesc2,
-    AppStrings.onboardingDesc3,
-  ];
-
-  final List<String> svgList = [
-    "assets/svgs/Onboarding_1.svg",
-    "assets/svgs/Onboarding_2.svg",
-    "assets/svgs/Onboarding_3.svg",
+  UserPreferences preferences = UserPreferences();
+  final List<OnboardingItem> items = [
+    OnboardingItem(
+      title: L10n.tr.onboardingHeading1_1,
+      description: L10n.tr.onboardingDesc1,
+      svgPath: "assets/svgs/Onboarding_1.svg",
+    ),
+    OnboardingItem(
+      title: L10n.tr.onboardingHeading1_2,
+      description: L10n.tr.onboardingDesc2,
+      svgPath: "assets/svgs/Onboarding_2.svg",
+    ),
+    OnboardingItem(
+      title: L10n.tr.onboardingHeading1_3,
+      description: L10n.tr.onboardingDesc3,
+      svgPath: "assets/svgs/Onboarding_3.svg",
+    ),
   ];
 
   void onPageUpdateIndicator(index) {
@@ -45,13 +42,14 @@ class OnbaordingController extends GetxController {
   }
 
   void nextPage(BuildContext context) {
-    if (currentIndex.value < svgList.length - 1) {
+    if (currentIndex.value < items.length - 1) {
       pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     } else {
       //ashuuuuuuu this replacenamed use for replace old screen with new screen
+      preferences.setIsFirstTime(false);
       context.pushReplacementNamed(RouteConstants.login);
     }
   }

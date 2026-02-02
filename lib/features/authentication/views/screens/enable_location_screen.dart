@@ -1,26 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app_driver_side/features/authentication/controller/enable_location_controller.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class EnableLocationScreen extends StatelessWidget {
   const EnableLocationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    if (!Get.isRegistered<LocationAccessController>(
+      tag: 'location_controller',
+    )) {
+      Get.put(
+        LocationAccessController(),
+        tag: 'location_controller',
+        permanent: true,
+      );
+    }
+    final LocationAccessController controller =
+        Get.find<LocationAccessController>(tag: 'location_controller');
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.023,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(21),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,54 +45,49 @@ class EnableLocationScreen extends StatelessWidget {
                   AppSvg.enableLocation,
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
-                  height: width * 1.06,
-                  width: width * .9,
+                  height: sizer.w(455),
+                  width: sizer.w(387),
                 ),
               ),
             ),
             MyMontserratText(
               textAlign: TextAlign.start,
-              text: AppStrings.enableLocation,
-              fontSize: width * 0.074,
+              text: L10n.tr.enableLocation,
+              fontSize: sizer.w(32),
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
               maxLines: 1,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(20)),
             MyMontserratText(
-              text: AppStrings.enableLocationDescription,
-              fontSize: width * 0.039,
+              text: L10n.tr.enableLocationDescription,
+              fontSize: sizer.w(16),
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(20)),
             ReusableButton(
-              borderRadius: 10.0,
               onTap: () {
-                context.go(AppRoutes.accountVerification);
+                controller.requestLocationPermission(context);
               },
-              height: height * 0.05,
-              width: width,
-              text: 'Enable',
+              text: L10n.tr.enable,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),
-            SizedBox(height: height * 0.02),
+            SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap: () {
                 context.go(AppRoutes.accountVerification);
               },
-              height: height * 0.05,
-              width: width,
-              text: 'May be Later',
+              text: L10n.tr.maybeLater,
               backgroundColor: AppColor.white,
               textColor: AppColor.greenText,
               borderSide: BorderSide(
-                width: width * 0.003,
+                width: sizer.w(1),
                 color: AppColor.greenText,
               ),
             ),
-            SizedBox(height: height * 0.1),
+            SizedBox(height: sizer.h(93)),
           ],
         ),
       ),

@@ -4,28 +4,28 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class AccountVerificationScreen extends StatelessWidget {
   const AccountVerificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.04,
-          vertical: height * 0.023,
+          horizontal: sizer.w(17),
+          vertical: sizer.h(21),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: height * 0.1),
+            SizedBox(height: sizer.h(93)),
             Expanded(
               child: Align(
                 alignment: Alignment.center,
@@ -33,41 +33,38 @@ class AccountVerificationScreen extends StatelessWidget {
                   AppSvg.verificationTruck,
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
-                  height: width * 1.06,
-                  width: width * .9,
+                  height: sizer.w(455),
+                  width: sizer.w(387),
                 ),
               ),
             ),
-            SizedBox(height: height * 0.05),
+            SizedBox(height: sizer.h(45)),
             MyMontserratText(
               textAlign: TextAlign.start,
-              text: AppStrings.accountVerification,
-              fontSize: width * 0.074,
+              text: L10n.tr.accountVerification,
+              fontSize: sizer.w(32),
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
               maxLines: 1,
             ),
-            SizedBox(height: height * 0.01),
+            SizedBox(height: sizer.h(10)),
             MyMontserratText(
-              text: AppStrings.accountVerificationDescription,
-              fontSize: width * 0.037,
+              text: L10n.tr.accountVerificationDescription,
+              fontSize: sizer.w(16),
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
               maxLines: 4,
             ),
-            SizedBox(height: height * 0.08),
+            SizedBox(height: sizer.h(75)),
             ReusableButton(
-              borderRadius: 10.0,
               onTap: () {
                 context.go(AppRoutes.bottomBar);
               },
-              height: height * 0.05,
-              width: width,
-              text: 'Okay',
+              text: L10n.tr.okay,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),
-            SizedBox(height: height * 0.1),
+            SizedBox(height: sizer.h(93)),
           ],
         ),
       ),

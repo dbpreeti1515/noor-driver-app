@@ -7,26 +7,32 @@ import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_strings.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class ForgotPassScreen extends StatelessWidget {
-  ForgotPassScreen({super.key});
-  final ForgotPasswordController controller = Get.put(
-    ForgotPasswordController(),
-  );
+  final String origin;
+  ForgotPassScreen({super.key, required this.origin});
+
+  ForgotPasswordController get controller {
+    if (!Get.isRegistered<ForgotPasswordController>()) {
+      Get.put(ForgotPasswordController(), permanent: true);
+    }
+    return Get.find<ForgotPasswordController>();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(10),
         ),
         child: SingleChildScrollView(
           child: Form(
@@ -34,58 +40,48 @@ class ForgotPassScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.08),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        context.pop();
-                      },
-                      child: SvgPicture.asset(
-                        AppSvg.backbutton,
-                        height: height * 0.013,
-                        width: width * 0.014,
-                      ),
-                    ),
-                  ],
+                SizedBox(height: sizer.h(80)),
+                GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: SvgPicture.asset(
+                    AppSvg.backbutton,
+                    height: sizer.h(12),
+                    width: sizer.w(6),
+                  ),
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: sizer.h(20)),
                 MyMontserratText(
-                  text: AppStrings.forgotYourPass,
-                  fontSize: width * 0.065,
+                  text: L10n.tr.forgotYourPass,
+                  fontSize: sizer.w(24),
                   fontWeight: FontWeight.w700,
                   color: AppColor.primaryColor2,
                 ),
-                SizedBox(height: height * 0.005),
+                SizedBox(height: sizer.h(5)),
                 MyMontserratText(
-                  text: AppStrings.forgetDescription,
-                  fontSize: width * 0.035,
+                  text: L10n.tr.forgetDescription,
+                  fontSize: sizer.w(15),
                   maxLines: 5,
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: sizer.h(20)),
                 CustomTextField(
-                  labalText: AppStrings.contactPhoneNumber,
-                  validator: Validator.validateContactNo,
-                  borderRadius: width * .03,
-                  controller: controller.phoneController,
-                  hintText: "Enter contact phone number",
-                  keyboardType: TextInputType.phone,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.02,
-                      vertical: height * 0.02,
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvg.call,
-                      height: height * 0.03,
-                      width: width * 0.01,
-                      fit: BoxFit.scaleDown,
-                    ),
+                  labalText: L10n.tr.phoneNumber,
+                  labalSize: sizer.w(16),
+                  labalFontWeight: FontWeight.w600,
+                  controller: controller.phoneNumberController,
+                  hintText: L10n.tr.phoneNumber,
+                  borderRadius: sizer.w(12),
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.call,
+                    height: sizer.h(28),
+                    width: sizer.w(4),
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
+                  validator: Validator.validateContactNo,
                 ),
               ],
             ),
@@ -94,19 +90,23 @@ class ForgotPassScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.09,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(85),
         ),
         child: ReusableButton(
-          borderRadius: 10.0,
-          onTap: () {
-            // if (controller.formKey.currentState!.validate()) {
-            // }
-            context.pushNamed(RouteConstants.forgetOtpVerification);
+          onTap: () async {
+            final success = await controller.sendOtp(context);
+            if (success) {
+              context.pushNamed(
+                RouteConstants.forgetOtpVerification,
+                extra: {
+                  'origin': origin,
+                  'phoneNumber': controller.phoneNumberController.text.trim(),
+                },
+              );
+            }
           },
-          height: height * 0.05,
-          width: width,
-          text: AppStrings.getOtp,
+          text: L10n.tr.getOtp,
           backgroundColor: AppColor.primaryColor2,
           textColor: AppColor.primaryColor1,
         ),

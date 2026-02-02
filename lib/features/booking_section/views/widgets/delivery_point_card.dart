@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:seer_app_driver_side/utils/components/widgets/Delivery_data_foramtter.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class DeliveryPointCard extends StatelessWidget {
   final String? heading;
@@ -38,16 +39,16 @@ class DeliveryPointCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return Container(
-      height: mq.width * 0.51,
-      width: mq.width * 0.9,
-      padding: EdgeInsets.all(mq.width * 0.025),
+      height: sizer.h(220),
+      width: sizer.w(387),
+      padding: EdgeInsets.all(sizer.w(11)),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(mq.width * 0.035),
+        borderRadius: BorderRadius.circular(sizer.w(15)),
         border: Border.all(
-          width: mq.width * 0.005,
+          width: sizer.w(2),
           color:
               isSelected
                   ? AppColor.greenText
@@ -62,18 +63,18 @@ class DeliveryPointCard extends StatelessWidget {
             heading != null
                 ? MyMontserratText(
                   text: heading ?? '',
-                  fontSize: mq.width * 0.033,
+                  fontSize: sizer.w(14),
                   fontWeight: FontWeight.w600,
                   color: AppColor.shelterBlack,
                 )
                 : SizedBox.shrink(),
-            SizedBox(height: mq.height * 0.01),
+            SizedBox(height: sizer.h(10)),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SvgPicture.asset(svgIconPath, width: mq.width * 0.11),
-                SizedBox(width: mq.width * 0.025),
+                SvgPicture.asset(svgIconPath, width: sizer.w(47)),
+                SizedBox(width: sizer.w(11)),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -82,21 +83,21 @@ class DeliveryPointCard extends StatelessWidget {
                     children: [
                       MyMontserratText(
                         text: label,
-                        fontSize: mq.width * 0.033,
+                        fontSize: sizer.w(14),
                         fontWeight: FontWeight.w600,
                         color: AppColor.shelterBlack,
                       ),
-                      SizedBox(height: mq.width * 0.01),
+                      SizedBox(height: sizer.w(4)),
                       MyMontserratText(
                         text: address,
                         color: AppColor.grey,
                         fontWeight: FontWeight.w500,
                         maxLines: 1,
-                        fontSize: mq.width * 0.027,
+                        fontSize: sizer.w(12),
                       ),
-                      SizedBox(height: mq.height * 0.02),
+                      SizedBox(height: sizer.h(20)),
                       SizedBox(
-                        width: mq.width * 0.62,
+                        width: sizer.w(267),
                         child: DeliveryDataForamtter(
                           nameTitle: nameTitle,
                           name: name,

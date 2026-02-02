@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_screen.dart';
 import 'package:seer_app_driver_side/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app_driver_side/features/chatting/views/screens/chat_list_screen.dart';
-import 'package:seer_app_driver_side/features/profile/views/profile_screen.dart';
+import 'package:seer_app_driver_side/features/profile/views/screens/profile_screen.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 class BottomBarScreen extends StatelessWidget {
   BottomBarScreen({super.key});
@@ -21,36 +24,31 @@ class BottomBarScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
-
+    final sizer = AppSizer(context);
     return Obx(
       () => Scaffold(
         body: pages[controller.selectedIndex.value],
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(mq.width * 0.05),
-              topRight: Radius.circular(mq.width * 0.05),
-            ),
-
             boxShadow: [
               BoxShadow(
-                color: AppColor.black.withAlpha((0.15 * 255).round()),
-                blurRadius: mq.width * 0.05,
-                offset: Offset(0, 5),
+                color: AppColor.black.withAlpha((0.05 * 255).round()),
+                blurRadius: sizer.w(15),
+                offset: Offset(0, sizer.h(3)),
               ),
             ],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(mq.width * 0.05),
-              topRight: Radius.circular(mq.width * 0.05),
+              topLeft: Radius.circular(sizer.w(30)),
+              topRight: Radius.circular(sizer.w(30)),
             ),
+
             child: Container(
               decoration: BoxDecoration(color: AppColor.white),
               padding: EdgeInsets.symmetric(
-                horizontal: mq.width * 0.05,
-                vertical: mq.width * 0.015,
+                horizontal: sizer.w(20),
+                vertical: sizer.h(13),
               ),
               child: Theme(
                 data: Theme.of(context).copyWith(
@@ -66,30 +64,49 @@ class BottomBarScreen extends StatelessWidget {
                   unselectedItemColor: Colors.grey,
                   currentIndex: controller.selectedIndex.value,
                   onTap: controller.changeIndex,
+                  selectedLabelStyle: GoogleFonts.montserrat(
+                    color: AppColor.greenText,
+                    fontSize: sizer.w(13),
+                    fontWeight: FontWeight.w500,
+                  ),
+                  unselectedLabelStyle: GoogleFonts.montserrat(
+                    color: Colors.grey,
+                    fontSize: sizer.w(13),
+                    fontWeight: FontWeight.w500,
+                  ),
                   items: [
                     BottomNavigationBarItem(
-                      icon: SvgPicture.asset(
-                        controller.selectedIndex.value == 0
-                            ? AppSvg.greenDelivery
-                            : AppSvg.blackDelivery,
+                      icon: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(5)),
+                        child: SvgPicture.asset(
+                          controller.selectedIndex.value == 0
+                              ? AppSvg.greenDelivery
+                              : AppSvg.blackDelivery,
+                        ),
                       ),
-                      label: 'Bookings',
+                      label: L10n.tr.bookings,
                     ),
                     BottomNavigationBarItem(
-                      icon: SvgPicture.asset(
-                        controller.selectedIndex.value == 1
-                            ? AppSvg.greenChat
-                            : AppSvg.blackChat,
+                      icon: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(5)),
+                        child: SvgPicture.asset(
+                          controller.selectedIndex.value == 1
+                              ? AppSvg.greenChat
+                              : AppSvg.blackChat,
+                        ),
                       ),
-                      label: 'Chat',
+                      label: L10n.tr.chat,
                     ),
                     BottomNavigationBarItem(
-                      icon: SvgPicture.asset(
-                        controller.selectedIndex.value == 2
-                            ? AppSvg.greenProfile
-                            : AppSvg.blackProfile,
+                      icon: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(5)),
+                        child: SvgPicture.asset(
+                          controller.selectedIndex.value == 2
+                              ? AppSvg.greenProfile
+                              : AppSvg.blackProfile,
+                        ),
                       ),
-                      label: 'Profile',
+                      label: L10n.tr.profile,
                     ),
                   ],
                 ),

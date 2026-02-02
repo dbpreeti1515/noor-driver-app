@@ -5,11 +5,13 @@ import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/features/onboardign/model/onboarding_item.dart';
 
+import '../../../data/datasources/local/user_prefrence.dart';
+
 class OnbaordingController extends GetxController {
   //---------------variables/cont/list----------------
   Rx<int> currentIndex = 0.obs;
   final PageController pageController = PageController();
-
+  UserPreferences preferences = UserPreferences();
   final List<OnboardingItem> items = [
     OnboardingItem(
       title: L10n.tr.onboardingHeading1_1,
@@ -47,6 +49,7 @@ class OnbaordingController extends GetxController {
       );
     } else {
       //ashuuuuuuu this replacenamed use for replace old screen with new screen
+      preferences.setIsFirstTime(false);
       context.pushReplacementNamed(RouteConstants.login);
     }
   }

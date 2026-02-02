@@ -15,13 +15,20 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
   final String origin;
-  final String email;
+  final String phoneNumber;
   ForgetOtpVerificationScreen({
     super.key,
     required this.origin,
-    required this.email,
+    required this.phoneNumber,
   });
-  final ForgetOtpController controller = Get.put(ForgetOtpController());
+
+  ForgetOtpController get controller {
+    if (!Get.isRegistered<ForgetOtpController>()) {
+      Get.put(ForgetOtpController(), permanent: true);
+    }
+    return Get.find<ForgetOtpController>();
+  }
+
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
@@ -135,8 +142,9 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                     onTap:
                         controller.countdown.value > 0
                             ? null
-                            : () {
+                            : () async {
                               controller.startTimer();
+                              await controller.resendOTP(context, phoneNumber);
                             },
                     child: MyMontserratText(
                       textAlign: TextAlign.center,
@@ -160,23 +168,20 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.h(85),
         ),
-        child: Obx(
-          () => ReusableButton(
-            isLoading: controller.isLoading.value,
-            onTap: () async {
-              final success = await controller.verifyOtp(email);
-              if (success) {
-                context.goNamed(
-                  RouteConstants.createPassword,
-                  extra: {'origin': origin, 'email': email},
-                );
-              }
-            },
+        child: ReusableButton(
+          onTap: () async {
+            final success = await controller.verifyOtp(context, phoneNumber);
+            if (success) {
+              context.goNamed(
+                RouteConstants.createPassword,
+                extra: {'origin': origin, 'phoneNumber': phoneNumber},
+              );
+            }
+          },
 
-            text: L10n.tr.verifyOtp,
-            backgroundColor: AppColor.primaryColor2,
-            textColor: AppColor.primaryColor1,
-          ),
+          text: L10n.tr.verifyOtp,
+          backgroundColor: AppColor.primaryColor2,
+          textColor: AppColor.primaryColor1,
         ),
       ),
     );

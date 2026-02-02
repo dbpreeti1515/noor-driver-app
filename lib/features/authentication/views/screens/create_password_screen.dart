@@ -15,12 +15,20 @@ import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 class CreatePasswordScreen extends StatelessWidget {
   final String origin;
-  final String email;
-  CreatePasswordScreen({super.key, required this.origin, required this.email});
+  final String phoneNumber;
+  CreatePasswordScreen({
+    super.key,
+    required this.origin,
+    required this.phoneNumber,
+  });
 
-  final CreatePasswordController controller = Get.put(
-    CreatePasswordController(),
-  );
+  CreatePasswordController get controller {
+    if (!Get.isRegistered<CreatePasswordController>()) {
+      Get.put(CreatePasswordController(), permanent: true);
+    }
+    return Get.find<CreatePasswordController>();
+  }
+
   final formKey1 = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
@@ -159,25 +167,25 @@ class CreatePasswordScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.h(85),
         ),
-        child: Obx(
-          () => ReusableButton(
-            isLoading: controller.isLoading.value,
-            onTap: () async {
-              if (formKey1.currentState!.validate()) {
-                final success = await controller.resetPassword(email);
-                if (success) {
-                  if (origin == 'Login') {
-                    context.pushNamed(RouteConstants.login);
-                  } else {
-                    context.goNamed(RouteConstants.bottomBar);
-                  }
+        child: ReusableButton(
+          onTap: () async {
+            if (formKey1.currentState?.validate() ?? false) {
+              final success = await controller.resetPassword(
+                phoneNumber,
+                context,
+              );
+              if (success) {
+                if (origin == 'Login') {
+                  context.pushNamed(RouteConstants.login);
+                } else {
+                  context.goNamed(RouteConstants.bottomBar);
                 }
               }
-            },
-            text: L10n.tr.createPassword,
-            backgroundColor: AppColor.primaryColor2,
-            textColor: AppColor.primaryColor1,
-          ),
+            }
+          },
+          text: L10n.tr.createPassword,
+          backgroundColor: AppColor.primaryColor2,
+          textColor: AppColor.primaryColor1,
         ),
       ),
     );

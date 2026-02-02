@@ -1,76 +1,79 @@
-import 'package:seer_app_driver_side/data/datasources/remote/network_api_service.dart';
-import 'package:seer_app_driver_side/utils/constants/enum.dart';
+
+import '../../utils/ApiConstants/api_constants.dart';
+import '../../utils/constants/enum.dart';
+import '../datasources/ApiManager/network_api_service.dart';
+import '../datasources/ApiManager/api_response_model.dart';
 
 class AuthRepository {
-  final DioNetworkApiServices _apiService = DioNetworkApiServices();
+  final NetworkApiServices _apiService = NetworkApiServices();
 
-  Future<Map<String, dynamic>> login(Map<String, String> data) async {
-    try {
-      final response = await _apiService.sendHttpRequest(
-        url: "/api/login", // Update with actual endpoint
-        method: DioMethod.post,
-        body: data,
-        includeHeaders: false,
-      );
-      return response;
-    } catch (e) {
-      rethrow;
-    }
+  Future<ApiResponse> login(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.loginEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    print(response);
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<Map<String, dynamic>> register(Map<String, String> data) async {
-    try {
-      final response = await _apiService.sendHttpRequest(
-        url: "/api/register", // Update with actual endpoint
-        method: DioMethod.post,
-        body: data,
-        includeHeaders: false,
-      );
-      return response;
-    } catch (e) {
-      rethrow;
-    }
+  Future<ApiResponse> register(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.registerEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<Map<String, dynamic>> forgotPassword(Map<String, String> data) async {
-    try {
-      final response = await _apiService.sendHttpRequest(
-        url: "/api/forgot-password", // Update with actual endpoint
-        method: DioMethod.post,
-        body: data,
-        includeHeaders: false,
-      );
-      return response;
-    } catch (e) {
-      rethrow;
-    }
+  Future<ApiResponse> forgotPassword(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.forgotPasswordEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+  Future<ApiResponse> resendTOP(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.resendOtp,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<Map<String, dynamic>> verifyOtp(Map<String, String> data) async {
-    try {
-      final response = await _apiService.sendHttpRequest(
-        url: "/api/verify-otp", // Update with actual endpoint
-        method: DioMethod.post,
-        body: data,
-        includeHeaders: false,
-      );
-      return response;
-    } catch (e) {
-      rethrow;
-    }
+  Future<ApiResponse> verifyOtp(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.verifyOtpEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<Map<String, dynamic>> resetPassword(Map<String, String> data) async {
-    try {
-      final response = await _apiService.sendHttpRequest(
-        url: "/api/reset-password", // Update with actual endpoint
-        method: DioMethod.post,
-        body: data,
-        includeHeaders: false,
-      );
-      return response;
-    } catch (e) {
-      rethrow;
-    }
+  Future<ApiResponse> resetPassword(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.resetPasswordEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> refreshToken(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.resetPasswordEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
   }
 }

@@ -14,6 +14,7 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
+import '../../../../utils/components/textfields/phone_field.dart';
 import '../../../../utils/constants/app_images.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -25,7 +26,13 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen>
     with SingleTickerProviderStateMixin {
-  final LoginController controller = Get.put(LoginController());
+  LoginController get controller {
+    if (!Get.isRegistered<LoginController>()) {
+      Get.put(LoginController(), permanent: true);
+    }
+    return Get.find<LoginController>();
+  }
+
   final _formKey = GlobalKey<FormState>();
   late AnimationController _animationController;
   late Animation<Offset> _leadingSlideAnimation;
@@ -136,22 +143,23 @@ class _LoginScreenState extends State<LoginScreen>
                     ],
                   ),
                   SizedBox(height: sizer.h(30)),
-                  CustomTextField(
-                    labalText: L10n.tr.email,
-                    labalSize: sizer.w(16),
-                    labalFontWeight: FontWeight.w600,
-                    controller: controller.emailController,
-                    hintText: L10n.tr.enterEmail,
-                    borderRadius: sizer.w(12),
-                    prefixIcon: SvgPicture.asset(
-                      AppSvg.emailIcon,
-                      height: sizer.h(28),
-                      width: sizer.w(4),
-                      fit: BoxFit.scaleDown,
-                    ),
-                    fillColor: Colors.white,
-                    validator: Validator.validateEmail,
-                  ),
+                  PhoneInputField(controller: controller.phoneNumber),
+                  // CustomTextField(
+                  //   labalText: L10n.tr.phoneNumber,
+                  //   labalSize: sizer.w(16),
+                  //   labalFontWeight: FontWeight.w600,
+                  //   controller: controller.phoneNumber,
+                  //   hintText: L10n.tr.enterYourPhoneNumber,
+                  //   borderRadius: sizer.w(12),
+                  //   prefixIcon: SvgPicture.asset(
+                  //     AppSvg.call,
+                  //     height: sizer.h(28),
+                  //     width: sizer.w(4),
+                  //     fit: BoxFit.scaleDown,
+                  //   ),
+                  //   fillColor: Colors.white,
+                  //   validator: Validator.validateContactNo,
+                  // ),
                   SizedBox(height: sizer.h(12)),
                   Obx(
                     () => CustomTextField(
@@ -179,7 +187,6 @@ class _LoginScreenState extends State<LoginScreen>
                         ),
                       ),
                       fillColor: Colors.white,
-                      validator: Validator.validatePassword,
                     ),
                   ),
                   SizedBox(height: sizer.h(10)),
@@ -212,21 +219,18 @@ class _LoginScreenState extends State<LoginScreen>
           vertical: sizer.h(45),
         ),
         child: SafeArea(
-          child: Obx(
-            () => ReusableButton(
-              isLoading: controller.isLoading.value,
-              onTap: () async {
-                if (_formKey.currentState!.validate()) {
-                  final success = await controller.login();
-                  if (success) {
-                    context.go(AppRoutes.enableLocation);
-                  }
+          child: ReusableButton(
+            onTap: () async {
+              if (_formKey.currentState?.validate() ?? false) {
+                final success = await controller.login(context);
+                if (success) {
+                  context.go(AppRoutes.enableLocation);
                 }
-              },
-              text: L10n.tr.login,
-              backgroundColor: AppColor.primaryColor2,
-              textColor: AppColor.primaryColor1,
-            ),
+              }
+            },
+            text: L10n.tr.login,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
           ),
         ),
       ),

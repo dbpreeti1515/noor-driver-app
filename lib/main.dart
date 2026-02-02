@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:seer_app_driver_side/data/datasources/local/storage_utility.dart';
 import 'package:seer_app_driver_side/features/profile/controller/change_language_controller.dart';
 import 'package:seer_app_driver_side/l10n/arb/app_localizations.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -15,7 +16,7 @@ void main() async {
   await dotenv.load();
   await GetStorage.init();
   Get.put(LanguageController());
-
+  await AppLocalStorage.init('seer_app_driver_side');
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],

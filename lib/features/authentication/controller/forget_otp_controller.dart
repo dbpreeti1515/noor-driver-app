@@ -2,16 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
+
+import '../../../utils/ApiConstants/api_params.dart';
+import '../../../utils/components/loaders/full_screen_loader.dart';
 
 class ForgetOtpController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
 
   var canResendCode = false.obs;
   var hasError = false.obs;
-  var isLoading = false.obs;
-  TextEditingController otpController = TextEditingController();
+  late TextEditingController otpController;
 
   Timer? _timer;
   final RxInt countdown = 30.obs;
@@ -26,29 +29,61 @@ class ForgetOtpController extends GetxController {
     return result == null;
   }
 
-  Future<bool> verifyOtp(String email) async {
+  Future<bool> verifyOtp(BuildContext context, String phonenumber) async {
     if (!validateOtpInput()) return false;
 
-    isLoading.value = true;
+    FullScreenLoader.show();
     try {
       final Map<String, String> data = {
-        "email": email,
-        "otp": otpController.text.trim(),
+        ApiParams.key.phoneNumber: phonenumber,
+        ApiParams.key.otp: otpController.text.trim(),
       };
+      bool verifyOtpSuccess = false;
 
-      /* final response = */
-      await _authRepository.verifyOtp(data);
-      return true;
+      verifyOtpSuccess = ApiResponseHandler.handleResponse(
+        response: await _authRepository.verifyOtp(data),
+        context: context,
+        successSnackbarHide: false,
+        onSuccess: (message, response) {
+          return true;
+        },
+      );
+      return verifyOtpSuccess;
     } catch (e) {
       return false;
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
+    }
+  }
+
+  Future<bool> resendOTP(BuildContext context, String phonenumber) async {
+    FullScreenLoader.show();
+    try {
+      final Map<String, String> data = {
+        ApiParams.key.phoneNumber: phonenumber,
+        ApiParams.key.otp: otpController.text.trim(),
+      };
+      bool verifyOtpSuccess = false;
+
+      verifyOtpSuccess = ApiResponseHandler.handleResponse(
+        response: await _authRepository.resendTOP(data),
+        context: context,
+        onSuccess: (message, response) {
+          return true;
+        },
+      );
+      return verifyOtpSuccess;
+    } catch (e) {
+      return false;
+    } finally {
+      FullScreenLoader.stopLoading();
     }
   }
 
   @override
   void onInit() {
     super.onInit();
+    otpController = TextEditingController();
     startTimer();
   }
 

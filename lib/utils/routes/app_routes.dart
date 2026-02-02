@@ -84,11 +84,11 @@ class AppRouter {
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>;
           final origin = extra['origin'] as String;
-          final email = extra['email'] as String;
+          final phoneNumber = extra['phoneNumber'] as String;
           return _buildTransitionPage(
             context,
             state,
-            CreatePasswordScreen(origin: origin, email: email),
+            CreatePasswordScreen(origin: origin, phoneNumber: phoneNumber),
           );
         },
       ),
@@ -98,11 +98,11 @@ class AppRouter {
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>;
           final origin = extra['origin'] as String;
-          final email = extra['email'] as String;
+          final phoneNumber = extra['phoneNumber'] as String;
           return _buildTransitionPage(
             context,
             state,
-            ForgetOtpVerificationScreen(origin: origin, email: email),
+            ForgetOtpVerificationScreen(origin: origin, phoneNumber: phoneNumber),
           );
         },
       ),

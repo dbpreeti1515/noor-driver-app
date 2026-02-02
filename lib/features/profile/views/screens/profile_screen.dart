@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app_driver_side/features/profile/controller/profile_controller.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/profile/views/widgets/profile_menu.dart';
 import 'package:seer_app_driver_side/utils/components/alert%20dialogue/custom_alert_dialogue.dart';
@@ -15,6 +17,7 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ProfileController controller = Get.put(ProfileController());
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
@@ -26,181 +29,199 @@ class ProfileScreen extends StatelessWidget {
           color: AppColor.textColor,
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(20),
-                vertical: sizer.w(15),
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(sizer.w(20)),
-                  bottomRight: Radius.circular(sizer.w(20)),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: sizer.w(20),
+                  vertical: sizer.w(15),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 6,
-                    offset: Offset(0, 2),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(sizer.w(20)),
+                    bottomRight: Radius.circular(sizer.w(20)),
                   ),
-                ],
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: sizer.w(28),
-                    backgroundImage: AssetImage(AppImages.profileDummy),
-                  ),
-                  SizedBox(width: sizer.w(24)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 6,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Obx(() {
+                  final user = controller.rxUser.value;
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: sizer.w(28),
+                        backgroundImage:
+                            (user.profilePicture != null &&
+                                    user.profilePicture!.isNotEmpty)
+                                ? NetworkImage(user.profilePicture!)
+                                    as ImageProvider
+                                : AssetImage(AppImages.profileDummy),
+                        onBackgroundImageError: (_, __) {
+                          // Handle network image error if needed
+                        },
+                      ),
+                      SizedBox(width: sizer.w(24)),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            MyMontserratText(
-                              text: 'Abdullah Noor',
-                              fontSize: sizer.w(20),
-                              fontWeight: FontWeight.w600,
-                              color: AppColor.textColor,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: MyMontserratText(
+                                    text: user.fullName ?? 'Guest User',
+                                    fontSize: sizer.w(20),
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColor.textColor,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                SizedBox(width: sizer.w(10)),
+                                GestureDetector(
+                                  onTap: () {
+                                    context.pushNamed(RouteConstants.myProfile);
+                                  },
+                                  child: MyMontserratText(
+                                    decorationColor: AppColor.primaryColor2,
+                                    textDecoration: TextDecoration.underline,
+                                    text: L10n.tr.editProfile,
+                                    fontSize: sizer.w(14),
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColor.primaryColor2,
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(width: sizer.w(24)),
-                            GestureDetector(
-                              onTap: () {
-                                context.pushNamed(RouteConstants.myProfile);
-                              },
-                              child: MyMontserratText(
-                                decorationColor: AppColor.primaryColor2,
-                                textDecoration: TextDecoration.underline,
-                                text: L10n.tr.editProfile,
-                                fontSize: sizer.w(14),
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.primaryColor2,
-                              ),
+                            SizedBox(height: sizer.h(5)),
+                            MyMontserratText(
+                              text: user.phoneNumber ?? '',
+                              fontSize: sizer.w(16),
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.black,
                             ),
                           ],
                         ),
-                        SizedBox(height: sizer.h(5)),
-
-                        MyMontserratText(
-                          text: '9991239992',
-                          fontSize: sizer.w(16),
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.black,
+                      ),
+                    ],
+                  );
+                }),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: sizer.w(15),
+                  vertical: sizer.h(20),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildSectionDivider(L10n.tr.supportAndLegal, sizer),
+                    ProfileMenuCard(
+                      sizer: sizer,
+                      items: [
+                        ProfileMenuItem(
+                          title: L10n.tr.changePassword,
+                          icon: AppSvg.lockIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.changePassword);
+                          },
+                        ),
+                        ProfileMenuItem(
+                          title: L10n.tr.termsAndCondition,
+                          icon: AppSvg.termsConditionIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.termsAndCondition);
+                          },
+                        ),
+                        ProfileMenuItem(
+                          title: L10n.tr.privacyPolicy,
+                          icon: AppSvg.privacyPolicyIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.privacyPolicy);
+                          },
                         ),
                       ],
                     ),
-                  ),
-                ],
+
+                    buildSectionDivider(L10n.tr.helpAndFeedback, sizer),
+
+                    ProfileMenuCard(
+                      sizer: sizer,
+                      items: [
+                        ProfileMenuItem(
+                          title: L10n.tr.helpSupport,
+                          icon: AppSvg.helpSupportIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.helpSupport);
+                          },
+                        ),
+                        ProfileMenuItem(
+                          title: L10n.tr.feedback,
+                          icon: AppSvg.feedbackIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.feedback);
+                          },
+                        ),
+                      ],
+                    ),
+
+                    buildSectionDivider(L10n.tr.setting, sizer),
+
+                    ProfileMenuCard(
+                      sizer: sizer,
+                      items: [
+                        ProfileMenuItem(
+                          title: L10n.tr.notification,
+                          icon: AppSvg.notificationIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.notification);
+                          },
+                        ),
+                        ProfileMenuItem(
+                          title: L10n.tr.language,
+                          icon: AppSvg.languageIcon,
+                          onTap: () {
+                            context.pushNamed(RouteConstants.changeLanguage);
+                          },
+                        ),
+                        ProfileMenuItem(
+                          title: L10n.tr.logout,
+                          icon: AppSvg.logout,
+                          onTap: () {
+                            CustomAlertPopup.showCustomAlertPopup(
+                              context: context,
+                              icon: Icons.logout,
+                              title: L10n.tr.logout,
+                              description: L10n.tr.confirmLogout,
+                              onTapText: L10n.tr.yes,
+                              onTap: () async {
+                                context.pushNamed(RouteConstants.login);
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(15),
-                vertical: sizer.h(20),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  buildSectionDivider(L10n.tr.supportAndLegal, sizer),
-                  ProfileMenuCard(
-                    sizer: sizer,
-                    items: [
-                      ProfileMenuItem(
-                        title: L10n.tr.changePassword,
-                        icon: AppSvg.lockIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.changePassword);
-                        },
-                      ),
-                      ProfileMenuItem(
-                        title: L10n.tr.termsAndCondition,
-                        icon: AppSvg.termsConditionIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.termsAndCondition);
-                        },
-                      ),
-                      ProfileMenuItem(
-                        title: L10n.tr.privacyPolicy,
-                        icon: AppSvg.privacyPolicyIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.privacyPolicy);
-                        },
-                      ),
-                    ],
-                  ),
-
-                  buildSectionDivider(L10n.tr.helpAndFeedback, sizer),
-
-                  ProfileMenuCard(
-                    sizer: sizer,
-                    items: [
-                      ProfileMenuItem(
-                        title: L10n.tr.helpSupport,
-                        icon: AppSvg.helpSupportIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.helpSupport);
-                        },
-                      ),
-                      ProfileMenuItem(
-                        title: L10n.tr.feedback,
-                        icon: AppSvg.feedbackIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.feedback);
-                        },
-                      ),
-                    ],
-                  ),
-
-                  buildSectionDivider(L10n.tr.setting, sizer),
-
-                  ProfileMenuCard(
-                    sizer: sizer,
-                    items: [
-                      ProfileMenuItem(
-                        title: L10n.tr.notification,
-                        icon: AppSvg.notificationIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.notification);
-                        },
-                      ),
-                      ProfileMenuItem(
-                        title: L10n.tr.language,
-                        icon: AppSvg.languageIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.changeLanguage);
-                        },
-                      ),
-                      ProfileMenuItem(
-                        title: L10n.tr.logout,
-                        icon: AppSvg.logout,
-                        onTap: () {
-                          CustomAlertPopup.showCustomAlertPopup(
-                            context: context,
-                            icon: Icons.logout,
-                            title: L10n.tr.logout,
-                            description: L10n.tr.confirmLogout,
-                            onTapText: L10n.tr.yes,
-                            onTap: () async {
-                              context.pushNamed(RouteConstants.login);
-                            },
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+            ],
+          ),
+        );
+      }),
     );
   }
 }

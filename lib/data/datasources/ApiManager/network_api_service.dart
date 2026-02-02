@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 
-
+import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
 import 'package:seer_app_driver_side/utils/constants/enum.dart';
 import '../../../utils/ApiConstants/api_params.dart';
@@ -30,7 +30,8 @@ class NetworkApiServices {
     String? id,
     bool includeHeaders,
     bool showToastOnError,
-  })? onQueueRequest;
+  })?
+  onQueueRequest;
 
   static NetworkApiServices? _globalInstance;
 
@@ -59,8 +60,7 @@ class NetworkApiServices {
   }) async {
     final connectivityResult = await Connectivity().checkConnectivity();
 
-    final Uri baseUrl =
-        Uri.parse(ApiConstants.baseUrls.url + endpoints);
+    final Uri baseUrl = Uri.parse(ApiConstants.baseUrls.url + endpoints);
 
     if (connectivityResult == ConnectivityResult.none) {
       if (onQueueRequest != null) {
@@ -93,7 +93,11 @@ class NetworkApiServices {
     final Uri finalUrl = _buildUrl(baseUrl, id, queryParams);
 
     try {
-      if (files != null && files.isNotEmpty) {
+      print("🚀 NetworkApiServices: Sending Request to $finalUrl");
+      if (files != null) {
+        print(
+          "📂 NetworkApiServices: Sending Multipart Request. Files count: ${files.length}",
+        );
         return await _sendMultipartRequest(
           url: finalUrl,
           method: method,
@@ -102,6 +106,7 @@ class NetworkApiServices {
           includeHeaders: includeHeaders,
         );
       } else {
+        print("📨 NetworkApiServices: Sending Regular Request");
         return await _sendRegularRequest(
           url: finalUrl,
           method: method,
@@ -111,11 +116,16 @@ class NetworkApiServices {
         );
       }
     } on SocketException {
+      print("❌ NetworkApiServices: SocketException");
       Fluttertoast.showToast(msg: "No Internet Connection");
       throw FetchDataException("No Internet Connection");
     } on TimeoutException {
+      print("❌ NetworkApiServices: TimeoutException");
       Fluttertoast.showToast(msg: "Request Timeout");
       throw FetchDataException("Request Timeout");
+    } catch (e, stack) {
+      print("❌ NetworkApiServices: Exception: $e\nStack: $stack");
+      rethrow;
     }
   }
 
@@ -169,18 +179,18 @@ class NetworkApiServices {
     required MapSD files,
     bool includeHeaders = false,
   }) async {
+    print("📂 _sendMultipartRequest: Preparing request...");
     final request = http.MultipartRequest(method.name.toUpperCase(), url);
 
     if (body != null) {
       body.forEach((k, v) => request.fields[k] = v.toString());
     }
 
+    print("📂 _sendMultipartRequest: Adding ${files.length} files...");
     for (final entry in files.entries) {
+      print("📂 Adding file: ${entry.key} -> ${entry.value.path}");
       request.files.add(
-        await http.MultipartFile.fromPath(
-          entry.key,
-          entry.value.path,
-        ),
+        await http.MultipartFile.fromPath(entry.key, entry.value.path),
       );
     }
 
@@ -188,9 +198,14 @@ class NetworkApiServices {
       final headers = await UserPreferences().getHeader();
       headers.remove('Content-Type');
       request.headers.addAll(headers);
+      print("📂 _sendMultipartRequest: Headers added.");
     }
 
+    print("📂 _sendMultipartRequest: Sending...");
     final response = await _sendAndHandleRequest(request);
+    print(
+      "📂 _sendMultipartRequest: Response received. Status: ${response.statusCode}",
+    );
     return handleApiResponse(response);
   }
 
@@ -199,8 +214,7 @@ class NetworkApiServices {
   // =====================================================
   bool _isRefreshingToken = false;
 
-  Future<http.Response> _sendAndHandleRequest(
-      http.BaseRequest request) async {
+  Future<http.Response> _sendAndHandleRequest(http.BaseRequest request) async {
     final stream = await request.send().timeout(defaultTimeout);
     http.Response response = await http.Response.fromStream(stream);
 
@@ -210,10 +224,8 @@ class NetworkApiServices {
       _isRefreshingToken = false;
 
       if (success) {
-        final retryRequest =
-            await _cloneRequestWithNewToken(request);
-        final retryStream =
-            await retryRequest.send().timeout(defaultTimeout);
+        final retryRequest = await _cloneRequestWithNewToken(request);
+        final retryStream = await retryRequest.send().timeout(defaultTimeout);
         return http.Response.fromStream(retryStream);
       }
     }
@@ -222,17 +234,16 @@ class NetworkApiServices {
   }
 
   Future<http.BaseRequest> _cloneRequestWithNewToken(
-      http.BaseRequest oldRequest) async {
+    http.BaseRequest oldRequest,
+  ) async {
     final token = await UserPreferences().getAccessToken();
     final headers = Map<String, String>.from(oldRequest.headers);
 
     headers['Authorization'] = 'Bearer $token';
 
     if (oldRequest is http.MultipartRequest) {
-      final req = http.MultipartRequest(
-        oldRequest.method,
-        oldRequest.url,
-      )..headers.addAll(headers);
+      final req = http.MultipartRequest(oldRequest.method, oldRequest.url)
+        ..headers.addAll(headers);
 
       req.fields.addAll(oldRequest.fields);
       req.files.addAll(oldRequest.files);
@@ -250,18 +261,13 @@ class NetworkApiServices {
 
   Future<bool> _refreshToken() async {
     try {
-      final refreshToken =
-          await UserPreferences().getRefreshToken();
+      final refreshToken = await UserPreferences().getRefreshToken();
       if (refreshToken == null) return false;
-       final Map<String, String> data = {
-        ApiParams.key.token: refreshToken,
-       
-      };
+      final Map<String, String> data = {ApiParams.key.token: refreshToken};
 
-      final response =
-          await AuthRepository().refreshToken(data);
+      final response = await AuthRepository().refreshToken(data);
 
-      if (response.status == true && response.token != null) {
+      if (response.status == Status.success && response.token != null) {
         await UserPreferences().saveTokens(response.token!);
         return true;
       }
@@ -272,21 +278,24 @@ class NetworkApiServices {
   // =====================================================
   // API RESPONSE HANDLER
   // =====================================================
-  MapSD handleApiResponse(http.Response response,
-      {bool showToastOnError = true}) {
+  MapSD handleApiResponse(
+    http.Response response, {
+    bool showToastOnError = true,
+  }) {
     if (response.statusCode >= 500) {
       throw InternalSeverException("Server Error");
     }
 
     final body = response.body.trim();
+    print("📥 NetworkApiServices: Response Body: $body");
+
     if (body.startsWith("<")) {
       throw FetchDataException("Invalid Server Response");
     }
 
     final MapSD json = jsonDecode(body);
 
-    if (!json.containsKey('status') ||
-        !json.containsKey('message')) {
+    if (!json.containsKey('status') || !json.containsKey('message')) {
       throw FetchDataException("Malformed Response");
     }
 

@@ -12,7 +12,6 @@ import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
-import 'package:seer_app_driver_side/utils/validators/validators.dart';
 
 import '../../../../utils/components/textfields/phone_field.dart';
 import '../../../../utils/constants/app_images.dart';
@@ -224,7 +223,7 @@ class _LoginScreenState extends State<LoginScreen>
               if (_formKey.currentState?.validate() ?? false) {
                 final success = await controller.login(context);
                 if (success) {
-                  context.go(AppRoutes.enableLocation);
+                  context.goNamed(RouteConstants.bottomBar);
                 }
               }
             },

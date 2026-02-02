@@ -38,7 +38,8 @@ class LoginController extends GetxController {
     FullScreenLoader.show();
     try {
       final Map<String, String> data = {
-        ApiParams.key.phoneNumber: phoneNumber.toString(),
+        ApiParams.key.phoneNumber:
+            '+${phoneNumber.value.countryCode}${phoneNumber.value.nsn}',
         ApiParams.key.password: passwordController.text.trim(),
       };
       bool loginSuccess = false;

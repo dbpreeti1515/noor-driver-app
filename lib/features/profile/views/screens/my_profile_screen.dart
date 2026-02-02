@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/profile/controller/my_profile_screen_controller.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
-import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -161,9 +159,7 @@ class MyProfileScreen extends StatelessWidget {
           padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
             onTap: () {
-              // controller.updateProfile(context);
-              showSuccessSnackbar(context, "Profile Updated successfully !");
-              context.pop();
+              controller.updateProfile(context);
             },
             height: sizer.h(56),
             width: double.infinity,

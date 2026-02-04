@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
@@ -61,13 +63,21 @@ class NetworkApiServices {
   }) async {
     final connectivityResult = await Connectivity().checkConnectivity();
 
-    final Uri baseUrl = Uri.parse(ApiConstants.baseUrls.url + endpoints);
+    final baseUrl = Uri.parse(
+    ApiConstants.baseUrls.url + endpoints,
+  ).replace(
+    queryParameters: {
+      'lng': Get.locale?.languageCode ?? 'en',
+    },
+  );
+      
+  
 
     if (connectivityResult == ConnectivityResult.none) {
       if (onQueueRequest != null) {
         debugPrint("📦 Offline → Queued request");
         return onQueueRequest!(
-          url: baseUrl,
+          url:  baseUrl,
           method: method,
           body: body,
           queryParams: queryParams,

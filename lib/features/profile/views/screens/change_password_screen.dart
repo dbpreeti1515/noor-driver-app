@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/profile/controller/change_password_controller.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
-import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -87,7 +86,7 @@ class ChangePasswordScreen extends StatelessWidget {
                     ),
                     Obx(
                       () => CustomTextField(
-                        validator: Validator.validatePassword,
+                        validator: Validator.validateNewPassword,
                         controller: controller.newPasswordController,
                         hintText: L10n.tr.createNewPasswordHint,
                         keyboardType: TextInputType.visiblePassword,
@@ -176,20 +175,18 @@ class ChangePasswordScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(sizer.w(21)),
-          child: ReusableButton(
-            onTap: () {
-              // if (_formKey.currentState!.validate()) {
-              //   // Submit the form
-              //   showSuccessSnackbar(context, L10n.tr.passwordChangedSuccess);
-              //   context.pop();
-              // }
-              // controller.updateProfile(context);
-              showSuccessSnackbar(context, L10n.tr.passwordChangedSuccess);
-              context.pop();
-            },
-            text: L10n.tr.submit,
-            backgroundColor: AppColor.primaryColor2,
-            textColor: AppColor.primaryColor1,
+          child: Obx(
+            () => ReusableButton(
+              onTap: () {
+                if (_formKey.currentState!.validate()) {
+                  controller.changePassword(context);
+                }
+              },
+              text: L10n.tr.submit,
+              isLoading: controller.isLoading.value,
+              backgroundColor: AppColor.primaryColor2,
+              textColor: AppColor.primaryColor1,
+            ),
           ),
         ),
       ),

@@ -109,4 +109,15 @@ class AuthRepository {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  Future<ApiResponse> logout(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.logoutEndpoint,
+      method: HttpMethod.put, // Changed to PUT as per Postman
+      body: data,
+      includeHeaders: true, // Requires auth headers usually
+      queryParams: {'lng': Get.locale?.languageCode ?? 'en'},
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

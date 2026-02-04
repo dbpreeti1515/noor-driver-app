@@ -5,13 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/authentication/controller/forgot_password_controller.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
-import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
-import 'package:seer_app_driver_side/utils/validators/validators.dart';
+
+import '../../../../utils/components/textfields/phone_field.dart';
 
 class ForgotPassScreen extends StatelessWidget {
   final String origin;
@@ -67,22 +67,23 @@ class ForgotPassScreen extends StatelessWidget {
                   color: AppColor.textGreyColor,
                 ),
                 SizedBox(height: sizer.h(20)),
-                CustomTextField(
-                  labalText: L10n.tr.phoneNumber,
-                  labalSize: sizer.w(16),
-                  labalFontWeight: FontWeight.w600,
-                  controller: controller.phoneNumberController,
-                  hintText: L10n.tr.phoneNumber,
-                  borderRadius: sizer.w(12),
-                  prefixIcon: SvgPicture.asset(
-                    AppSvg.call,
-                    height: sizer.h(28),
-                    width: sizer.w(4),
-                    fit: BoxFit.scaleDown,
-                  ),
-                  fillColor: Colors.white,
-                  validator: Validator.validateContactNo,
-                ),
+                PhoneInputField(controller: controller.phoneNumberController),
+                // CustomTextField(
+                //   labalText: L10n.tr.phoneNumber,
+                //   labalSize: sizer.w(16),
+                //   labalFontWeight: FontWeight.w600,
+                //   controller: controller.phoneNumberController,
+                //   hintText: L10n.tr.phoneNumber,
+                //   borderRadius: sizer.w(12),
+                //   prefixIcon: SvgPicture.asset(
+                //     AppSvg.call,
+                //     height: sizer.h(28),
+                //     width: sizer.w(4),
+                //     fit: BoxFit.scaleDown,
+                //   ),
+                //   fillColor: Colors.white,
+                //   validator: Validator.validateContactNo,
+                // ),
               ],
             ),
           ),
@@ -101,7 +102,8 @@ class ForgotPassScreen extends StatelessWidget {
                 RouteConstants.forgetOtpVerification,
                 extra: {
                   'origin': origin,
-                  'phoneNumber': controller.phoneNumberController.text.trim(),
+                  'phoneNumber':
+                      '+${controller.phoneNumberController.value.countryCode}${controller.phoneNumberController.value.nsn}',
                 },
               );
             }

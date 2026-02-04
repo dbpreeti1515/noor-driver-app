@@ -41,6 +41,8 @@ class LoginController extends GetxController {
         ApiParams.key.phoneNumber:
             '+${phoneNumber.value.countryCode}${phoneNumber.value.nsn}',
         ApiParams.key.password: passwordController.text.trim(),
+        ApiParams.key.deviceToken: '1234567890',
+        ApiParams.key.role: 'company',
       };
       bool loginSuccess = false;
       loginSuccess = ApiResponseHandler.handleResponse(

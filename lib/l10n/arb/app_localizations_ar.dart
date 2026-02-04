@@ -495,4 +495,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get failedToRequestLocationPermission => 'فشل في طلب إذن الموقع.';
+
+  @override
+  String get validationenteremail => 'يرجى إدخال عنوان بريدك الإلكتروني';
+
+  @override
+  String get validationvalidemail => 'يرجى إدخال عنوان بريد إلكتروني صالح';
+
+  @override
+  String get validationenterpassword => 'يرجى إدخال كلمة المرور الخاصة بك';
+
+  @override
+  String get validationcreateNewPassword => 'يرجى إدخال كلمة المرور الجديدة';
+
+  @override
+  String get validationpasswordlength =>
+      'يجب أن تكون كلمة المرور من 8 أحرف على الأقل';
+
+  @override
+  String get validationpassworduppercase =>
+      'يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل';
+
+  @override
+  String get validationpasswordlowercase =>
+      'يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل';
+
+  @override
+  String get validationpasswordnumber =>
+      'يجب أن تحتوي كلمة المرور على رقم واحد على الأقل';
+
+  @override
+  String get validationpasswordspecialchar =>
+      'يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل';
+
+  @override
+  String get validationenterfullname => 'يرجى إدخال اسمك الكامل';
+
+  @override
+  String get validationfullnameinvalid =>
+      'يجب أن يحتوي الاسم الكامل على أحرف ومسافات فقط (2-50 حرفًا)';
+
+  @override
+  String get validationentercontactno => 'يرجى إدخال رقم اتصال صالح';
+
+  @override
+  String get validationconfirmpassword => 'يرجى تأكيد كلمة المرور الخاصة بك';
+
+  @override
+  String get validationpasswordsnotmatch => 'كلمات المرور غير متطابقة';
+
+  @override
+  String get validationenterotp => 'يرجى إدخال رمز التحقق (OTP)';
+
+  @override
+  String get validationotplength => 'يجب أن يتكون رمز التحقق من 4 أرقام';
+
+  @override
+  String get validationotponlynumbers =>
+      'يجب أن يحتوي رمز التحقق على أرقام فقط';
+
+  @override
+  String get validationfieldempty => 'لا يمكن أن يكون الحقل فارغاً';
 }

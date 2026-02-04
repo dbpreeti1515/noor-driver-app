@@ -18,4 +18,8 @@ class ApiEndPoints {
   final String resetPasswordEndpoint = "users/auth/reset-password";
   final String resendOtp = "users/auth/send-otp";
   final String getProfileEndpoint = "users/me";
+  // update password :- Pramod 
+  final String updatePassword = "users/update-password";
+
+
 }

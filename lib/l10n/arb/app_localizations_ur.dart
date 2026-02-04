@@ -507,4 +507,65 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get failedToRequestLocationPermission =>
       'مقام کی اجازت طلب کرنے میں ناکام۔';
+
+  @override
+  String get validationenteremail => 'براہ کرم اپنا ای میل ایڈریس درج کریں';
+
+  @override
+  String get validationvalidemail => 'براہ کرم ایک درست ای میل ایڈریس درج کریں';
+
+  @override
+  String get validationenterpassword => 'براہ کرم اپنا پاس ورڈ درج کریں';
+
+  @override
+  String get validationcreateNewPassword =>
+      'براہ کرم اپنا نیا پاس ورڈ درج کریں';
+
+  @override
+  String get validationpasswordlength =>
+      'پاس ورڈ کم از کم 8 حروف طویل ہونا چاہیے';
+
+  @override
+  String get validationpassworduppercase =>
+      'پاس ورڈ میں کم از کم ایک بڑا حرف ہونا چاہیے';
+
+  @override
+  String get validationpasswordlowercase =>
+      'پاس ورڈ میں کم از کم ایک چھوٹا حرف ہونا چاہیے';
+
+  @override
+  String get validationpasswordnumber =>
+      'پاس ورڈ میں کم از کم ایک نمبر ہونا چاہیے';
+
+  @override
+  String get validationpasswordspecialchar =>
+      'پاس ورڈ میں کم از کم ایک خاص علامت ہونی چاہیے';
+
+  @override
+  String get validationenterfullname => 'براہ کرم اپنا پورا نام درج کریں';
+
+  @override
+  String get validationfullnameinvalid =>
+      'پورے نام میں صرف حروف اور خالی جگہیں ہونی چاہئیں (2-50 حروف)';
+
+  @override
+  String get validationentercontactno => 'براہ کرم درست رابطہ نمبر درج کریں';
+
+  @override
+  String get validationconfirmpassword => 'براہ کرم اپنے پاس ورڈ کی تصدیق کریں';
+
+  @override
+  String get validationpasswordsnotmatch => 'پاس ورڈ مماثلت نہیں رکھتے';
+
+  @override
+  String get validationenterotp => 'براہ کرم او ٹی پی درج کریں';
+
+  @override
+  String get validationotplength => 'او ٹی پی 4 ہندسوں کا ہونا چاہیے';
+
+  @override
+  String get validationotponlynumbers => 'او ٹی پی میں صرف نمبر ہونے چاہئیں';
+
+  @override
+  String get validationfieldempty => 'خانہ خالی نہیں ہو سکتا';
 }

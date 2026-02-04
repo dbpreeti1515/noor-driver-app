@@ -5,14 +5,18 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
-import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 import 'package:seer_app_driver_side/features/profile/controller/profile_controller.dart';
+
+import '../../../utils/ApiConstants/api_constants.dart';
+import '../../../utils/ApiConstants/api_params.dart';
+import '../repository/profile_repository.dart';
 
 class MyProfileScreenController extends GetxController {
   var isObscure = true.obs;
   final nameController = TextEditingController();
   final phoneController = TextEditingController();
   final emailController = TextEditingController();
+  final ProfileRepository _profileRepository = ProfileRepository();
   togglePasswordVisibility() {
     isObscure.value = !isObscure.value;
   }
@@ -74,12 +78,12 @@ class MyProfileScreenController extends GetxController {
       );
 
       final Map<String, String> data = {
-        'fullName': nameController.text.trim(),
-        'phoneNumber': phoneController.text.trim(),
-        'email': emailController.text.trim(),
+        ApiParams.key.fullName: nameController.text.trim(),
+        ApiParams.key.phoneNumber: phoneController.text.trim(),
+        ApiParams.key.email: emailController.text.trim(),
       };
 
-      final response = await AuthRepository().updateProfile(
+      final response = await _profileRepository.updateProfile(
         data: data,
         imageFile: pickedImage.value,
       );

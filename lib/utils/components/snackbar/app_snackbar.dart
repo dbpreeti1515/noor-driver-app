@@ -72,6 +72,78 @@ void showSuccessSnackbar(BuildContext context, String message) {
   Future.delayed(const Duration(seconds: 3)).then((_) => overlayEntry.remove());
 }
 
+void showErrorSnackbar(BuildContext context, String message) {
+  final mq = MediaQuery.of(context).size;
+
+  final overlay = Overlay.of(context);
+  final overlayEntry = OverlayEntry(
+    builder:
+        (context) => Positioned(
+          top: mq.height * 0.1,
+          left: mq.width * 0.05,
+          right: mq.width * 0.05,
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              height: mq.width * 0.14,
+              decoration: BoxDecoration(
+                color: AppColor.textfieldColor2,
+                borderRadius: BorderRadius.circular(mq.width * 0.025),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 8,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: mq.width * 0.025,
+                    decoration: BoxDecoration(
+                      color: Colors.red,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(mq.width * 0.025),
+                        bottomLeft: Radius.circular(mq.width * 0.025),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: mq.width * 0.025),
+                  Container(
+                    width: mq.width * 0.05,
+                    height: mq.width * 0.05,
+                    decoration: BoxDecoration(shape: BoxShape.circle),
+                    child: Icon(
+                      Icons.error_outline,
+                      color: Colors.red,
+                      size: mq.width * 0.05,
+                    ),
+                  ),
+                  SizedBox(width: mq.width * 0.035),
+                  Expanded(
+                    child: MyMontserratText(
+                      text: message,
+                      fontSize: mq.width * 0.037,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.black,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+  );
+
+  // Insert the overlay
+  overlay.insert(overlayEntry);
+
+  // Auto remove after 3 seconds
+  Future.delayed(const Duration(seconds: 3)).then((_) => overlayEntry.remove());
+}
+
 
 
 // import 'package:desa/utils/components/text/app_text.dart';

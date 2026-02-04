@@ -6,8 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app_driver_side/features/profile/controller/profile_controller.dart';
-
-import '../../../utils/ApiConstants/api_constants.dart';
 import '../../../utils/ApiConstants/api_params.dart';
 import '../repository/profile_repository.dart';
 
@@ -109,7 +107,7 @@ class MyProfileScreenController extends GetxController {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(response.message ?? "Unknown Error"),
+            content: Text(response.message),
             backgroundColor: Colors.red,
           ),
         );

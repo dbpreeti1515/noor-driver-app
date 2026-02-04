@@ -1,4 +1,3 @@
-import 'dart:io';
 import '../../utils/ApiConstants/api_constants.dart';
 import '../../utils/constants/enum.dart';
 import '../datasources/ApiManager/network_api_service.dart';
@@ -74,28 +73,6 @@ class AuthRepository {
       method: HttpMethod.post,
       body: data,
       includeHeaders: false,
-    );
-    return ApiResponse.fromJson(response, (d) => d);
-  }
-
-  Future<ApiResponse> getProfile() async {
-    final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.getProfileEndpoint,
-      method: HttpMethod.get,
-      includeHeaders: true,
-    );
-    return ApiResponse.fromJson(response, (d) => d);
-  }
-
-
-
-  Future<ApiResponse> logout(Map<String, String> data) async {
-    final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.logoutEndpoint,
-      method: HttpMethod.put, // Changed to PUT as per Postman
-      body: data,
-      includeHeaders: true, // Requires auth headers usually
-      queryParams: {'lng': Get.locale?.languageCode ?? 'en'},
     );
     return ApiResponse.fromJson(response, (d) => d);
   }

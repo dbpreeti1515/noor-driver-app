@@ -4,12 +4,13 @@ import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app_driver_side/data/datasources/local/user_prefrence.dart';
-import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 import 'package:seer_app_driver_side/features/authentication/model/auth_model.dart';
 import 'package:get/get.dart';
 
+import '../repository/profile_repository.dart';
+
 class ProfileController extends GetxController {
-  final AuthRepository _authRepository = AuthRepository();
+  final ProfileRepository _profileRepository = ProfileRepository();
   Rx<AuthDataModel> rxUser = AuthDataModel().obs;
   RxBool isLoading = false.obs;
 
@@ -24,7 +25,7 @@ class ProfileController extends GetxController {
     isLoading.value = true;
 
     try {
-      final response = await _authRepository.getProfile();
+      final response = await _profileRepository.getProfile();
       print("👤 ProfileController: Response received: ${response.data}");
 
       if (response.status == Status.success) {
@@ -76,7 +77,7 @@ class ProfileController extends GetxController {
 
       if (driverId != null && driverId.isNotEmpty) {
         // Call Logout API
-        await _authRepository.logout({'userId': driverId});
+        await _profileRepository.logout({'userId': driverId});
       }
 
       // Clear local data

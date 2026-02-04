@@ -208,7 +208,10 @@ class ProfileScreen extends StatelessWidget {
                               description: L10n.tr.confirmLogout,
                               onTapText: L10n.tr.yes,
                               onTap: () async {
-                                context.pushNamed(RouteConstants.login);
+                                Navigator.pop(
+                                  context,
+                                ); // Close the alert dialog
+                                await controller.logout(context);
                               },
                             );
                           },

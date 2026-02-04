@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app_driver_side/data/datasources/local/user_prefrence.dart';
@@ -54,6 +57,50 @@ class ProfileController extends GetxController {
       print("👤 ProfileController: Error fetching profile: $e");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> logout(BuildContext context) async {
+    // Show loading
+    if (context.mounted) {
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    try {
+      // Get User ID
+      final driverId = await UserPreferences().getDriverId();
+
+      if (driverId != null && driverId.isNotEmpty) {
+        // Call Logout API
+        await _authRepository.logout({'userId': driverId});
+      }
+
+      // Clear local data
+      await UserPreferences().clearAll();
+
+      // Navigate to Login
+      if (context.mounted) {
+        // Dismiss loading
+        Navigator.pop(context); // Pop loading dialog
+
+        // Use GoRouter to go to login and remove all previous routes
+        context.go(AppRoutes.login);
+      }
+    } catch (e) {
+      print("Logout Error: $e");
+      // Even if API fails, we should probably clear session and logout locally
+      await UserPreferences().clearAll();
+
+      if (context.mounted) {
+        // Dismiss loading if present (check if it's the loading dialog or confirmation)
+        // Ideally we track dialog open state, but here we assume loading is top
+        Navigator.pop(context);
+        context.go(AppRoutes.login);
+      }
     }
   }
 }

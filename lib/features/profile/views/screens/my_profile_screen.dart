@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/features/profile/controller/my_profile_screen_controller.dart';
+import 'package:seer_app_driver_side/features/profile/controller/profile_controller.dart';
+import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
@@ -34,23 +36,34 @@ class MyProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  Obx(
-                    () => CircleAvatar(
+                  Obx(() {
+                    final profileController = Get.find<ProfileController>();
+                    final user = profileController.rxUser.value;
+                    final pickedImage = controller.pickedImage.value;
+
+                    ImageProvider? backgroundImage;
+                    if (pickedImage != null) {
+                      backgroundImage = FileImage(pickedImage);
+                    } else if (user.profilePicture != null &&
+                        user.profilePicture!.isNotEmpty) {
+                      backgroundImage = NetworkImage(
+                        "${ApiConstants.baseUrls.url.replaceAll("/api/v1/", "")}/${user.profilePicture}",
+                      );
+                    }
+
+                    return CircleAvatar(
                       radius: sizer.w(50),
                       backgroundColor: AppColor.profileBlack,
-                      backgroundImage:
-                          controller.pickedImage.value != null
-                              ? FileImage(controller.pickedImage.value!)
-                              : null,
+                      backgroundImage: backgroundImage,
                       child:
-                          controller.pickedImage.value == null
+                          backgroundImage == null
                               ? SvgPicture.asset(
                                 AppSvg.noProfile,
                                 fit: BoxFit.cover,
                               )
                               : null,
-                    ),
-                  ),
+                    );
+                  }),
                   Positioned(
                     right: sizer.w(5),
                     bottom: sizer.h(0),

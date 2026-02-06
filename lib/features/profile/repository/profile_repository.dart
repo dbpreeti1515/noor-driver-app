@@ -1,5 +1,3 @@
-
-
 import 'dart:io';
 
 import '../../../data/datasources/ApiManager/api_response_model.dart';
@@ -10,9 +8,8 @@ import '../../../utils/constants/enum.dart';
 class ProfileRepository {
   final NetworkApiServices _apiService = NetworkApiServices();
 
-
   Future<ApiResponse> updateProfile({
-    required Map<String, String> data,
+    required Map<String, dynamic> data,
     File? imageFile,
   }) async {
     final response = await _apiService.sendHttpRequest(
@@ -37,9 +34,6 @@ class ProfileRepository {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
-
-
-
   Future<ApiResponse> logout(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.logoutEndpoint,
@@ -50,10 +44,20 @@ class ProfileRepository {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
-    Future<ApiResponse> getProfile() async {
+  Future<ApiResponse> getProfile() async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getProfileEndpoint,
       method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> helpSupport(Map<String, dynamic> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.helpSupport,
+      method: HttpMethod.post,
+      body: data,
       includeHeaders: true,
     );
     return ApiResponse.fromJson(response, (d) => d);

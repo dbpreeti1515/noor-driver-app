@@ -11,6 +11,8 @@ import 'package:seer_app_driver_side/utils/constants/app_images.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
+import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
+import 'package:seer_app_driver_side/features/authentication/model/auth_model.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -63,14 +65,11 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: sizer.w(28),
-                        backgroundImage:
-                            (user.profilePicture != null &&
-                                    user.profilePicture!.isNotEmpty)
-                                ? NetworkImage(user.profilePicture!)
-                                    as ImageProvider
-                                : AssetImage(AppImages.profileDummy),
+                        backgroundImage: _buildProfileImage(context, user),
                         onBackgroundImageError: (_, __) {
-                          // Handle network image error if needed
+                          print(
+                            "🔴 ProfileScreen: Image Load Error (onBackgroundImageError)",
+                          );
                         },
                       ),
                       SizedBox(width: sizer.w(24)),
@@ -187,6 +186,9 @@ class ProfileScreen extends StatelessWidget {
                           title: L10n.tr.notification,
                           icon: AppSvg.notificationIcon,
                           onTap: () {
+                            print(
+                              "👤 ProfileScreen: Navigating to Notification Screen",
+                            );
                             context.pushNamed(RouteConstants.notification);
                           },
                         ),
@@ -226,6 +228,25 @@ class ProfileScreen extends StatelessWidget {
         );
       }),
     );
+  }
+
+  ImageProvider _buildProfileImage(BuildContext context, AuthDataModel user) {
+    if (user.profilePicture != null && user.profilePicture!.isNotEmpty) {
+      try {
+        // If it's already a full URL, use it directly
+        if (user.profilePicture!.startsWith('http')) {
+          return NetworkImage(user.profilePicture!);
+        }
+
+        // Otherwise append to base URL
+        final baseUrl = ApiConstants.baseUrls.url.replaceAll("/api/v1/", "");
+        return NetworkImage("$baseUrl/${user.profilePicture}");
+      } catch (e) {
+        print("🔴 ProfileScreen: Image URL Error: $e");
+        return AssetImage(AppImages.profileDummy);
+      }
+    }
+    return AssetImage(AppImages.profileDummy);
   }
 }
 

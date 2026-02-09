@@ -46,15 +46,37 @@ class MyProfileScreen extends StatelessWidget {
                       backgroundImage = FileImage(pickedImage);
                     } else if (user.profilePicture != null &&
                         user.profilePicture!.isNotEmpty) {
-                      backgroundImage = NetworkImage(
-                        "${ApiConstants.baseUrls.url.replaceAll("/api/v1/", "")}/${user.profilePicture}",
-                      );
+                      try {
+                        if (user.profilePicture!.startsWith('http')) {
+                          backgroundImage = NetworkImage(user.profilePicture!);
+                        } else {
+                          final baseUrl = ApiConstants.baseUrls.url.replaceAll(
+                            "/api/v1/",
+                            "",
+                          );
+                          backgroundImage = NetworkImage(
+                            "$baseUrl/${user.profilePicture}",
+                          );
+                        }
+                      } catch (e) {
+                        print("🔴 MyProfileScreen: Image URL Error: $e");
+                        backgroundImage = null; // Fallback to child SVG
+                      }
                     }
 
                     return CircleAvatar(
                       radius: sizer.w(50),
                       backgroundColor: AppColor.profileBlack,
                       backgroundImage: backgroundImage,
+                      onBackgroundImageError: (_, __) {
+                        print(
+                          "🔴 MyProfileScreen: Failed to load network image",
+                        );
+                        // CircleAvatar doesn't automatically fallback visually if backgroundImage is set but fails,
+                        // but typically it just shows bg color.
+                        // To show asset on error, we would need state management or a different widget.
+                        // But avoiding the crash is priority.
+                      },
                       child:
                           backgroundImage == null
                               ? SvgPicture.asset(

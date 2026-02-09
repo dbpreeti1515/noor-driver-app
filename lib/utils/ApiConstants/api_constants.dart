@@ -18,6 +18,8 @@ class ApiEndPoints {
   final String resetPasswordEndpoint = "users/auth/reset-password";
   final String resendOtp = "users/auth/send-otp";
   final String getProfileEndpoint = "users/me";
-  final String logoutEndpoint = "users/auth/logout"; 
+  final String logoutEndpoint = "users/auth/logout";
   final String updatePassword = "users/update-password";
+  final String helpSupport = "users/help-support";
+  final String notificationEndpoint = "users/notifications";
 }

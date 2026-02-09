@@ -15,9 +15,9 @@ class ProfileController extends GetxController {
   RxBool isLoading = false.obs;
 
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
-    getProfileData();
+    await getProfileData();
   }
 
   Future<void> getProfileData() async {
@@ -30,15 +30,45 @@ class ProfileController extends GetxController {
 
       if (response.status == Status.success) {
         print("👤 ProfileController: Success status detected. Parsing data...");
+
+        if (response.data == null) {
+          print(
+            "👤 ProfileController: Response data is NULL. Cannot parse profile.",
+          );
+          // Handle empty/null state if needed
+          return;
+        }
+
+        if (response.data is! Map<String, dynamic>) {
+          print(
+            "👤 ProfileController: Unexpected data type: ${response.data.runtimeType}. Expected Map<String, dynamic>.",
+          );
+          print("👤 ProfileController: Data content: ${response.data}");
+          return;
+        }
+
         try {
-          rxUser.value = AuthDataModel.fromJson(response.data);
+          rxUser.value = AuthDataModel.fromJson(
+            response.data as Map<String, dynamic>,
+          );
           print("👤 ProfileController: User parsed: ${rxUser.value.fullName}");
 
-          // Sync with local storage
-          UserPreferences().setDriverName(rxUser.value.fullName ?? '');
-          UserPreferences().setDriverId(rxUser.value.sId ?? '');
-        } catch (e) {
+          // Sync with local storage safely
+          try {
+            print("👤 ProfileController: Syncing with UserPreferences...");
+            final fullName = rxUser.value.fullName ?? '';
+            final sId = rxUser.value.sId ?? '';
+
+            await UserPreferences().setDriverName(fullName);
+            await UserPreferences().setDriverId(sId);
+            print("👤 ProfileController: UserPreferences synced successfully.");
+          } catch (e) {
+            print("👤 ProfileController: Error updating UserPreferences: $e");
+            // Continue execution as UI should still update even if caching fails
+          }
+        } catch (e, stackTrace) {
           print("👤 ProfileController: Error parsing data: $e");
+          print("👤 ProfileController: StackTrace: $stackTrace");
         }
       } else {
         // Only try to handle error via handler if context is available
@@ -102,6 +132,28 @@ class ProfileController extends GetxController {
         Navigator.pop(context);
         context.go(AppRoutes.login);
       }
+    }
+  }
+
+  Future<bool> updateUserProfile(Map<String, dynamic> data) async {
+    try {
+      final response = await _profileRepository.updateProfile(data: data);
+
+      if (response.status == Status.success) {
+        print("👤 ProfileController: Update Success. Refreshing data...");
+        if (response.data != null && response.data is Map<String, dynamic>) {
+          rxUser.value = AuthDataModel.fromJson(
+            response.data as Map<String, dynamic>,
+          );
+        } else {
+          await getProfileData();
+        }
+        return true;
+      }
+      return false;
+    } catch (e) {
+      print("👤 ProfileController: Update Error: $e");
+      return false;
     }
   }
 }

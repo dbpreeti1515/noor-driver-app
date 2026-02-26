@@ -26,6 +26,7 @@ class ChangePasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.changePassword,
         leadingIcon: Icon(Icons.arrow_back),

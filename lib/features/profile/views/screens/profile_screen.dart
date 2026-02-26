@@ -5,6 +5,7 @@ import 'package:seer_app_driver_side/features/profile/controller/profile_control
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/profile/views/widgets/profile_menu.dart';
 import 'package:seer_app_driver_side/utils/components/alert%20dialogue/custom_alert_dialogue.dart';
+import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
@@ -23,12 +24,99 @@ class ProfileScreen extends StatelessWidget {
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
+      // appBar: SimpleAppbar(title: L10n.tr.profile),
       appBar: AppBar(
-        title: MyMontserratText(
-          text: L10n.tr.profile,
-          fontSize: sizer.w(20),
-          fontWeight: FontWeight.w600,
-          color: AppColor.textColor,
+        backgroundColor: AppColor.white,
+        leadingWidth: sizer.w(16),
+        toolbarHeight: sizer.w(130),
+        automaticallyImplyLeading: false,
+        scrolledUnderElevation: 0.0,
+        centerTitle: false,
+        title: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                MyMontserratText(
+                  text: L10n.tr.profile,
+                  color: AppColor.textBlackColor,
+                  fontSize: sizer.w(20),
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
+            ),
+            SizedBox(height: sizer.h(12)),
+            Obx(() {
+              final user = controller.rxUser.value;
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: sizer.w(28),
+                    backgroundImage: _buildProfileImage(context, user),
+                    onBackgroundImageError: (_, __) {
+                      print(
+                        "🔴 ProfileScreen: Image Load Error (onBackgroundImageError)",
+                      );
+                    },
+                  ),
+                  SizedBox(width: sizer.w(24)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: MyMontserratText(
+                                text: user.fullName ?? 'Guest User',
+                                fontSize: sizer.w(20),
+                                fontWeight: FontWeight.w600,
+                                color: AppColor.textColor,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(10)),
+                            GestureDetector(
+                              onTap: () {
+                                context.pushNamed(RouteConstants.myProfile);
+                              },
+                              child: MyMontserratText(
+                                decorationColor: AppColor.primaryColor2,
+                                textDecoration: TextDecoration.underline,
+                                text: L10n.tr.editProfile,
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w500,
+                                color: AppColor.primaryColor2,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: sizer.h(5)),
+                        MyMontserratText(
+                          text: user.phoneNumber ?? '',
+                          fontSize: sizer.w(16),
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.black,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }),
+          ],
+        ),
+        elevation: 1,
+
+        shadowColor: AppColor.borderColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(sizer.w(30)),
+            bottomRight: Radius.circular(sizer.w(30)),
+          ),
         ),
       ),
       body: Obx(() {
@@ -38,87 +126,6 @@ class ProfileScreen extends StatelessWidget {
         return SingleChildScrollView(
           child: Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizer.w(20),
-                  vertical: sizer.w(15),
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(sizer.w(20)),
-                    bottomRight: Radius.circular(sizer.w(20)),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Obx(() {
-                  final user = controller.rxUser.value;
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CircleAvatar(
-                        radius: sizer.w(28),
-                        backgroundImage: _buildProfileImage(context, user),
-                        onBackgroundImageError: (_, __) {
-                          print(
-                            "🔴 ProfileScreen: Image Load Error (onBackgroundImageError)",
-                          );
-                        },
-                      ),
-                      SizedBox(width: sizer.w(24)),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: MyMontserratText(
-                                    text: user.fullName ?? 'Guest User',
-                                    fontSize: sizer.w(20),
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColor.textColor,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                SizedBox(width: sizer.w(10)),
-                                GestureDetector(
-                                  onTap: () {
-                                    context.pushNamed(RouteConstants.myProfile);
-                                  },
-                                  child: MyMontserratText(
-                                    decorationColor: AppColor.primaryColor2,
-                                    textDecoration: TextDecoration.underline,
-                                    text: L10n.tr.editProfile,
-                                    fontSize: sizer.w(14),
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColor.primaryColor2,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: sizer.h(5)),
-                            MyMontserratText(
-                              text: user.phoneNumber ?? '',
-                              fontSize: sizer.w(16),
-                              fontWeight: FontWeight.w500,
-                              color: AppColor.black,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
-                }),
-              ),
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: sizer.w(15),
@@ -167,13 +174,13 @@ class ProfileScreen extends StatelessWidget {
                             context.pushNamed(RouteConstants.helpSupport);
                           },
                         ),
-                        ProfileMenuItem(
-                          title: L10n.tr.feedback,
-                          icon: AppSvg.feedbackIcon,
-                          onTap: () {
-                            context.pushNamed(RouteConstants.feedback);
-                          },
-                        ),
+                        // ProfileMenuItem(
+                        //   title: L10n.tr.feedback,
+                        //   icon: AppSvg.feedbackIcon,
+                        //   onTap: () {
+                        //     context.pushNamed(RouteConstants.feedback);
+                        //   },
+                        // ),
                       ],
                     ),
 

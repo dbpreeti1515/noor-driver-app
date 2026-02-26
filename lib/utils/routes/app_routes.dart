@@ -11,6 +11,7 @@ import 'package:seer_app_driver_side/features/booking_section/views/screens/book
 import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_map_screen.dart';
 import 'package:seer_app_driver_side/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app_driver_side/features/chatting/views/screens/chat_details_screen.dart';
+import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
 import 'package:seer_app_driver_side/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/change_language_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/change_password_screen.dart';
@@ -102,7 +103,10 @@ class AppRouter {
           return _buildTransitionPage(
             context,
             state,
-            ForgetOtpVerificationScreen(origin: origin, phoneNumber: phoneNumber),
+            ForgetOtpVerificationScreen(
+              origin: origin,
+              phoneNumber: phoneNumber,
+            ),
           );
         },
       ),
@@ -133,9 +137,14 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.chatDetail,
         path: AppRoutes.chatDetail,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, ChatDetailsScreen()),
+        pageBuilder: (context, state) {
+          final chatData = state.extra as ChatModel;
+          return _buildTransitionPage(
+            context,
+            state,
+            ChatDetailsScreen(chatData: chatData),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.myProfile,
@@ -189,9 +198,14 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.bookingDetailScreen,
         path: AppRoutes.bookingDetailScreen,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, BookingDetailScreen()),
+        pageBuilder: (context, state) {
+          final bookingId = state.extra as String?;
+          return _buildTransitionPage(
+            context,
+            state,
+            BookingDetailScreen(bookingId: bookingId),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.bookingMapDetail,

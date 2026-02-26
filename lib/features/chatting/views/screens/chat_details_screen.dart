@@ -2,80 +2,78 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/features/chatting/controller/chatting_details_controller.dart';
+import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
 import 'package:seer_app_driver_side/features/chatting/views/widgets/chat_bubble.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_images.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
-  ChatDetailsScreen({super.key});
-  final controller = Get.put(ChattingDetailsController());
-  final textController = TextEditingController();
+  final ChatModel chatData;
+  const ChatDetailsScreen({super.key, required this.chatData});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final controller = Get.put(ChattingDetailsController(chatData: chatData));
 
     return Scaffold(
-      backgroundColor: AppColor.bgColor,
+      backgroundColor: AppColor.primaryColor1,
       resizeToAvoidBottomInset: true,
       appBar: SimpleAppbar(
-        title: 'Cameron Williamson',
+        title: chatData.name ?? 'Chat',
         leadingIcon: SvgPicture.asset(AppSvg.backbutton),
         profileIcon: CircleAvatar(
           radius: sizer.w(21),
-          backgroundImage: AssetImage(AppImages.profileDummy),
+          backgroundImage:
+              chatData.imageUrl != null &&
+                      (chatData.imageUrl!.startsWith('http') ||
+                          chatData.imageUrl!.startsWith('https'))
+                  ? NetworkImage(chatData.imageUrl!)
+                  : null,
+          child:
+              chatData.imageUrl == null ||
+                      (!chatData.imageUrl!.startsWith('http') &&
+                          !chatData.imageUrl!.startsWith('https'))
+                  ? const Icon(Icons.person)
+                  : null,
         ),
       ),
       body: Stack(
         children: [
-          SingleChildScrollView(
-            reverse: true,
-            padding: EdgeInsets.only(top: sizer.h(10)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ChatBubble(
-                  message:
-                      "Hi, I’ve booked a delivery for my furniture from my home to the office. Can you confirm when you’ll be arriving?",
-                  isSender: true,
-                  time: "Friday 5:50pm",
-                ),
-                ChatBubble(
-                  message:
-                      "Hello! Sure! I’ve received your delivery request. I’ll be arriving at your location in about 30 minutes.",
-                  isSender: false,
-                  senderName: "Cameron Williamson",
-                  profileImage: AppImages.profileDummy,
-                  time: "Friday 5:55pm",
-                ),
-                ChatBubble(
-                  message:
-                      "Great! Can you please ensure the items are packed carefully? One of them is fragile.",
-                  isSender: true,
-                  time: "Friday 5:50pm",
-                ),
-                ChatBubble(
-                  message:
-                      "Of course, I will handle everything with care. I’ll check the fragile items and make sure they’re packed",
-                  isSender: false,
-                  senderName: "Cameron Williamson",
-                  profileImage: AppImages.profileDummy,
-                  time: "Friday 5:55pm",
-                ),
-                ChatBubble(
-                  message:
-                      "Thank you! Also, the pickup address is 416 Maple St., and the drop-off is at 221 Oak St., right?",
-                  isSender: true,
-                  time: "Friday 5:50pm",
-                ),
-                SizedBox(height: sizer.h(120)),
-              ],
-            ),
-          ),
+          Obx(() {
+            if (controller.isLoading.value && controller.messages.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (controller.errorMessage.isNotEmpty &&
+                controller.messages.isEmpty) {
+              return Center(child: Text(controller.errorMessage.value));
+            }
+
+            return ListView.builder(
+              controller: controller.scrollController,
+              padding: EdgeInsets.only(
+                top: sizer.h(10),
+                bottom: sizer.h(120),
+                left: sizer.w(10),
+                right: sizer.w(10),
+              ),
+              itemCount: controller.messages.length,
+              itemBuilder: (context, index) {
+                final message = controller.messages[index];
+                return ChatBubble(
+                  message: message.message ?? '',
+                  isSender: message.isSender,
+                  senderName: message.isSender ? null : chatData.name,
+                  profileImage: message.isSender ? null : chatData.imageUrl,
+                  time: "", // You might want to format message.timestamp here
+                );
+              },
+            );
+          }),
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -89,7 +87,7 @@ class ChatDetailsScreen extends StatelessWidget {
                   BoxShadow(
                     color: AppColor.sheltenGrey,
                     blurRadius: 6,
-                    offset: Offset(0, 3),
+                    offset: const Offset(0, 3),
                   ),
                 ],
               ),
@@ -114,7 +112,7 @@ class ChatDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         child: TextField(
-                          controller: textController,
+                          controller: controller.textController,
                           style: TextStyle(
                             fontSize: sizer.w(15),
                             color: AppColor.textBlackColor,
@@ -134,12 +132,16 @@ class ChatDetailsScreen extends StatelessWidget {
                     SizedBox(width: sizer.w(13)),
                     GestureDetector(
                       onTap: () {
-                        textController.clear();
+                        controller.sendMessage();
                       },
                       child: CircleAvatar(
                         backgroundColor: AppColor.greenText,
                         radius: sizer.w(26),
-                        child: Icon(Icons.send, color: Colors.white, size: 20),
+                        child: const Icon(
+                          Icons.send,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                     ),
                   ],

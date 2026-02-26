@@ -19,6 +19,7 @@ class NotificationScreen extends StatelessWidget {
     );
     final sizer = AppSizer(context);
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.notification,
         leadingIcon: Icon(Icons.arrow_back),

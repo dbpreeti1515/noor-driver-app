@@ -6,4 +6,5 @@ class TabBarController extends GetxController {
   void changeTab(int index) {
     selectedIndex.value = index;
   }
+  
 }

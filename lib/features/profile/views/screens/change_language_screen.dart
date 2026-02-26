@@ -16,6 +16,7 @@ class ChangeLanguageScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.changeLanguage,
         leadingIcon: Icon(Icons.arrow_back),

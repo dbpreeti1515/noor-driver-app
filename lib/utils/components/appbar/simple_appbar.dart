@@ -33,6 +33,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     var mq = MediaQuery.of(context).size;
     final sizer = AppSizer(context);
     return AppBar(
+      backgroundColor: AppColor.white,
       leadingWidth: leadingWidth ?? mq.width * .03,
       toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,

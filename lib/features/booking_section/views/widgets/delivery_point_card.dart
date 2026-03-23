@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:seer_app_driver_side/utils/components/widgets/Delivery_data_foramtter.dart';
+import 'package:seer_app_driver_side/utils/components/widgets/delivery_data_foramtter.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
@@ -13,7 +15,7 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("🔔 NotificationScreen: Building widget");
+    log("🔔 NotificationScreen: Building widget");
     final NotificationScreenController controller = Get.put(
       NotificationScreenController(),
     );

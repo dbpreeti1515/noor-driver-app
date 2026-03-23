@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -7,7 +9,7 @@ import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
-import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app_driver_side/utils/components/textfields/custome_textfield.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
@@ -59,7 +61,7 @@ class MyProfileScreen extends StatelessWidget {
                           );
                         }
                       } catch (e) {
-                        print("🔴 MyProfileScreen: Image URL Error: $e");
+                        log("🔴 MyProfileScreen: Image URL Error: $e");
                         backgroundImage = null; // Fallback to child SVG
                       }
                     }
@@ -69,9 +71,7 @@ class MyProfileScreen extends StatelessWidget {
                       backgroundColor: AppColor.profileBlack,
                       backgroundImage: backgroundImage,
                       onBackgroundImageError: (_, __) {
-                        print(
-                          "🔴 MyProfileScreen: Failed to load network image",
-                        );
+                        log("🔴 MyProfileScreen: Failed to load network image");
                         // CircleAvatar doesn't automatically fallback visually if backgroundImage is set but fails,
                         // but typically it just shows bg color.
                         // To show asset on error, we would need state management or a different widget.
@@ -189,9 +189,9 @@ class MyProfileScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(sizer.w(21)),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.all(sizer.w(21)),
+        child: SafeArea(
           child: ReusableButton(
             onTap: () {
               controller.updateProfile(context);

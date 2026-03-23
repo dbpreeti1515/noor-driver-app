@@ -5,8 +5,7 @@ class AuthDataModel {
   String? phoneNumber;
   String? role;
   String? profilePicture;
-  bool? allNotifications;
-  bool? chatNotifications;
+  bool? isVerified;
 
   AuthDataModel({
     this.sId,
@@ -15,8 +14,7 @@ class AuthDataModel {
     this.phoneNumber,
     this.role,
     this.profilePicture,
-    this.allNotifications,
-    this.chatNotifications,
+    this.isVerified,
   });
 
   AuthDataModel.fromJson(Map<String, dynamic> json) {
@@ -26,20 +24,18 @@ class AuthDataModel {
     phoneNumber = json['phoneNumber'];
     role = json['role'];
     profilePicture = json['profilePicture'];
-    allNotifications = json['allNotifications'] ?? false;
-    chatNotifications = json['chatNotifications'] ?? false;
+    isVerified = json['isVerified'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['phoneNumber'] = this.phoneNumber;
-    data['role'] = this.role;
-    data['profilePicture'] = this.profilePicture;
-    data['allNotifications'] = this.allNotifications;
-    data['chatNotifications'] = this.chatNotifications;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['phoneNumber'] = phoneNumber;
+    data['role'] = role;
+    data['profilePicture'] = profilePicture;
+    data['isVerified'] = isVerified;
     return data;
   }
 }

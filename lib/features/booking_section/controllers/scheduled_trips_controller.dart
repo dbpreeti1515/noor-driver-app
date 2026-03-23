@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/models/trip_model.dart';
 import 'package:seer_app_driver_side/data/repositories/bookings_repository.dart';
@@ -49,7 +51,7 @@ class ScheduledTripsController extends GetxController {
       }
     } catch (e) {
       errorMessage.value = e.toString();
-      print('❌ ScheduledTripsController: $e');
+      log('❌ ScheduledTripsController: $e');
     } finally {
       isLoading.value = false;
     }

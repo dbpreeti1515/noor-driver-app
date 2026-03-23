@@ -568,4 +568,17 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get validationfieldempty => 'خانہ خالی نہیں ہو سکتا';
+
+  @override
+  String get pressAgainToExit => 'دوبارہ نکلنے کے لیے دبائیں';
+
+  @override
+  String get noInternetConnection => 'کوئی انٹرنیٹ کنکشن نہیں';
+
+  @override
+  String get noInternetDescription =>
+      'آپ فی الحال آف لائن ہیں۔ براہ کرم اپنے انٹرنیٹ کنکشن کو چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get retry => 'دوبارہ کوشش کریں';
 }

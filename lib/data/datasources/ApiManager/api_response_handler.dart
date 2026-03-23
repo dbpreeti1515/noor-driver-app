@@ -1,6 +1,7 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
-
 import '../../../utils/constants/enum.dart';
 import '../../snackbar/app_snackbar.dart';
 
@@ -17,8 +18,8 @@ class ApiResponseHandler {
     Status status = response.status;
     String message = response.message;
 
-    print("API Status: $status");
-    print("******");
+    log("API Status: $status");
+    log("******");
 
     if (status == Status.success) {
       if (shouldShowSnackbar && context.mounted) {
@@ -33,10 +34,11 @@ class ApiResponseHandler {
       onSuccess?.call(message, response);
       return true;
     } else {
-      print("Error status: $status, message: $message");
+      log("Error status: $status, message: $message");
       if (shouldShowSnackbar && context.mounted) {
         AppSnackBar.showSnackbar(
-          type: status == Status.error
+          type:
+              status == Status.error
                   ? SnackbarType.error
                   : SnackbarType.warning,
           title: status == Status.error ? "Server Error" : "Attention!",

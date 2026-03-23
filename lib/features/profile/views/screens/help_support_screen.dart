@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
-import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app_driver_side/utils/components/textfields/custome_textfield.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';

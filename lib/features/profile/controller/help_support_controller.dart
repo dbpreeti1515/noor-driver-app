@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
@@ -41,7 +43,7 @@ class HelpSupportController extends GetxController {
         }
       }
     } catch (e) {
-      print("Help & Support Error: $e");
+      log("Help & Support Error: $e");
       showErrorSnackbar(context, "Something went wrong. Please try again.");
     } finally {
       isLoading.value = false;

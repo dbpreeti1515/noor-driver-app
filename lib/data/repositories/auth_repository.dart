@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import '../../utils/ApiConstants/api_constants.dart';
 import '../../utils/constants/enum.dart';
 import '../datasources/ApiManager/network_api_service.dart';
@@ -13,7 +15,7 @@ class AuthRepository {
       body: data,
       includeHeaders: false,
     );
-    print(response);
+    log(response.toString());
     return ApiResponse.fromJson(response, (d) => d);
   }
 

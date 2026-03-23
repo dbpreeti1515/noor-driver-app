@@ -15,7 +15,7 @@ import '../../../../utils/components/textfields/phone_field.dart';
 
 class ForgotPassScreen extends StatelessWidget {
   final String origin;
-  ForgotPassScreen({super.key, required this.origin});
+  const ForgotPassScreen({super.key, required this.origin});
 
   ForgotPasswordController get controller {
     if (!Get.isRegistered<ForgotPasswordController>()) {
@@ -68,22 +68,6 @@ class ForgotPassScreen extends StatelessWidget {
                 ),
                 SizedBox(height: sizer.h(20)),
                 PhoneInputField(controller: controller.phoneNumberController),
-                // CustomTextField(
-                //   labalText: L10n.tr.phoneNumber,
-                //   labalSize: sizer.w(16),
-                //   labalFontWeight: FontWeight.w600,
-                //   controller: controller.phoneNumberController,
-                //   hintText: L10n.tr.phoneNumber,
-                //   borderRadius: sizer.w(12),
-                //   prefixIcon: SvgPicture.asset(
-                //     AppSvg.call,
-                //     height: sizer.h(28),
-                //     width: sizer.w(4),
-                //     fit: BoxFit.scaleDown,
-                //   ),
-                //   fillColor: Colors.white,
-                //   validator: Validator.validateContactNo,
-                // ),
               ],
             ),
           ),
@@ -98,14 +82,16 @@ class ForgotPassScreen extends StatelessWidget {
           onTap: () async {
             final success = await controller.sendOtp(context);
             if (success) {
-              context.pushNamed(
-                RouteConstants.forgetOtpVerification,
-                extra: {
-                  'origin': origin,
-                  'phoneNumber':
-                      '+${controller.phoneNumberController.value.countryCode}${controller.phoneNumberController.value.nsn}',
-                },
-              );
+              if (context.mounted) {
+                context.pushNamed(
+                  RouteConstants.otpVerification,
+                  extra: {
+                    'origin': origin,
+                    'phoneNumber':
+                        controller.phoneNumberController.value.international,
+                  },
+                );
+              }
             }
           },
           text: L10n.tr.getOtp,

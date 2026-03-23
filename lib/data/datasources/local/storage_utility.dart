@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get_storage/get_storage.dart';
 
 //managing local storage using the GetStorage package in Flutter.
@@ -16,14 +18,14 @@ class AppLocalStorage {
   }
 
   static Future<void> init(String bucketName) async {
-    print("💾 AppLocalStorage: Initializing with bucket: $bucketName");
+    log("💾 AppLocalStorage: Initializing with bucket: $bucketName");
     try {
       await GetStorage.init(bucketName);
       _instance = AppLocalStorage.instance();
       _instance!._storage = GetStorage(bucketName);
-      print(" AppLocalStorage: Initialization SUCCESS. Storage ready.");
+      log(" AppLocalStorage: Initialization SUCCESS. Storage ready.");
     } catch (e) {
-      print("🔴 AppLocalStorage: Initialization FAILED: $e");
+      log("🔴 AppLocalStorage: Initialization FAILED: $e");
     }
   }
 
@@ -36,7 +38,7 @@ class AppLocalStorage {
   // Generic method to save data
   Future<void> writeData<T>(String key, T value) async {
     if (_storage == null) {
-      print(
+      log(
         "🔴 AppLocalStorage Error: Storage not initialized when writing $key",
       );
       return;
@@ -47,7 +49,7 @@ class AppLocalStorage {
   // Generic method to save data if null
   Future<void> writeDataIfNull<T>(String key, T value) async {
     if (_storage == null) {
-      print(
+      log(
         "🔴 AppLocalStorage Error: Storage not initialized when writing (ifNotNull) $key",
       );
       return;
@@ -60,7 +62,7 @@ class AppLocalStorage {
   // Generic method to read data
   T? readData<T>(String key) {
     if (_storage == null) {
-      print(
+      log(
         "🔴 AppLocalStorage Error: Storage not initialized when reading $key",
       );
       return null;
@@ -71,7 +73,7 @@ class AppLocalStorage {
   // Generic method to remove data
   Future<void> removeData(String key) async {
     if (_storage == null) {
-      print(
+      log(
         "🔴 AppLocalStorage Error: Storage not initialized when removing $key",
       );
       return;
@@ -82,7 +84,7 @@ class AppLocalStorage {
   // Clear all data in storage
   Future<void> clearAll() async {
     if (_storage == null) {
-      print(
+      log(
         "🔴 AppLocalStorage Error: Storage not initialized when clearing all",
       );
       return;

@@ -556,4 +556,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get validationfieldempty => 'لا يمكن أن يكون الحقل فارغاً';
+
+  @override
+  String get pressAgainToExit => 'اضغط مرة أخرى للخروج';
+
+  @override
+  String get noInternetConnection => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get noInternetDescription =>
+      'أنت غير متصل بالإنترنت حاليًا. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
 }

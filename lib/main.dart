@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:seer_app_driver_side/data/datasources/local/storage_utility.dart';
 import 'package:seer_app_driver_side/features/profile/controller/change_language_controller.dart';
 import 'package:seer_app_driver_side/l10n/arb/app_localizations.dart';
+import 'package:seer_app_driver_side/utils/components/internet_check/internet_check_wrapper.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/routes/app_routes.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -44,10 +45,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppSizer(context);
-    final languageController = Get.find<LanguageController>();
+    final languageController = Get.put(LanguageController());
 
-    return Obx(() {
-      return MaterialApp.router(
+    return Obx(
+      () => MaterialApp.router(
+        builder: (context, child) {
+          return InternetCheckWrapper(child: child ?? const SizedBox.shrink());
+        },
         title: "Seer-app-driver-side",
         debugShowCheckedModeBanner: false,
         routerConfig: AppRouter.router,
@@ -59,14 +63,22 @@ class MyApp extends StatelessWidget {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: const [Locale('en'), Locale('ar'), Locale('ur')],
-        // theme: ThemeData(
-        //   scaffoldBackgroundColor: AppColor.primaryColor1,
-        //   colorScheme: const ColorScheme.light(
-        //     primary: AppColor.primaryColor1,
-        //     onPrimary: Colors.white,
-        //   ),
-        // ),
-      );
-    });
+        theme: ThemeData(
+          scaffoldBackgroundColor: AppColor.primaryColor1,
+          progressIndicatorTheme: ProgressIndicatorThemeData(
+            color: AppColor.greenText,
+          ),
+          colorScheme: const ColorScheme.light(
+            primary: AppColor.primaryColor1,
+            onPrimary: Colors.white,
+          ),
+          textSelectionTheme: const TextSelectionThemeData(
+            cursorColor: Colors.green,
+            selectionColor: Color(0x5532CD32),
+            selectionHandleColor: Colors.green,
+          ),
+        ),
+      ),
+    );
   }
 }

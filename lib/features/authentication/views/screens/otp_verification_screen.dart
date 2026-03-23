@@ -13,10 +13,10 @@ import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
-class ForgetOtpVerificationScreen extends StatelessWidget {
+class OtpVerificationScreen extends StatelessWidget {
   final String origin;
   final String phoneNumber;
-  ForgetOtpVerificationScreen({
+  const OtpVerificationScreen({
     super.key,
     required this.origin,
     required this.phoneNumber,

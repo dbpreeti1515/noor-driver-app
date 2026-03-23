@@ -21,6 +21,7 @@ class HelpSupportScreen extends StatelessWidget {
     final HelpSupportController controller = Get.put(HelpSupportController());
 
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.helpSupport,
         leadingIcon: Icon(Icons.arrow_back),

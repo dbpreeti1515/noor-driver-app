@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:seer_app_driver_side/features/booking_section/controllers/completed_trips_controller.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/trip_container.dart';
-import 'package:seer_app_driver_side/utils/constants/app_images.dart';
+import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
+import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 
 class CompletedTripScreen extends StatelessWidget {
   const CompletedTripScreen({super.key});
@@ -9,47 +13,63 @@ class CompletedTripScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Center(
-          child: Column(
-            spacing: sizer.w(15),
-            children: [
-              SizedBox(height: sizer.w(2)),
-              TripContainer(
-                tripId: "08764892",
-                imageUrl: AppImages.profileDummy,
-                name: "Cameron Williamson",
-                number: "9876543210",
-                address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                onTap: () {
-                  
-                },
-              ),
-              TripContainer(
-                tripId: "08764892",
-                imageUrl: AppImages.profileDummy,
-                name: "Cameron Williamson",
-                number: "9876543210",
-                address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                onTap: () {
-                  
-                },
-              ),
-              TripContainer(
-                tripId: "08764892",
-                imageUrl: AppImages.profileDummy,
-                name: "Cameron Williamson",
-                number: "9876543210",
-                address: "4517 Washington Ave. Manchester, Kentucky 39495",
-                onTap: () {
+    final controller = Get.put(CompletedTripsController());
 
+    return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
+      body: Obx(() {
+        if (controller.isLoading.value && controller.trips.isEmpty) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (controller.errorMessage.isNotEmpty && controller.trips.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(controller.errorMessage.value),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed: () => controller.fetchCompletedTrips(),
+                  child: const Text("Retry"),
+                ),
+              ],
+            ),
+          );
+        }
+
+        if (controller.trips.isEmpty) {
+          return const Center(child: Text("No completed trips found"));
+        }
+
+        return RefreshIndicator(
+          onRefresh: () => controller.fetchCompletedTrips(),
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(15),
+              vertical: sizer.h(10),
+            ),
+            itemCount: controller.trips.length,
+            separatorBuilder: (context, index) => SizedBox(height: sizer.h(15)),
+            itemBuilder: (context, index) {
+              final trip = controller.trips[index];
+              return TripContainer(
+                tripId: trip.tripId,
+                imageUrl: trip.customerImage,
+                name: trip.customerName,
+                number: trip.customerPhone,
+                address: trip.pickupAddress,
+                onTap: () {
+                  context.pushNamed(
+                    RouteConstants.bookingDetailScreen,
+                    extra: trip.tripId,
+                  );
                 },
-              ),
-            ],
+              );
+            },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

@@ -59,13 +59,13 @@ class MyApp extends StatelessWidget {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: const [Locale('en'), Locale('ar'), Locale('ur')],
-        theme: ThemeData(
-          scaffoldBackgroundColor: AppColor.primaryColor1,
-          colorScheme: const ColorScheme.light(
-            primary: AppColor.primaryColor1,
-            onPrimary: Colors.white,
-          ),
-        ),
+        // theme: ThemeData(
+        //   scaffoldBackgroundColor: AppColor.primaryColor1,
+        //   colorScheme: const ColorScheme.light(
+        //     primary: AppColor.primaryColor1,
+        //     onPrimary: Colors.white,
+        //   ),
+        // ),
       );
     });
   }

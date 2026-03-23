@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
@@ -21,18 +23,18 @@ class ProfileController extends GetxController {
   }
 
   Future<void> getProfileData() async {
-    print("👤 ProfileController: Fetching profile data...");
+    log("👤 ProfileController: Fetching profile data...");
     isLoading.value = true;
 
     try {
       final response = await _profileRepository.getProfile();
-      print("👤 ProfileController: Response received: ${response.data}");
+      log("👤 ProfileController: Response received: ${response.data}");
 
       if (response.status == Status.success) {
-        print("👤 ProfileController: Success status detected. Parsing data...");
+        log("👤 ProfileController: Success status detected. Parsing data...");
 
         if (response.data == null) {
-          print(
+          log(
             "👤 ProfileController: Response data is NULL. Cannot parse profile.",
           );
           // Handle empty/null state if needed
@@ -40,10 +42,10 @@ class ProfileController extends GetxController {
         }
 
         if (response.data is! Map<String, dynamic>) {
-          print(
+          log(
             "👤 ProfileController: Unexpected data type: ${response.data.runtimeType}. Expected Map<String, dynamic>.",
           );
-          print("👤 ProfileController: Data content: ${response.data}");
+          log("👤 ProfileController: Data content: ${response.data}");
           return;
         }
 
@@ -51,24 +53,24 @@ class ProfileController extends GetxController {
           rxUser.value = AuthDataModel.fromJson(
             response.data as Map<String, dynamic>,
           );
-          print("👤 ProfileController: User parsed: ${rxUser.value.fullName}");
+          log("👤 ProfileController: User parsed: ${rxUser.value.fullName}");
 
           // Sync with local storage safely
           try {
-            print("👤 ProfileController: Syncing with UserPreferences...");
+            log("👤 ProfileController: Syncing with UserPreferences...");
             final fullName = rxUser.value.fullName ?? '';
             final sId = rxUser.value.sId ?? '';
 
             await UserPreferences().setDriverName(fullName);
             await UserPreferences().setDriverId(sId);
-            print("👤 ProfileController: UserPreferences synced successfully.");
+            log("👤 ProfileController: UserPreferences synced successfully.");
           } catch (e) {
-            print("👤 ProfileController: Error updating UserPreferences: $e");
+            log("👤 ProfileController: Error updating UserPreferences: $e");
             // Continue execution as UI should still update even if caching fails
           }
         } catch (e, stackTrace) {
-          print("👤 ProfileController: Error parsing data: $e");
-          print("👤 ProfileController: StackTrace: $stackTrace");
+          log("👤 ProfileController: Error parsing data: $e");
+          log("👤 ProfileController: StackTrace: $stackTrace");
         }
       } else {
         // Only try to handle error via handler if context is available
@@ -79,13 +81,13 @@ class ProfileController extends GetxController {
             response: response,
           );
         } else {
-          print(
+          log(
             "👤 ProfileController: API Error (No Context): ${response.message}",
           );
         }
       }
     } catch (e) {
-      print("👤 ProfileController: Error fetching profile: $e");
+      log("👤 ProfileController: Error fetching profile: $e");
     } finally {
       isLoading.value = false;
     }
@@ -122,7 +124,7 @@ class ProfileController extends GetxController {
         context.go(AppRoutes.login);
       }
     } catch (e) {
-      print("Logout Error: $e");
+      log("Logout Error: $e");
       // Even if API fails, we should probably clear session and logout locally
       await UserPreferences().clearAll();
 
@@ -140,7 +142,7 @@ class ProfileController extends GetxController {
       final response = await _profileRepository.updateProfile(data: data);
 
       if (response.status == Status.success) {
-        print("👤 ProfileController: Update Success. Refreshing data...");
+        log("👤 ProfileController: Update Success. Refreshing data...");
         if (response.data != null && response.data is Map<String, dynamic>) {
           rxUser.value = AuthDataModel.fromJson(
             response.data as Map<String, dynamic>,
@@ -152,7 +154,7 @@ class ProfileController extends GetxController {
       }
       return false;
     } catch (e) {
-      print("👤 ProfileController: Update Error: $e");
+      log("👤 ProfileController: Update Error: $e");
       return false;
     }
   }

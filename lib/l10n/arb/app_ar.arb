@@ -174,5 +174,9 @@
   "validationenterotp": "يرجى إدخال رمز التحقق (OTP)",
   "validationotplength": "يجب أن يتكون رمز التحقق من 4 أرقام",
   "validationotponlynumbers": "يجب أن يحتوي رمز التحقق على أرقام فقط",
-  "validationfieldempty": "لا يمكن أن يكون الحقل فارغاً"
+  "validationfieldempty": "لا يمكن أن يكون الحقل فارغاً",
+  "pressAgainToExit": "اضغط مرة أخرى للخروج",
+  "noInternetConnection": "لا يوجد اتصال بالإنترنت",
+  "noInternetDescription": "أنت غير متصل بالإنترنت حاليًا. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.",
+  "retry": "إعادة المحاولة"
 }

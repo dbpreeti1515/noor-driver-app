@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/datasources/local/user_prefrence.dart';
@@ -59,7 +61,7 @@ class ChattingDetailsController extends GetxController {
       }
     } catch (e) {
       errorMessage.value = e.toString();
-      print('❌ ChattingDetailsController fetchMessages: $e');
+      log('❌ ChattingDetailsController fetchMessages: $e');
     } finally {
       isLoading.value = false;
     }
@@ -85,7 +87,7 @@ class ChattingDetailsController extends GetxController {
       // For now, assuming an API endpoint or socket service call.
       // result = await _repository.sendMessage(chatData.id!, text);
     } catch (e) {
-      print('❌ ChattingDetailsController sendMessage: $e');
+      log('❌ ChattingDetailsController sendMessage: $e');
     }
   }
 

@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/account_verification_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/create_password_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/enable_location_screen.dart';
-import 'package:seer_app_driver_side/features/authentication/views/screens/forget_otp_verification_screen.dart';
+import 'package:seer_app_driver_side/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/forgot_pass_screen.dart';
 import 'package:seer_app_driver_side/features/authentication/views/screens/login_screen.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_detail_screen.dart';
@@ -22,9 +21,16 @@ import 'package:seer_app_driver_side/features/profile/views/screens/notification
 import 'package:seer_app_driver_side/features/profile/views/screens/privacy_policy_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/terms_and_condition_screen.dart';
 import 'package:seer_app_driver_side/features/splash/splashScreen/views/splash_screen_view.dart';
+import 'package:seer_app_driver_side/utils/components/back_button_handler/back_button_handler.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 
 class AppRouter {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+  static Widget _wrapWithBackButtonHandler(Widget child) {
+    return BackButtonHandler(child: child);
+  }
+
   static Page _buildTransitionPage(
     BuildContext context,
     GoRouterState state,
@@ -32,15 +38,36 @@ class AppRouter {
   ) {
     return CustomTransitionPage(
       key: state.pageKey,
-      child: child,
+      transitionDuration: const Duration(milliseconds: 350),
+      child: _wrapWithBackButtonHandler(child),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(opacity: animation, child: child);
+        final curvedAnimation = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+
+        return FadeTransition(
+          opacity: curvedAnimation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.08, 0.0), // slide from right
+              end: Offset.zero,
+            ).animate(curvedAnimation),
+            child: ScaleTransition(
+              scale: Tween<double>(
+                begin: 0.96,
+                end: 1.0,
+              ).animate(curvedAnimation),
+              child: child,
+            ),
+          ),
+        );
       },
     );
   }
 
   static GoRouter router = GoRouter(
-    navigatorKey: L10n.navigatorKey,
+    navigatorKey: navigatorKey,
     routes: [
       GoRoute(
         name: RouteConstants.initialRoute,
@@ -94,8 +121,8 @@ class AppRouter {
         },
       ),
       GoRoute(
-        name: RouteConstants.forgetOtpVerification,
-        path: AppRoutes.forgetOtpVerification,
+        name: RouteConstants.otpVerification,
+        path: AppRoutes.otpVerification,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>;
           final origin = extra['origin'] as String;
@@ -103,10 +130,7 @@ class AppRouter {
           return _buildTransitionPage(
             context,
             state,
-            ForgetOtpVerificationScreen(
-              origin: origin,
-              phoneNumber: phoneNumber,
-            ),
+            OtpVerificationScreen(origin: origin, phoneNumber: phoneNumber),
           );
         },
       ),

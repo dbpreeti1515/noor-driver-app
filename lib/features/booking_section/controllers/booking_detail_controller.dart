@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/models/booking_detail_model.dart';
 import 'package:seer_app_driver_side/data/repositories/bookings_repository.dart';
@@ -40,7 +42,7 @@ class BookingDetailController extends GetxController {
       }
     } catch (e) {
       errorMessage.value = e.toString();
-      print('❌ BookingDetailController: $e');
+      log('❌ BookingDetailController: $e');
     } finally {
       isLoading.value = false;
     }

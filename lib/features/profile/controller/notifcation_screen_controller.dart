@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/repositories/notification_repository.dart';
 
@@ -14,9 +16,9 @@ class NotificationScreenController extends GetxController {
 
   Future<void> fetchNotificationSettings() async {
     try {
-      print("🔔 NotificationController: Fetching settings...");
+      log("🔔 NotificationController: Fetching settings...");
       final response = await _repository.getNotificationSettings();
-      print("🔔 NotificationController: Fetch Response: $response");
+      log("🔔 NotificationController: Fetch Response: $response");
 
       if (response['status'] == true || response['status'] == 'success') {
         // handle both boolean and string status if API is inconsistent
@@ -24,13 +26,13 @@ class NotificationScreenController extends GetxController {
           final data = response['data'];
           allNotification.value = data['allNotifications'] ?? false;
           chatNotification.value = data['chatNotifications'] ?? false;
-          print(
+          log(
             "🔔 NotificationController: Settings loaded - All: ${allNotification.value}, Chat: ${chatNotification.value}",
           );
         }
       }
     } catch (e) {
-      print("🔔 NotificationController: Error fetching settings: $e");
+      log("🔔 NotificationController: Error fetching settings: $e");
     }
   }
 
@@ -43,7 +45,7 @@ class NotificationScreenController extends GetxController {
       allNotification.value = allNotif;
       chatNotification.value = chatNotif;
 
-      print(
+      log(
         "🔔 NotificationController: Updating settings to All: $allNotif, Chat: $chatNotif",
       );
 
@@ -52,17 +54,17 @@ class NotificationScreenController extends GetxController {
         chatNotifications: chatNotif,
       );
 
-      print("🔔 NotificationController: Update response: $response");
+      log("🔔 NotificationController: Update response: $response");
 
       if (response['status'] != true && response['status'] != 'success') {
         // Revert if failed
-        print(
+        log(
           "🔔 NotificationController: Update failed (status not true). Reverting.",
         );
         fetchNotificationSettings();
       }
     } catch (e) {
-      print("🔔 NotificationController: Error updating settings: $e");
+      log("🔔 NotificationController: Error updating settings: $e");
       // Revert if failed
       fetchNotificationSettings();
     }

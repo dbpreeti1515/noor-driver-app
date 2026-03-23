@@ -1,14 +1,12 @@
-
 import '../../utils/ApiConstants/api_constants.dart';
 import '../datasources/ApiManager/api_response_model.dart';
 import '../datasources/ApiManager/network_api_service.dart';
 import '../../utils/constants/enum.dart';
 
 class BookingsRepository {
-
   final NetworkApiServices _apiServices = NetworkApiServices();
 
-  Future<ApiResponse>  getBookings(String apis) async {
+  Future<ApiResponse> getBookings(String apis) async {
     try {
       final response = await _apiServices.sendHttpRequest(
         endpoints: apis,
@@ -16,7 +14,7 @@ class BookingsRepository {
         includeHeaders: true,
       );
 
-      return ApiResponse.fromJson(response, (d) => d);;
+      return ApiResponse.fromJson(response, (d) => d);
     } catch (e) {
       rethrow;
     }
@@ -112,5 +110,4 @@ class BookingsRepository {
       rethrow;
     }
   }
-  
 }

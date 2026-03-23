@@ -174,5 +174,9 @@
   "validationenterotp": "براہ کرم او ٹی پی درج کریں",
   "validationotplength": "او ٹی پی 4 ہندسوں کا ہونا چاہیے",
   "validationotponlynumbers": "او ٹی پی میں صرف نمبر ہونے چاہئیں",
-  "validationfieldempty": "خانہ خالی نہیں ہو سکتا"
+  "validationfieldempty": "خانہ خالی نہیں ہو سکتا",
+  "pressAgainToExit": "دوبارہ نکلنے کے لیے دبائیں",
+  "noInternetConnection": "کوئی انٹرنیٹ کنکشن نہیں",
+  "noInternetDescription": "آپ فی الحال آف لائن ہیں۔ براہ کرم اپنے انٹرنیٹ کنکشن کو چیک کریں اور دوبارہ کوشش کریں۔",
+  "retry": "دوبارہ کوشش کریں"
 }

@@ -1131,6 +1131,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Field cannot be empty'**
   String get validationfieldempty;
+
+  /// No description provided for @pressAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press again to exit'**
+  String get pressAgainToExit;
+
+  /// No description provided for @noInternetConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get noInternetConnection;
+
+  /// No description provided for @noInternetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently offline. Please check your internet connection and try again.'**
+  String get noInternetDescription;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

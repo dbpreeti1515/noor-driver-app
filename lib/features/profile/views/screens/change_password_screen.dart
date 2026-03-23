@@ -6,7 +6,7 @@ import 'package:seer_app_driver_side/features/profile/controller/change_password
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
-import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app_driver_side/utils/components/textfields/custome_textfield.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
@@ -173,11 +173,11 @@ class ChangePasswordScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(sizer.w(21)),
-          child: Obx(
-            () => ReusableButton(
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.all(sizer.w(21)),
+        child: Obx(
+          () => SafeArea(
+            child: ReusableButton(
               onTap: () {
                 if (_formKey.currentState!.validate()) {
                   controller.changePassword(context);

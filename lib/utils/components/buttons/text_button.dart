@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class ReusableButton extends StatelessWidget {
-  final Function()? onTap; // Function to execute when tapped
-  final double? height; // Button height
-  final double? width; // Button width
-  final double? fontSize; // Button width
-  final String text; // Button text
-  final Color backgroundColor; // Background color
-  final Color textColor; // Text color
-  final double? borderRadius; // Border radius
-  final TextStyle? textStyle; // Optional text style
-  final BorderSide? borderSide; // Optional border style
+  final VoidCallback? onTap;
+  final double? height;
+  final double? width;
+  final String text;
+  final Color backgroundColor;
+  final Color textColor;
+  final double? borderRadius;
+  final TextStyle? textStyle;
+  final BorderSide? borderSide;
   final IconData? iconData;
+  final Widget? image;
+  final Color? iconColor;
   final bool isLoading;
 
   const ReusableButton({
     super.key,
-    required this.onTap,
+    this.onTap,
     this.height,
     this.width,
     required this.text,
@@ -29,7 +31,8 @@ class ReusableButton extends StatelessWidget {
     this.textStyle,
     this.borderSide,
     this.iconData,
-    this.fontSize,
+    this.iconColor,
+    this.image,
     this.isLoading = false,
   });
 
@@ -37,11 +40,11 @@ class ReusableButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
     return GestureDetector(
-      onTap: isLoading ? null : onTap,
+      onTap: (!isLoading && onTap != null) ? onTap : null,
       child: Container(
         alignment: Alignment.center,
         height: height ?? sizer.h(48),
-        width: width ?? sizer.w(390),
+        width: width,
         decoration: BoxDecoration(
           color: backgroundColor,
           border:
@@ -66,18 +69,22 @@ class ReusableButton extends StatelessWidget {
                     iconData != null
                         ? Row(
                           children: [
-                            Icon(iconData, color: textColor),
-                            SizedBox(width: sizer.w(5)),
+                            Icon(iconData, color: iconColor ?? textColor),
+                            SizedBox(width: sizer.w(8)),
                           ],
                         )
                         : const SizedBox.shrink(),
-                    MyMontserratText(
-                      text: text,
-                      fontSize: fontSize ?? sizer.w(16),
-                      fontWeight: FontWeight.w600,
-                      color: textColor,
+                    Text(
+                      text,
+                      style:
+                          textStyle ??
+                          GoogleFonts.montserrat(
+                            color: textColor,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.none,
+                            fontSize: sizer.w(16),
+                          ),
                       textAlign: TextAlign.center,
-                      maxLines: 1,
                     ),
                   ],
                 ),

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:seer_app_driver_side/data/repositories/chat_repository.dart';
 import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
@@ -36,7 +38,7 @@ class ChatListController extends GetxController {
       }
     } catch (e) {
       errorMessage.value = e.toString();
-      print('❌ ChatListController: $e');
+      log('❌ ChatListController: $e');
     } finally {
       isLoading.value = false;
     }

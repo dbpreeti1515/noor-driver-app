@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -47,7 +48,7 @@ class MyProfileScreenController extends GetxController {
       phoneController.text = user.phoneNumber ?? '';
       emailController.text = user.email ?? '';
     } catch (e) {
-      print(
+      log(
         "MyProfileScreenController: Could not find ProfileController data: $e",
       );
     }
@@ -117,7 +118,7 @@ class MyProfileScreenController extends GetxController {
       if (context.mounted && Navigator.canPop(context)) {
         Navigator.pop(context);
       }
-      print("Update Profile Error: $e");
+      log("Update Profile Error: $e");
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Something went wrong"),

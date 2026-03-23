@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -5,7 +7,6 @@ import 'package:seer_app_driver_side/features/profile/controller/profile_control
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/profile/views/widgets/profile_menu.dart';
 import 'package:seer_app_driver_side/utils/components/alert%20dialogue/custom_alert_dialogue.dart';
-import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
@@ -56,7 +57,7 @@ class ProfileScreen extends StatelessWidget {
                     radius: sizer.w(28),
                     backgroundImage: _buildProfileImage(context, user),
                     onBackgroundImageError: (_, __) {
-                      print(
+                      log(
                         "🔴 ProfileScreen: Image Load Error (onBackgroundImageError)",
                       );
                     },
@@ -193,7 +194,7 @@ class ProfileScreen extends StatelessWidget {
                           title: L10n.tr.notification,
                           icon: AppSvg.notificationIcon,
                           onTap: () {
-                            print(
+                            log(
                               "👤 ProfileScreen: Navigating to Notification Screen",
                             );
                             context.pushNamed(RouteConstants.notification);
@@ -249,7 +250,7 @@ class ProfileScreen extends StatelessWidget {
         final baseUrl = ApiConstants.baseUrls.url.replaceAll("/api/v1/", "");
         return NetworkImage("$baseUrl/${user.profilePicture}");
       } catch (e) {
-        print("🔴 ProfileScreen: Image URL Error: $e");
+        log("🔴 ProfileScreen: Image URL Error: $e");
         return AssetImage(AppImages.profileDummy);
       }
     }

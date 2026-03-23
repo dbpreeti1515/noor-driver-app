@@ -563,4 +563,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationfieldempty => 'Field cannot be empty';
+
+  @override
+  String get pressAgainToExit => 'Press again to exit';
+
+  @override
+  String get noInternetConnection => 'No Internet Connection';
+
+  @override
+  String get noInternetDescription =>
+      'You are currently offline. Please check your internet connection and try again.';
+
+  @override
+  String get retry => 'Retry';
 }

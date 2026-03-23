@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
+import 'package:seer_app_driver_side/utils/routes/app_routes.dart';
 
 class FullScreenLoader {
   static bool _isOpen = false;
@@ -9,7 +9,7 @@ class FullScreenLoader {
   static void show() {
     if (_isOpen) return;
 
-    final context = L10n.navigatorKey.currentContext;
+    final context = AppRouter.navigatorKey.currentContext;
     if (context == null) return;
 
     _isOpen = true;
@@ -29,7 +29,7 @@ class FullScreenLoader {
   /// Close the loading dialog
   static void stopLoading() {
     if (_isOpen) {
-      final context = L10n.navigatorKey.currentContext;
+      final context = AppRouter.navigatorKey.currentContext;
       if (context != null) {
         Navigator.of(context, rootNavigator: true).pop();
         _isOpen = false;

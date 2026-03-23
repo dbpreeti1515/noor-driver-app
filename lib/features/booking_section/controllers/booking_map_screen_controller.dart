@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -68,7 +69,7 @@ class BookingMapScreenController extends GetxController {
 
       currentLocation.value = LatLng(position.latitude, position.longitude);
     } catch (e) {
-      print("Error getting location, using fallback: $e");
+      log("Error getting location, using fallback: $e");
       currentLocation.value = _fallbackLocation;
     } finally {
       mapController.value?.animateCamera(
@@ -79,7 +80,7 @@ class BookingMapScreenController extends GetxController {
 
   Future<void> drawMultiPointRoute(List<LatLng> points) async {
     if (apiKey == null || apiKey!.isEmpty) {
-      print("❌ Error: Google Maps API Key is missing");
+      log("❌ Error: Google Maps API Key is missing");
       return;
     }
 

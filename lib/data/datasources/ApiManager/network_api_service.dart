@@ -5,32 +5,36 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 
-
-import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
-import 'package:seer_app_driver_side/utils/constants/enum.dart';
+import '../../../utils/ApiConstants/api_constants.dart';
 import '../../../utils/ApiConstants/api_params.dart';
+import '../../../utils/constants/enum.dart';
 import '../../repositories/auth_repository.dart';
 import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
 
 typedef MapSD = Map<String, dynamic>;
+typedef MapSS = Map<String, String>;
 
 class NetworkApiServices {
   static const Duration defaultTimeout = Duration(minutes: 1);
 
   /// Offline queue callback
   Future<MapSD> Function({
-    required Uri url,
-    required HttpMethod method,
-    MapSD? body,
-    MapSD? queryParams,
-    MapSD? files,
-    String? id,
-    bool includeHeaders,
-    bool showToastOnError,
-  })? onQueueRequest;
+  required Uri url,
+  required HttpMethod method,
+  MapSD? body,
+  MapSD? queryParams,
+  MapSD? files,
+  String? id,
+  bool includeHeaders,
+  bool showToastOnError,
+  })?
+  onQueueRequest;
 
   static NetworkApiServices? _globalInstance;
 
@@ -59,14 +63,21 @@ class NetworkApiServices {
   }) async {
     final connectivityResult = await Connectivity().checkConnectivity();
 
-    final Uri baseUrl =
-        Uri.parse(ApiConstants.baseUrls.url + endpoints);
+    final baseUrl = Uri.parse(
+    ApiConstants.baseUrls.url + endpoints,
+  ).replace(
+    queryParameters: {
+      'lng': Get.locale?.languageCode ?? 'en',
+    },
+  );
+      
+  
 
     if (connectivityResult == ConnectivityResult.none) {
       if (onQueueRequest != null) {
         debugPrint("📦 Offline → Queued request");
         return onQueueRequest!(
-          url: baseUrl,
+          url:  baseUrl,
           method: method,
           body: body,
           queryParams: queryParams,
@@ -176,12 +187,16 @@ class NetworkApiServices {
     }
 
     for (final entry in files.entries) {
-      request.files.add(
-        await http.MultipartFile.fromPath(
-          entry.key,
-          entry.value.path,
-        ),
-      );
+      if (entry.value != null) {
+        request.files.add(
+          await http.MultipartFile.fromPath(
+            entry.key,
+            entry.value.path,
+            filename: entry.value.path.split('/').last,
+            contentType: MediaType('image', 'jpeg'),
+          ),
+        );
+      }
     }
 
     if (includeHeaders) {
@@ -199,8 +214,7 @@ class NetworkApiServices {
   // =====================================================
   bool _isRefreshingToken = false;
 
-  Future<http.Response> _sendAndHandleRequest(
-      http.BaseRequest request) async {
+  Future<http.Response> _sendAndHandleRequest(http.BaseRequest request) async {
     final stream = await request.send().timeout(defaultTimeout);
     http.Response response = await http.Response.fromStream(stream);
 
@@ -210,10 +224,8 @@ class NetworkApiServices {
       _isRefreshingToken = false;
 
       if (success) {
-        final retryRequest =
-            await _cloneRequestWithNewToken(request);
-        final retryStream =
-            await retryRequest.send().timeout(defaultTimeout);
+        final retryRequest = await _cloneRequestWithNewToken(request);
+        final retryStream = await retryRequest.send().timeout(defaultTimeout);
         return http.Response.fromStream(retryStream);
       }
     }
@@ -222,17 +234,16 @@ class NetworkApiServices {
   }
 
   Future<http.BaseRequest> _cloneRequestWithNewToken(
-      http.BaseRequest oldRequest) async {
+      http.BaseRequest oldRequest,
+      ) async {
     final token = await UserPreferences().getAccessToken();
     final headers = Map<String, String>.from(oldRequest.headers);
 
     headers['Authorization'] = 'Bearer $token';
 
     if (oldRequest is http.MultipartRequest) {
-      final req = http.MultipartRequest(
-        oldRequest.method,
-        oldRequest.url,
-      )..headers.addAll(headers);
+      final req = http.MultipartRequest(oldRequest.method, oldRequest.url)
+        ..headers.addAll(headers);
 
       req.fields.addAll(oldRequest.fields);
       req.files.addAll(oldRequest.files);
@@ -250,16 +261,11 @@ class NetworkApiServices {
 
   Future<bool> _refreshToken() async {
     try {
-      final refreshToken =
-          await UserPreferences().getRefreshToken();
+      final refreshToken = await UserPreferences().getRefreshToken();
       if (refreshToken == null) return false;
-       final Map<String, String> data = {
-        ApiParams.key.token: refreshToken,
-       
-      };
+      final Map<String, String> data = {ApiParams.key.token: refreshToken};
 
-      final response =
-          await AuthRepository().refreshToken(data);
+      final response = await AuthRepository().refreshToken(data);
 
       if (response.status == true && response.token != null) {
         await UserPreferences().saveTokens(response.token!);
@@ -272,8 +278,10 @@ class NetworkApiServices {
   // =====================================================
   // API RESPONSE HANDLER
   // =====================================================
-  MapSD handleApiResponse(http.Response response,
-      {bool showToastOnError = true}) {
+  MapSD handleApiResponse(
+      http.Response response, {
+        bool showToastOnError = true,
+      }) {
     if (response.statusCode >= 500) {
       throw InternalSeverException("Server Error");
     }
@@ -285,8 +293,7 @@ class NetworkApiServices {
 
     final MapSD json = jsonDecode(body);
 
-    if (!json.containsKey('status') ||
-        !json.containsKey('message')) {
+    if (!json.containsKey('status') || !json.containsKey('message')) {
       throw FetchDataException("Malformed Response");
     }
 

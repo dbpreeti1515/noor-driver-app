@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
@@ -10,13 +9,19 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
+import 'package:get/get.dart';
+import '../../controller/help_support_controller.dart';
+
 class HelpSupportScreen extends StatelessWidget {
   const HelpSupportScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final HelpSupportController controller = Get.put(HelpSupportController());
+
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.helpSupport,
         leadingIcon: Icon(Icons.arrow_back),
@@ -69,6 +74,7 @@ class HelpSupportScreen extends StatelessWidget {
                   ),
                   SizedBox(height: sizer.h(10)),
                   CustomTextField(
+                    controller: controller.messageController,
                     hintText: L10n.tr.haveAnyQuery,
                     maxLines: 3,
                     keyboardType: TextInputType.multiline,
@@ -77,15 +83,24 @@ class HelpSupportScreen extends StatelessWidget {
                   ),
                   SizedBox(height: sizer.h(28)),
 
-                  ReusableButton(
-                    onTap: () {
-                      context.pop();
-                    },
-                    height: sizer.h(56),
-                    width: double.infinity,
-                    text: L10n.tr.submit,
-                    backgroundColor: AppColor.primaryColor2,
-                    textColor: AppColor.primaryColor1,
+                  Obx(
+                    () => ReusableButton(
+                      onTap:
+                          controller.isLoading.value
+                              ? () {}
+                              : () {
+                                controller.submitHelpSupport(context);
+                              },
+                      height: sizer.h(56),
+                      width: double.infinity,
+                      text:
+                          controller.isLoading.value
+                              ? "Submitting..."
+                              : L10n.tr.submit,
+                      backgroundColor: AppColor.primaryColor2,
+                      textColor: AppColor.primaryColor1,
+                      isLoading: controller.isLoading.value,
+                    ),
                   ),
                 ],
               ),

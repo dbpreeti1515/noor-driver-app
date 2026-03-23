@@ -5,6 +5,8 @@ class AuthDataModel {
   String? phoneNumber;
   String? role;
   String? profilePicture;
+  bool? allNotifications;
+  bool? chatNotifications;
 
   AuthDataModel({
     this.sId,
@@ -13,6 +15,8 @@ class AuthDataModel {
     this.phoneNumber,
     this.role,
     this.profilePicture,
+    this.allNotifications,
+    this.chatNotifications,
   });
 
   AuthDataModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +26,8 @@ class AuthDataModel {
     phoneNumber = json['phoneNumber'];
     role = json['role'];
     profilePicture = json['profilePicture'];
+    allNotifications = json['allNotifications'] ?? false;
+    chatNotifications = json['chatNotifications'] ?? false;
   }
 
   Map<String, dynamic> toJson() {
@@ -32,6 +38,8 @@ class AuthDataModel {
     data['phoneNumber'] = this.phoneNumber;
     data['role'] = this.role;
     data['profilePicture'] = this.profilePicture;
+    data['allNotifications'] = this.allNotifications;
+    data['chatNotifications'] = this.chatNotifications;
     return data;
   }
 }

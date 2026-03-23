@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app_driver_side/data/repositories/auth_repository.dart';
 import '../../../utils/ApiConstants/api_params.dart';
@@ -8,10 +9,8 @@ import '../../../utils/components/loaders/full_screen_loader.dart';
 class ForgotPasswordController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
 
-  TextEditingController phoneNumberController = TextEditingController();
+  PhoneController phoneNumberController = PhoneController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-
 
   Future<bool> sendOtp(BuildContext context) async {
     if (!(formKey.currentState?.validate() ?? false)) return false;
@@ -19,7 +18,8 @@ class ForgotPasswordController extends GetxController {
     FullScreenLoader.show();
     try {
       final Map<String, String> data = {
-        ApiParams.key.phoneNumber: phoneNumberController.text.trim(),
+        ApiParams.key.phoneNumber:
+            '+${phoneNumberController.value.countryCode}${phoneNumberController.value.nsn}',
       };
 
       bool forgetPasswordSuccess = false;

@@ -1,4 +1,3 @@
-
 import '../../utils/ApiConstants/api_constants.dart';
 import '../../utils/constants/enum.dart';
 import '../datasources/ApiManager/network_api_service.dart';
@@ -37,6 +36,7 @@ class AuthRepository {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
   Future<ApiResponse> resendTOP(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.resendOtp,

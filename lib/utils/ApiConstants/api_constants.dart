@@ -17,4 +17,23 @@ class ApiEndPoints {
   final String verifyOtpEndpoint = "users/auth/verify-otp";
   final String resetPasswordEndpoint = "users/auth/reset-password";
   final String resendOtp = "users/auth/send-otp";
+  final String getProfileEndpoint = "users/me";
+  final String logoutEndpoint = "users/auth/logout";
+  final String updatePassword = "users/update-password";
+  final String helpSupport = "users/help-support";
+  final String notificationEndpoint = "users/notifications";
+  // Mook apis
+  final String scheduledTripsEndpoint = "scheduled/trips";
+  final String completedTripsEndpoint = "scheduled/trips_completed";
+  final String cancelledTripsEndpoint = "scheduled/trips_cancelled";
+  final String bookingMapDetailEndpoint = "scheduled/trips";
+  final String bookingStartTripEndpoint = "scheduled/trips";
+  final String bookingEndTripEndpoint = "scheduled/trips";
+  final String bookingCancelEndpoint = "scheduled/trips";
+  final String bookingCompleteEndpoint = "users/bookings";
+  final String bookingRatingEndpoint = "users/bookings";
+
+  // Chat APIs
+  final String chatListEndpoint = "users/chats";
+  final String chatDetailsEndpoint = "users/chats/";
 }

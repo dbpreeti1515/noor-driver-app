@@ -6,6 +6,8 @@ import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart'
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
+import '../../../../utils/constants/app_colors.dart';
+
 class BookingScreen extends StatelessWidget {
   const BookingScreen({super.key});
 
@@ -17,6 +19,7 @@ class BookingScreen extends StatelessWidget {
     List<Widget> tabViews = [ScheduledTripsScreen(), CompletedTripScreen()];
 
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(title: L10n.tr.bookings),
       body: SafeArea(
         child: Column(

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/profile/controller/my_profile_screen_controller.dart';
+import 'package:seer_app_driver_side/features/profile/controller/profile_controller.dart';
+import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
-import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
@@ -36,23 +36,56 @@ class MyProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  Obx(
-                    () => CircleAvatar(
+                  Obx(() {
+                    final profileController = Get.find<ProfileController>();
+                    final user = profileController.rxUser.value;
+                    final pickedImage = controller.pickedImage.value;
+
+                    ImageProvider? backgroundImage;
+                    if (pickedImage != null) {
+                      backgroundImage = FileImage(pickedImage);
+                    } else if (user.profilePicture != null &&
+                        user.profilePicture!.isNotEmpty) {
+                      try {
+                        if (user.profilePicture!.startsWith('http')) {
+                          backgroundImage = NetworkImage(user.profilePicture!);
+                        } else {
+                          final baseUrl = ApiConstants.baseUrls.url.replaceAll(
+                            "/api/v1/",
+                            "",
+                          );
+                          backgroundImage = NetworkImage(
+                            "$baseUrl/${user.profilePicture}",
+                          );
+                        }
+                      } catch (e) {
+                        print("🔴 MyProfileScreen: Image URL Error: $e");
+                        backgroundImage = null; // Fallback to child SVG
+                      }
+                    }
+
+                    return CircleAvatar(
                       radius: sizer.w(50),
                       backgroundColor: AppColor.profileBlack,
-                      backgroundImage:
-                          controller.pickedImage.value != null
-                              ? FileImage(controller.pickedImage.value!)
-                              : null,
+                      backgroundImage: backgroundImage,
+                      onBackgroundImageError: (_, __) {
+                        print(
+                          "🔴 MyProfileScreen: Failed to load network image",
+                        );
+                        // CircleAvatar doesn't automatically fallback visually if backgroundImage is set but fails,
+                        // but typically it just shows bg color.
+                        // To show asset on error, we would need state management or a different widget.
+                        // But avoiding the crash is priority.
+                      },
                       child:
-                          controller.pickedImage.value == null
+                          backgroundImage == null
                               ? SvgPicture.asset(
                                 AppSvg.noProfile,
                                 fit: BoxFit.cover,
                               )
                               : null,
-                    ),
-                  ),
+                    );
+                  }),
                   Positioned(
                     right: sizer.w(5),
                     bottom: sizer.h(0),
@@ -161,9 +194,7 @@ class MyProfileScreen extends StatelessWidget {
           padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
             onTap: () {
-              // controller.updateProfile(context);
-              showSuccessSnackbar(context, "Profile Updated successfully !");
-              context.pop();
+              controller.updateProfile(context);
             },
             height: sizer.h(56),
             width: double.infinity,

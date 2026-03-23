@@ -33,6 +33,7 @@ class TripContainer extends StatelessWidget {
       width: sizer.w(387),
       padding: EdgeInsets.all(sizer.w(11)),
       decoration: BoxDecoration(
+        color: AppColor.white,
         border: Border.all(
           width: sizer.w(2),
           color: AppColor.black.withAlpha((.08 * 255).round()),
@@ -99,21 +100,7 @@ class CustumerCard extends StatelessWidget {
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: ClipOval(
-        child:
-            imageUrl != null
-                ? Image.asset(
-                  imageUrl!,
-                  fit: BoxFit.cover,
-                  width: sizer.w(60),
-                  height: sizer.w(60),
-                )
-                : SvgPicture.asset(
-                  AppSvg.dummyNoProfile,
-                  width: sizer.w(60),
-                  height: sizer.w(60),
-                ),
-      ),
+      leading: ClipOval(child: _buildAvatar(imageUrl, sizer.w(60))),
       title: MyMontserratText(
         text: name ?? '',
         color: AppColor.black,
@@ -141,5 +128,45 @@ class CustumerCard extends StatelessWidget {
               )
               : const SizedBox.shrink(),
     );
+  }
+
+  Widget _buildAvatar(String? url, double size) {
+    if (url == null || url.isEmpty) {
+      return SvgPicture.asset(
+        AppSvg.dummyNoProfile,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+      );
+    }
+
+    if (url.startsWith('http') || url.startsWith('https')) {
+      return Image.network(
+        url,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return SvgPicture.asset(
+            AppSvg.dummyNoProfile,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+          );
+        },
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return SizedBox(
+            width: size,
+            height: size,
+            child: const Center(
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          );
+        },
+      );
+    }
+
+    return Image.asset(url, width: size, height: size, fit: BoxFit.cover);
   }
 }

@@ -1023,6 +1023,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to request location permission.'**
   String get failedToRequestLocationPermission;
+
+  /// No description provided for @validationenteremail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address'**
+  String get validationenteremail;
+
+  /// No description provided for @validationvalidemail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get validationvalidemail;
+
+  /// No description provided for @validationenterpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password'**
+  String get validationenterpassword;
+
+  /// No description provided for @validationcreateNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your new password'**
+  String get validationcreateNewPassword;
+
+  /// No description provided for @validationpasswordlength.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters long'**
+  String get validationpasswordlength;
+
+  /// No description provided for @validationpassworduppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one uppercase letter'**
+  String get validationpassworduppercase;
+
+  /// No description provided for @validationpasswordlowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one lowercase letter'**
+  String get validationpasswordlowercase;
+
+  /// No description provided for @validationpasswordnumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one number'**
+  String get validationpasswordnumber;
+
+  /// No description provided for @validationpasswordspecialchar.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one special character'**
+  String get validationpasswordspecialchar;
+
+  /// No description provided for @validationenterfullname.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name'**
+  String get validationenterfullname;
+
+  /// No description provided for @validationfullnameinvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name must contain only letters and spaces (2-50 characters)'**
+  String get validationfullnameinvalid;
+
+  /// No description provided for @validationentercontactno.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid contact no'**
+  String get validationentercontactno;
+
+  /// No description provided for @validationconfirmpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get validationconfirmpassword;
+
+  /// No description provided for @validationpasswordsnotmatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get validationpasswordsnotmatch;
+
+  /// No description provided for @validationenterotp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter OTP'**
+  String get validationenterotp;
+
+  /// No description provided for @validationotplength.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP must be 4 digits'**
+  String get validationotplength;
+
+  /// No description provided for @validationotponlynumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP must contain only numbers'**
+  String get validationotponlynumbers;
+
+  /// No description provided for @validationfieldempty.
+  ///
+  /// In en, this message translates to:
+  /// **'Field cannot be empty'**
+  String get validationfieldempty;
 }
 
 class _AppLocalizationsDelegate

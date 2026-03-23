@@ -9,15 +9,17 @@ import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class NotificationScreen extends StatelessWidget {
-  NotificationScreen({super.key});
-  final NotificationScreenController controller = Get.put(
-    NotificationScreenController(),
-  );
+  const NotificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    print("🔔 NotificationScreen: Building widget");
+    final NotificationScreenController controller = Get.put(
+      NotificationScreenController(),
+    );
     final sizer = AppSizer(context);
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.notification,
         leadingIcon: Icon(Icons.arrow_back),
@@ -52,8 +54,12 @@ class NotificationScreen extends StatelessWidget {
                       activeColor: AppColor.primaryColor2,
                       inactiveColor: AppColor.textfieldColor,
                       toggleColor: AppColor.white,
-                      onToggle:
-                          (value) => controller.allNotification.value = value,
+                      onToggle: (value) {
+                        controller.updateSettings(
+                          allNotif: value,
+                          chatNotif: controller.chatNotification.value,
+                        );
+                      },
                       showOnOff: false,
                     ),
                   ],
@@ -100,8 +106,12 @@ class NotificationScreen extends StatelessWidget {
                       activeColor: AppColor.primaryColor2,
                       inactiveColor: AppColor.textfieldColor,
                       toggleColor: AppColor.white,
-                      onToggle:
-                          (value) => controller.chatNotification.value = value,
+                      onToggle: (value) {
+                        controller.updateSettings(
+                          allNotif: controller.allNotification.value,
+                          chatNotif: value,
+                        );
+                      },
                       showOnOff: false,
                     ),
                   ],

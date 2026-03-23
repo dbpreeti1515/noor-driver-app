@@ -503,4 +503,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failedToRequestLocationPermission =>
       'Failed to request location permission.';
+
+  @override
+  String get validationenteremail => 'Please enter your email address';
+
+  @override
+  String get validationvalidemail => 'Please enter a valid email address';
+
+  @override
+  String get validationenterpassword => 'Please enter your password';
+
+  @override
+  String get validationcreateNewPassword => 'Please enter your new password';
+
+  @override
+  String get validationpasswordlength =>
+      'Password must be at least 8 characters long';
+
+  @override
+  String get validationpassworduppercase =>
+      'Password must contain at least one uppercase letter';
+
+  @override
+  String get validationpasswordlowercase =>
+      'Password must contain at least one lowercase letter';
+
+  @override
+  String get validationpasswordnumber =>
+      'Password must contain at least one number';
+
+  @override
+  String get validationpasswordspecialchar =>
+      'Password must contain at least one special character';
+
+  @override
+  String get validationenterfullname => 'Please enter your full name';
+
+  @override
+  String get validationfullnameinvalid =>
+      'Full name must contain only letters and spaces (2-50 characters)';
+
+  @override
+  String get validationentercontactno => 'Please enter valid contact no';
+
+  @override
+  String get validationconfirmpassword => 'Please confirm your password';
+
+  @override
+  String get validationpasswordsnotmatch => 'Passwords do not match';
+
+  @override
+  String get validationenterotp => 'Please enter OTP';
+
+  @override
+  String get validationotplength => 'OTP must be 4 digits';
+
+  @override
+  String get validationotponlynumbers => 'OTP must contain only numbers';
+
+  @override
+  String get validationfieldempty => 'Field cannot be empty';
 }

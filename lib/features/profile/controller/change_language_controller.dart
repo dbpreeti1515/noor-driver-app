@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'package:seer_app_driver_side/utils/constants/enum.dart';
+
 class LanguageController extends GetxController {
   late final GetStorage storage;
 
@@ -13,8 +15,21 @@ class LanguageController extends GetxController {
   var selectedLanguage = ''.obs;
   var appLocale = const Locale('en').obs;
 
-  final List<String> languages = ['English', 'Arabic', 'Urdu'];
-  final List<String> languageCodes = ['en', 'ar', 'ur'];
+  List<AppLanguage> get _appLanguages => AppLanguage.values;
+
+  List<String> get languages =>
+      _appLanguages.map((e) {
+        switch (e) {
+          case AppLanguage.en:
+            return 'English';
+          case AppLanguage.ar:
+            return 'Arabic';
+          case AppLanguage.ur:
+            return 'Urdu';
+        }
+      }).toList();
+
+  List<String> get languageCodes => _appLanguages.map((e) => e.name).toList();
 
   @override
   void onInit() {

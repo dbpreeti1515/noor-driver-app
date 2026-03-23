@@ -135,6 +135,26 @@ class UserPreferences {
   }
 
   // --------------------------
+  // NOTIFICATION SETTINGS
+  // --------------------------
+
+  Future<void> setAllNotification(bool value) async {
+    await _storage.writeData('all_notification', value);
+  }
+
+  Future<bool> getAllNotification() async {
+    return _storage.readData<bool>('all_notification') ?? false;
+  }
+
+  Future<void> setChatNotification(bool value) async {
+    await _storage.writeData('chat_notification', value);
+  }
+
+  Future<bool> getChatNotification() async {
+    return _storage.readData<bool>('chat_notification') ?? false;
+  }
+
+  // --------------------------
   // CLEAR ALL USER DATA
   // --------------------------
 

@@ -24,7 +24,7 @@ class CreatePasswordScreen extends StatelessWidget {
 
   CreatePasswordController get controller {
     if (!Get.isRegistered<CreatePasswordController>()) {
-      Get.put(CreatePasswordController(), permanent: true);
+      Get.put(CreatePasswordController());
     }
     return Get.find<CreatePasswordController>();
   }
@@ -175,7 +175,9 @@ class CreatePasswordScreen extends StatelessWidget {
                 context,
               );
               if (success) {
-                if (origin == 'Login') {
+                controller.clearControllers();
+                if (origin.toLowerCase() == 'forgot_password' ||
+                    origin.toLowerCase() == 'login') {
                   context.pushNamed(RouteConstants.login);
                 } else {
                   context.goNamed(RouteConstants.bottomBar);

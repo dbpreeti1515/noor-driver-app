@@ -581,4 +581,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get retry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get resendCode => 'کوڈ دوبارہ بھیجیں';
+
+  @override
+  String get otpVerificationDescription =>
+      'ہم نے آپ کے فون نمبر پر ایک ون ٹائم پاس ورڈ (OTP) بھیجا ہے۔ براہ کرم اپنے اکاؤنٹ کی تصدیق کے لیے OTP درج کریں۔';
 }

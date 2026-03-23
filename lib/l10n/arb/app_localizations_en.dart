@@ -576,4 +576,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get resendCode => 'Resend Code';
+
+  @override
+  String get otpVerificationDescription =>
+      'We\'ve sent a One-Time Password (OTP) to your phone number. Please enter the OTP to proceed with verifying your account.';
 }

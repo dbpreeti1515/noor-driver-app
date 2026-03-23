@@ -38,4 +38,10 @@ class ForgotPasswordController extends GetxController {
       FullScreenLoader.stopLoading();
     }
   }
+
+  @override
+  void onClose() {
+    phoneNumberController.dispose();
+    super.onClose();
+  }
 }

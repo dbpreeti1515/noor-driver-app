@@ -62,7 +62,11 @@ class LoginController extends GetxController {
             log("otp screen");
             context.pushNamed(
               RouteConstants.otpVerification,
-              extra: {'number': phoneNumber.value.international},
+              extra: {
+                'origin': 'verification',
+                'phoneNumber':
+                    '+${phoneNumber.value.countryCode}${phoneNumber.value.nsn}',
+              },
             );
           } else {
             log("account not verified");

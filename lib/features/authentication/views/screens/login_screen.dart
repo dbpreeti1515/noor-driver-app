@@ -8,13 +8,13 @@ import 'package:seer_app_driver_side/features/authentication/controller/login_co
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/components/textfields/custome_textfield.dart';
+import 'package:seer_app_driver_side/utils/components/textfields/phone_field.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/validators/validators.dart';
-import '../../../../utils/components/textfields/phone_field.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
@@ -38,37 +38,37 @@ class LoginScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(21.5),
-          vertical: sizer.h(9.32),
+          horizontal: sizer.w(21.5), // 430 * 0.05
+          vertical: sizer.h(9.32), // 932 * 0.01
         ),
         child: Form(
           key: _loginFormKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: sizer.h(83.88)),
+              SizedBox(height: sizer.h(83.88)), // 932 * 0.09
               SvgPicture.asset(
                 AppSvg.logo,
-                height: sizer.w(60.2),
-                width: sizer.w(222.31),
+                height: sizer.w(60.2), // 430 * 0.14
+                width: sizer.w(222.31), // 430 * 0.517
                 fit: BoxFit.contain,
               ),
-              SizedBox(height: sizer.h(27.96)),
+              SizedBox(height: sizer.h(27.96)), // 932 * 0.03
               MyMontserratText(
                 text: L10n.tr.welcomeBack,
-                fontSize: sizer.w(23.65),
+                fontSize: sizer.w(23.65), // 430 * 0.055
                 fontWeight: FontWeight.w700,
                 color: AppColor.textBlackColor,
               ),
               MyMontserratText(
                 text: L10n.tr.signInToContinue,
-                fontSize: sizer.w(16.34),
+                fontSize: sizer.w(16.34), // 430 * 0.038
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),
-              SizedBox(height: sizer.h(27.96)),
+              SizedBox(height: sizer.h(27.96)), // 932 * 0.03
               PhoneInputField(controller: controller.phoneNumber),
-              SizedBox(height: sizer.h(9.32)),
+              SizedBox(height: sizer.h(9.32)), // 932 * 0.01
               Obx(
                 () => CustomTextField(
                   labalText: L10n.tr.password,
@@ -78,8 +78,8 @@ class LoginScreen extends StatelessWidget {
                   isPassword: controller.isObscure.value,
                   prefixIcon: SvgPicture.asset(
                     AppSvg.lock,
-                    height: sizer.h(27.96),
-                    width: sizer.w(4.3),
+                    height: sizer.h(27.96), // 932 * 0.03
+                    width: sizer.w(4.3), // 430 * 0.01
                     fit: BoxFit.scaleDown,
                   ),
                   suffixIcon: GestureDetector(
@@ -95,11 +95,11 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
-                  borderRadius: sizer.w(12.9),
+                  borderRadius: sizer.w(12.9), // 430 * 0.03
                   validator: Validator.validatePassword,
                 ),
               ),
-              SizedBox(height: sizer.h(9.32)),
+              SizedBox(height: sizer.h(9.32)), // 932 * 0.01
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -112,7 +112,7 @@ class LoginScreen extends StatelessWidget {
                     },
                     child: MyMontserratText(
                       text: L10n.tr.forgotpass,
-                      fontSize: sizer.w(15.91),
+                      fontSize: sizer.w(15.91), // 430 * 0.037
                       fontWeight: FontWeight.w500,
                       color: AppColor.textGreyColor,
                     ),
@@ -125,7 +125,10 @@ class LoginScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: sizer.w(16.5)),
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(16.5), // 430 * 0.05
+            // vertical: sizer.h(16.6), // 932 * 0.05
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

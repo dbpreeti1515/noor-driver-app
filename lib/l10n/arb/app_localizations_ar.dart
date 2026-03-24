@@ -225,7 +225,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get termsAndCondition => 'الشروط والأحكام';
 
   @override
-  String get notification => 'التنبيهات';
+  String get notification => 'الإشعارات';
 
   @override
   String get enableLocation => 'تمكين الموقع';
@@ -576,4 +576,55 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get otpVerificationDescription =>
       'لقد أرسلنا رمز تحقق لمرة واحدة (OTP) إلى رقم هاتفك. يرجى إدخال الرمز للمتابعة في التحقق من حسابك.';
+
+  @override
+  String get serverError => 'خطأ في الخادم';
+
+  @override
+  String get attention => 'انتباه!';
+
+  @override
+  String get error => 'خطأ';
+
+  @override
+  String get ohSnap => 'أوه لا!';
+
+  @override
+  String get somethingWentWrongTryAgain =>
+      'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get noTripFound => 'لم يتم العثور على رحلة';
+
+  @override
+  String get youAreCurrentlyOffline => 'أنت غير متصل بالإنترنت حاليًا.';
+
+  @override
+  String get chooseAnOption => 'اختر خيارا';
+
+  @override
+  String get camera => 'كاميرا';
+
+  @override
+  String get gallery => 'معرض الصور';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get additionalComment => 'تعليق إضافي';
+
+  @override
+  String get enableNotifications => 'تمكين الإشعارات';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'الإشعارات معطلة. قم بتمكين إذن الإشعارات لتلقي التنبيهات.';
+
+  @override
+  String get privacyPolicyNotFound => 'لم يتم العثور على سياسة الخصوصية';
+
+  @override
+  String get termsAndConditionNotFound => 'لم يتم العثور على الشروط والأحكام';
 }

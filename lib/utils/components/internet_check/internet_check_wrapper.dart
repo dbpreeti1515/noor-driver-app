@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:seer_app_driver_side/features/common/connectivity_controller.dart';
+import 'package:seer_app_driver_side/features/common/common_controllers/connectivity_controller.dart';
 import 'package:seer_app_driver_side/l10n/arb/app_localizations.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';

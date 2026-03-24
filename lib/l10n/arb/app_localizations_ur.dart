@@ -227,7 +227,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get termsAndCondition => 'شرائط و ضوابط';
 
   @override
-  String get notification => 'اطلاع';
+  String get notification => 'اطلاعات';
 
   @override
   String get enableLocation => 'مقام فعال کریں';
@@ -588,4 +588,55 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get otpVerificationDescription =>
       'ہم نے آپ کے فون نمبر پر ایک ون ٹائم پاس ورڈ (OTP) بھیجا ہے۔ براہ کرم اپنے اکاؤنٹ کی تصدیق کے لیے OTP درج کریں۔';
+
+  @override
+  String get serverError => 'سرور کی خرابی';
+
+  @override
+  String get attention => 'توجہ!';
+
+  @override
+  String get error => 'خرابی';
+
+  @override
+  String get ohSnap => 'اوہ نہیں!';
+
+  @override
+  String get somethingWentWrongTryAgain =>
+      'کچھ غلط ہو گیا ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get noTripFound => 'کوئی سفر نہیں ملا';
+
+  @override
+  String get youAreCurrentlyOffline => 'آپ فی الحال آف لائن ہیں۔';
+
+  @override
+  String get chooseAnOption => 'ایک اختیار منتخب کریں';
+
+  @override
+  String get camera => 'کیمرہ';
+
+  @override
+  String get gallery => 'گیلری';
+
+  @override
+  String get search => 'تلاش کریں';
+
+  @override
+  String get additionalComment => 'اضافی تبصرہ';
+
+  @override
+  String get enableNotifications => 'اطلاعات فعال کریں';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'اطلاعات غیر فعال ہیں۔ الرٹس وصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔';
+
+  @override
+  String get privacyPolicyNotFound => 'رازداری کی پالیسی نہیں ملی';
+
+  @override
+  String get termsAndConditionNotFound => 'شرائط و ضوابط نہیں ملے';
 }

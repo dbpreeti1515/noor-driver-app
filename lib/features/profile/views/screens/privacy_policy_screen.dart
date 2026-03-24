@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
+import 'package:seer_app_driver_side/features/profile/controller/cms_controller.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_json.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -10,6 +16,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final CmsController controller = Get.put(CmsController());
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
@@ -17,58 +24,53 @@ class PrivacyPolicyScreen extends StatelessWidget {
         leadingIcon: Icon(Icons.arrow_back),
       ),
       backgroundColor: AppColor.primaryColor1,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: sizer.h(28)),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(26),
-                vertical: sizer.h(10),
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MyMontserratText(
-                      text: "Lorem ipsum dolor sit amet consectetur.",
-                      fontSize: sizer.w(17),
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.textBlackColor,
-                    ),
-                    SizedBox(height: sizer.h(28)),
-                    MyMontserratText(
-                      maxLines: 20,
-                      text:
-                          """Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.""",
-                      fontSize: sizer.w(13),
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.textGreyColor,
-                    ),
-                    SizedBox(height: sizer.h(28)),
-                    MyMontserratText(
-                      text:
-                          "Lorem ipsum dolor sit amet consectetur adwfsdfd  hfgfg.",
-                      fontSize: sizer.w(17),
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.textBlackColor,
-                    ),
-                    SizedBox(height: sizer.h(23)),
-                    MyMontserratText(
-                      maxLines: 30,
-                      text:
-                          """Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.""",
-                      fontSize: sizer.w(13),
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.textGreyColor,
-                    ),
-                  ],
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(
+            child: CircularProgressIndicator(color: AppColor.greenText),
+          );
+        }
+        if (controller.cmsPrivacyPolicyData.value.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Lottie.asset(AppJson.noData, height: sizer.w(300)),
+                MyMontserratText(
+                  text: L10n.tr.privacyPolicyNotFound,
+                  fontSize: sizer.w(17),
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.textBlackColor,
                 ),
-              ),
-            ),
-          ],
-        ),
-      ),
+                GestureDetector(
+                  onTap: () {
+                    controller.loadPrivacyPolicy();
+                  },
+                  child: MyMontserratText(
+                    text: L10n.tr.retry,
+                    fontSize: sizer.w(17),
+                    fontWeight: FontWeight.w600,
+                    color: AppColor.greenText,
+                  ),
+                ),
+              ],
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
+          );
+        }
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(15),
+            vertical: sizer.h(16),
+          ),
+          child: SafeArea(
+            child: Html(
+              data: controller.cmsPrivacyPolicyData.value,
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
+          ),
+        );
+      }),
     );
   }
 }

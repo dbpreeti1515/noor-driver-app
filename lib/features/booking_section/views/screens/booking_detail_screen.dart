@@ -109,7 +109,7 @@ class BookingDetailScreen extends StatelessWidget {
             child: Center(
               child: EmptyStateWidget(
                 iconPath: AppSvg.noProduct,
-                title: "Something went wrong",
+                title: L10n.tr.somethingWentWrong,
                 description: "Trip detail not found",
               ),
             ),

@@ -14,6 +14,9 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final bool? automaticallyImplyLeading;
   final Function()? profileTap;
   final Function()? trailingTap;
+  final Function()? leadingTap;
+  final Widget? trailingWidget;
+  final bool withoutBorder;
 
   const SimpleAppbar({
     super.key,
@@ -26,36 +29,41 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.profileTap,
     this.trailingIcon,
     this.trailingTap,
+    this.leadingTap,
+    this.trailingWidget,
+    this.withoutBorder = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
     final sizer = AppSizer(context);
+
     return AppBar(
-      backgroundColor: AppColor.white,
-      leadingWidth: leadingWidth ?? mq.width * .03,
-      toolbarHeight: mq.height * .09,
+      leadingWidth: leadingWidth ?? sizer.w(13),
+      toolbarHeight: withoutBorder == true ? sizer.h(90) : sizer.h(84),
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
-      scrolledUnderElevation: 0.0,
       centerTitle: centerTitle ?? false,
       title: Row(
         children: [
           leadingIcon != null
               ? InkWell(
-                onTap: () {
-                  context.pop();
-                },
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap:
+                    leadingTap ??
+                    () {
+                      context.pop();
+                    },
                 child: leadingIcon,
               )
               : SizedBox.shrink(),
-          SizedBox(width: sizer.w(16)),
+          profileIcon != null
+              ? SizedBox(width: sizer.w(13))
+              : SizedBox.shrink(),
           profileIcon != null
               ? InkWell(onTap: profileTap, child: profileIcon)
               : SizedBox.shrink(),
-          profileIcon != null
-              ? SizedBox(width: sizer.w(16))
-              : SizedBox.shrink(),
+          SizedBox(width: sizer.w(13)),
           MyMontserratText(
             text: title.toString(),
             color: AppColor.textBlackColor,
@@ -68,28 +76,30 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         trailingIcon != null
             ? Padding(
-              padding: EdgeInsets.all(sizer.w(20)),
+              padding: EdgeInsets.all(sizer.w(21)),
               child: InkWell(onTap: trailingTap, child: trailingIcon),
             )
-            : SizedBox.shrink(),
+            : trailingWidget ?? SizedBox.shrink(),
       ],
-      shadowColor: AppColor.borderColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(sizer.w(30)),
-          bottomRight: Radius.circular(sizer.w(30)),
-        ),
-      ),
+      shadowColor:
+          withoutBorder == true ? Colors.transparent : AppColor.borderColor,
+      shape:
+          withoutBorder == true
+              ? null
+              : RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(sizer.w(17)),
+                  bottomRight: Radius.circular(sizer.w(17)),
+                ),
+              ),
     );
   }
 
   @override
   Size get preferredSize {
-    final height =
-        MediaQueryData.fromView(
-          WidgetsBinding.instance.platformDispatcher.views.first,
-        ).size.height;
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final screenHeight = view.physicalSize.height / view.devicePixelRatio;
 
-    return Size.fromHeight(height * 0.08);
+    return Size.fromHeight(screenHeight * 0.08);
   }
 }

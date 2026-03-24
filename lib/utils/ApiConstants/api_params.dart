@@ -22,6 +22,11 @@ class _Key {
   final String limit = "limit";
   final String stage = "stage";
   final String deliveryIndex = "deliveryIndex";
+  final String profilePicture = "profilePicture";
+  final String allNotification = "allNotifications";
+  final String chatNotification = "chatNotifications";
+  final String termsAndConditionsSlug = "terms-and-conditions";
+  final String privacyPolicySlug = "privacy";
 }
 
 class ApiHeaders {

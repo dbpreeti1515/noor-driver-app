@@ -1,4 +1,7 @@
-import 'dart:io';
+import 'dart:developer';
+
+import 'package:image_picker/image_picker.dart';
+import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
 
 import '../../../data/datasources/ApiManager/api_response_model.dart';
 import '../../../data/datasources/ApiManager/network_api_service.dart';
@@ -8,16 +11,19 @@ import '../../../utils/constants/enum.dart';
 class ProfileRepository {
   final NetworkApiServices _apiService = NetworkApiServices();
 
-  Future<ApiResponse> updateProfile({
-    required Map<String, dynamic> data,
-    File? imageFile,
+  Future<ApiResponse> updateProfile(
+    Map<String, String> data, {
+    XFile? profilePicture,
   }) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getProfileEndpoint,
       method: HttpMethod.patch,
       body: data,
+      files:
+          profilePicture != null
+              ? {ApiParams.key.profilePicture: profilePicture}
+              : null,
       includeHeaders: true,
-      files: imageFile != null ? {'profilePicture': imageFile} : {},
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
@@ -60,6 +66,17 @@ class ProfileRepository {
       body: data,
       includeHeaders: true,
     );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  // ------------- CMS Content -------------
+  Future<ApiResponse> getCmsContent(String slug) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.cmsContent}/$slug",
+      method: HttpMethod.get,
+      includeHeaders: false,
+    );
+    log(response.toString());
     return ApiResponse.fromJson(response, (d) => d);
   }
 }

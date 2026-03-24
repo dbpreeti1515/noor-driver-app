@@ -8,6 +8,7 @@ import 'package:seer_app_driver_side/data/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
 import 'package:seer_app_driver_side/utils/components/loaders/full_screen_loader.dart';
 import 'package:seer_app_driver_side/utils/constants/enum.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 
 class OtpVerificationController extends GetxController {
   //--------------------------------------repo--------------------------------------
@@ -72,8 +73,8 @@ class OtpVerificationController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: 'Error',
-        message: 'Something went wrong. Please try again.',
+        title: L10n.tr.error,
+        message: L10n.tr.somethingWentWrongTryAgain,
         type: SnackbarType.error,
       );
       debugPrint("error is -----------------resend otp----------------$e");
@@ -121,8 +122,8 @@ class OtpVerificationController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: 'Error',
-        message: 'Something went wrong. Please try again.',
+        title: L10n.tr.error,
+        message: L10n.tr.somethingWentWrongTryAgain,
         type: SnackbarType.error,
       );
       return false;

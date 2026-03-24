@@ -1155,6 +1155,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get resendCode;
+
+  /// No description provided for @otpVerificationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent a One-Time Password (OTP) to your phone number. Please enter the OTP to proceed with verifying your account.'**
+  String get otpVerificationDescription;
 }
 
 class _AppLocalizationsDelegate

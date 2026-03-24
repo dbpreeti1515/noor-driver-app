@@ -569,4 +569,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get retry => 'إعادة المحاولة';
+
+  @override
+  String get resendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get otpVerificationDescription =>
+      'لقد أرسلنا رمز تحقق لمرة واحدة (OTP) إلى رقم هاتفك. يرجى إدخال الرمز للمتابعة في التحقق من حسابك.';
 }

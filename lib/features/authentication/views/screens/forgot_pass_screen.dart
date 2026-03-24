@@ -19,7 +19,7 @@ class ForgotPassScreen extends StatelessWidget {
 
   ForgotPasswordController get controller {
     if (!Get.isRegistered<ForgotPasswordController>()) {
-      Get.put(ForgotPasswordController(), permanent: true);
+      Get.put(ForgotPasswordController());
     }
     return Get.find<ForgotPasswordController>();
   }
@@ -88,7 +88,7 @@ class ForgotPassScreen extends StatelessWidget {
                   extra: {
                     'origin': origin,
                     'phoneNumber':
-                        controller.phoneNumberController.value.international,
+                        '+${controller.phoneNumberController.value.countryCode}${controller.phoneNumberController.value.nsn}',
                   },
                 );
               }

@@ -30,6 +30,11 @@ class CreatePasswordController extends GetxController {
     isObscure.value = !isObscure.value;
   }
 
+  void clearControllers() {
+    newPasswordController.clear();
+    confirmPasswordController.clear();
+  }
+
   Future<bool> resetPassword(String phoneNumber, BuildContext context) async {
     FullScreenLoader.show();
     try {

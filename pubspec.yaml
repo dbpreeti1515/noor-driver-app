@@ -81,7 +81,6 @@ flutter:
     - assets/imgs/
     - assets/svgs/
     - assets/lotties/
-    - assets/lotties/seer_animation.json
     - .env
 
   # To add assets to your application, add an assets section, like this:

@@ -4,6 +4,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/authentication/controller/otp_verification_controller.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
@@ -212,7 +214,16 @@ class OtpVerificationScreen extends StatelessWidget {
                         }
                       } else {
                         if (context.mounted) {
-                          context.goNamed(RouteConstants.enableLocation);
+                          bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+                          PermissionStatus locationStatus = await Permission.location.status;
+                          
+                          if (context.mounted) {
+                            if (serviceEnabled && locationStatus.isGranted) {
+                              context.goNamed(RouteConstants.accountVerification);
+                            } else {
+                              context.goNamed(RouteConstants.enableLocation);
+                            }
+                          }
                           // context.goNamed(RouteConstants.vehicleInfo);
                         }
                       }

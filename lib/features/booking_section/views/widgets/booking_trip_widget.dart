@@ -118,7 +118,7 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                       child: Center(
                         child: EmptyStateWidget(
                           iconPath: AppSvg.noProduct,
-                          title: "No Trip Found",
+                          title: L10n.tr.noTripFound,
                           description: "You don't have any trips yet.",
                         ),
                       ),

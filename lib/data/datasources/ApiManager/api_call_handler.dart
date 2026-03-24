@@ -38,7 +38,7 @@ class ApiCallHandler {
     if (context.mounted) {
       // AppSnackBar.showSnackbar(
       //   context: context,
-      //   title: "Oh Snap!",
+      //   title: L10n.tr.ohSnap,
       //   type: SnackbarType.error,
       //   message: errorMessage.value,
       // );

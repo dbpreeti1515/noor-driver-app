@@ -1167,6 +1167,103 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We\'ve sent a One-Time Password (OTP) to your phone number. Please enter the OTP to proceed with verifying your account.'**
   String get otpVerificationDescription;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Error'**
+  String get serverError;
+
+  /// No description provided for @attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention!'**
+  String get attention;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @ohSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Oh Snap!'**
+  String get ohSnap;
+
+  /// No description provided for @somethingWentWrongTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get somethingWentWrongTryAgain;
+
+  /// No description provided for @noTripFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Trip Found'**
+  String get noTripFound;
+
+  /// No description provided for @youAreCurrentlyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently offline.'**
+  String get youAreCurrentlyOffline;
+
+  /// No description provided for @chooseAnOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an option'**
+  String get chooseAnOption;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @additionalComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Comment'**
+  String get additionalComment;
+
+  /// No description provided for @enableNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Notifications'**
+  String get enableNotifications;
+
+  /// No description provided for @notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are disabled. Enable notification permission to receive alerts.'**
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts;
+
+  /// No description provided for @privacyPolicyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy not found'**
+  String get privacyPolicyNotFound;
+
+  /// No description provided for @termsAndConditionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Condition not found'**
+  String get termsAndConditionNotFound;
 }
 
 class _AppLocalizationsDelegate

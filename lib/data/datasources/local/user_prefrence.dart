@@ -137,21 +137,23 @@ class UserPreferences {
   // --------------------------
   // NOTIFICATION SETTINGS
   // --------------------------
+  //------------------------------------ Notification Management ------------------------------------//
 
-  Future<void> setAllNotification(bool value) async {
-    await _storage.writeData('all_notification', value);
+  // -- Set user managed notifications flag
+  Future<void> setUserManagedNotifications(bool value) async {
+    await _storage.writeData('user_managed_notifications', value);
+    log("User Managed Notifications: $value");
   }
 
-  Future<bool> getAllNotification() async {
-    return _storage.readData<bool>('all_notification') ?? false;
+  // -- Get user managed notifications flag
+  Future<bool> getUserManagedNotifications() async {
+    return _storage.readData<bool>('user_managed_notifications') ?? false;
   }
 
-  Future<void> setChatNotification(bool value) async {
-    await _storage.writeData('chat_notification', value);
-  }
-
-  Future<bool> getChatNotification() async {
-    return _storage.readData<bool>('chat_notification') ?? false;
+  // -- Remove user managed notifications flag
+  Future<void> removeUserManagedNotifications() async {
+    await _storage.removeData('user_managed_notifications');
+    log("User Managed Notifications Removed");
   }
 
   // --------------------------

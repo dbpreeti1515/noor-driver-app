@@ -583,4 +583,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get otpVerificationDescription =>
       'We\'ve sent a One-Time Password (OTP) to your phone number. Please enter the OTP to proceed with verifying your account.';
+
+  @override
+  String get serverError => 'Server Error';
+
+  @override
+  String get attention => 'Attention!';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get ohSnap => 'Oh Snap!';
+
+  @override
+  String get somethingWentWrongTryAgain =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get noTripFound => 'No Trip Found';
+
+  @override
+  String get youAreCurrentlyOffline => 'You are currently offline.';
+
+  @override
+  String get chooseAnOption => 'Choose an option';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get additionalComment => 'Additional Comment';
+
+  @override
+  String get enableNotifications => 'Enable Notifications';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'Notifications are disabled. Enable notification permission to receive alerts.';
+
+  @override
+  String get privacyPolicyNotFound => 'Privacy Policy not found';
+
+  @override
+  String get termsAndConditionNotFound => 'Terms and Condition not found';
 }

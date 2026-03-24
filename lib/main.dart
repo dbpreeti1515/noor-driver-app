@@ -1,9 +1,13 @@
+import 'dart:developer';
+
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:seer_app_driver_side/data/datasources/local/storage_utility.dart';
+import 'package:seer_app_driver_side/data/notificationSection/notification_service.dart';
 import 'package:seer_app_driver_side/features/profile/controller/change_language_controller.dart';
 import 'package:seer_app_driver_side/l10n/arb/app_localizations.dart';
 import 'package:seer_app_driver_side/utils/components/internet_check/internet_check_wrapper.dart';
@@ -13,6 +17,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
@@ -24,24 +29,16 @@ void main() async {
   Get.put(LanguageController());
   await AppLocalStorage.init('seer_app_driver_side');
 
-  SystemChrome.setEnabledSystemUIMode(
-    SystemUiMode.manual,
-    overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
-  );
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarBrightness: Brightness.light,
-    ),
-  );
+  // Initializing notifications
+  final notificationService = NotificationService();
+  await notificationService.initialize();
+  await notificationService.requestPermission();
+  notificationService.getToken();
 
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
-
+  final String token = await FirebaseMessaging.instance.getToken() ?? '';
+  log('🔥 Firebase token: $token');
   runApp(const MyApp());
 }
 
@@ -52,6 +49,23 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     AppSizer(context);
     final languageController = Get.put(LanguageController());
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
+    );
+
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+    );
+
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
 
     return Obx(
       () => MaterialApp.router(

@@ -183,12 +183,12 @@ class OtpVerificationScreen extends StatelessWidget {
               ],
             ),
           ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(16),
-                vertical: sizer.h(16),
-              ),
+          bottomNavigationBar: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(16),
+              vertical: sizer.h(16),
+            ),
+            child: SafeArea(
               child: ReusableButton(
                 onTap: () async {
                   if (formKey.currentState!.validate()) {

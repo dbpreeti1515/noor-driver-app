@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
@@ -67,7 +68,7 @@ class AccountVerificationScreen extends StatelessWidget {
             SizedBox(height: sizer.h(93)),
           ],
         ),
-      ),
+      ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
     );
   }
 }

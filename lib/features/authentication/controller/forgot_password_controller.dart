@@ -9,7 +9,9 @@ import '../../../utils/components/loaders/full_screen_loader.dart';
 class ForgotPasswordController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
 
-  PhoneController phoneNumberController = PhoneController();
+  PhoneController phoneNumberController = PhoneController(
+    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  );
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   Future<bool> sendOtp(BuildContext context) async {
@@ -37,6 +39,10 @@ class ForgotPasswordController extends GetxController {
     } finally {
       FullScreenLoader.stopLoading();
     }
+  }
+
+  void clearController() {
+    phoneNumberController.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
   }
 
   @override

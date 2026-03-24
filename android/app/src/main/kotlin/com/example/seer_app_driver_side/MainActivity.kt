@@ -1,4 +1,4 @@
-package com.example.seer_app_driver_side
+package com.asri.company_driver
 
 import io.flutter.embedding.android.FlutterActivity
 

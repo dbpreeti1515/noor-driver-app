@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_images.dart';
-import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
-import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
-import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
+import '../../../../core/l10n/l10n_service.dart';
+import '../../../../utils/constants/enum.dart';
+import '../../../../utils/utils.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_images.dart';
+import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/components/text/app_text.dart';
+import '../../../../utils/constants/app_sizer.dart';
+import '../../../../utils/components/shimmer/app_shimmer_effect.dart';
 
 class TripContainer extends StatelessWidget {
   final String? tripId;
@@ -12,7 +18,9 @@ class TripContainer extends StatelessWidget {
   final String? name;
   final String? number;
   final String? address;
-  final void Function()? onTap;
+  final String? tagText;
+  final BookingTripsStatus? tagColor;
+  final bool isLoading;
 
   const TripContainer({
     super.key,
@@ -21,7 +29,9 @@ class TripContainer extends StatelessWidget {
     this.name,
     this.number,
     this.address,
-    this.onTap,
+    this.tagText,
+    this.tagColor,
+    this.isLoading = false,
   });
 
   @override
@@ -29,51 +39,143 @@ class TripContainer extends StatelessWidget {
     final sizer = AppSizer(context);
 
     return Container(
-      height: sizer.h(180),
       width: sizer.w(387),
-      padding: EdgeInsets.all(sizer.w(11)),
+      padding: EdgeInsets.all(sizer.w(15)),
       decoration: BoxDecoration(
         color: AppColor.white,
         border: Border.all(
-          width: sizer.w(2),
-          color: AppColor.black.withAlpha((.08 * 255).round()),
+          width: 0.5,
+          color: AppColor.black.withOpacity(0.1),
         ),
-        borderRadius: BorderRadius.circular(sizer.w(13)),
+        borderRadius: BorderRadius.circular(sizer.w(12)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          MyMontserratText(
-            text: 'Trip ID : ${tripId ?? ''}',
-            color: AppColor.greenText,
-            fontSize: sizer.w(12),
-          ),
-          CustumerCard(
-            imageUrl: imageUrl ?? AppImages.profileDummy,
-            name: name ?? '',
-            number: number ?? '',
-            trailingIcon: false,
-            onTap: onTap,
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SvgPicture.asset(AppSvg.location2),
-              SizedBox(width: sizer.w(4)),
-              Expanded(
-                child: MyMontserratText(
-                  text: address ?? '',
-                  color: AppColor.textGreyColor,
-                  fontSize: sizer.w(14),
-                  fontWeight: FontWeight.w500,
-                  maxLines: 2,
+      child:
+          isLoading
+              ? Shimmer.fromColors(
+                baseColor: AppColor.textGreyColor2.withOpacity(0.3),
+                highlightColor: AppColor.textGreyColor2.withOpacity(0.1),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          width: sizer.w(120),
+                          height: sizer.h(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(sizer.w(4)),
+                          ),
+                        ),
+                        Container(
+                          width: sizer.w(80),
+                          height: sizer.h(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(sizer.w(4)),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: sizer.h(15)),
+                    Row(
+                      children: [
+                        Container(
+                          width: sizer.w(50),
+                          height: sizer.w(50),
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        SizedBox(width: sizer.w(12)),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: sizer.w(100),
+                                height: sizer.h(16),
+                                color: Colors.white,
+                              ),
+                              SizedBox(height: sizer.h(6)),
+                              Container(
+                                width: sizer.w(140),
+                                height: sizer.h(14),
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: sizer.h(15)),
+                    Row(
+                      children: [
+                        Container(
+                          width: sizer.w(18),
+                          height: sizer.w(18),
+                          color: Colors.white,
+                        ),
+                        SizedBox(width: sizer.h(8)),
+                        Container(
+                          width: sizer.w(200),
+                          height: sizer.h(16),
+                          color: Colors.white,
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
+              )
+              : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      MyMontserratText(
+                        text: 'Trip ID : ${tripId ?? ''}',
+                        color: AppColor.greenText,
+                        fontSize: sizer.w(12),
+                      ),
+                      if (tagText != null)
+                        MyMontserratText(
+                          text: tagText!,
+                          color: ColorUtils.getTripStatusColor(
+                            tagColor ?? BookingTripsStatus.scheduled,
+                          ),
+                          fontSize: sizer.w(15),
+                          fontWeight: FontWeight.w600,
+                        ),
+                    ],
+                  ),
+                  CustumerCard(
+                    imageUrl: imageUrl ?? AppImages.profileDummy,
+                    name: name ?? '',
+                    number: number ?? '',
+                    isLoading: false,
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SvgPicture.asset(AppSvg.location2),
+                      SizedBox(width: sizer.w(4.3)),
+                      Expanded(
+                        child: MyMontserratText(
+                          text: address ?? '',
+                          color: AppColor.textGreyColor,
+                          fontSize: sizer.w(13.76),
+                          fontWeight: FontWeight.w500,
+                          maxLines: 2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }
@@ -83,7 +185,7 @@ class CustumerCard extends StatelessWidget {
   final String? name;
   final String? number;
   final bool trailingIcon;
-  final void Function()? onTap;
+  final bool isLoading;
 
   const CustumerCard({
     super.key,
@@ -91,82 +193,149 @@ class CustumerCard extends StatelessWidget {
     this.name,
     this.number,
     this.trailingIcon = true,
-    this.onTap,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    if (isLoading) {
+      return ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: ClipOval(
+          child: AppShimmerEffect.buildDefaultShimmer(
+            width: sizer.w(60.2),
+            height: sizer.w(60.2),
+            radius: sizer.w(30.1),
+          ),
+        ),
+        title: AppShimmerEffect.buildDefaultShimmer(
+          width: sizer.w(120),
+          height: sizer.h(18),
+          radius: sizer.w(6),
+        ),
+        subtitle: Padding(
+          padding: EdgeInsets.only(top: sizer.h(4)),
+          child: AppShimmerEffect.buildDefaultShimmer(
+            width: sizer.w(100),
+            height: sizer.h(14),
+            radius: sizer.w(6),
+          ),
+        ),
+        trailing: trailingIcon ? SizedBox(width: sizer.w(23.65)) : null,
+      );
+    }
+
+    final url = imageUrl?.trim();
+    final isNetwork =
+        url != null &&
+        (url.startsWith('http://') || url.startsWith('https://'));
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: ClipOval(child: _buildAvatar(imageUrl, sizer.w(60))),
-      title: MyMontserratText(
-        text: name ?? '',
-        color: AppColor.black,
-        fontSize: sizer.w(16),
-        fontWeight: FontWeight.w500,
+      leading: Container(
+        decoration: BoxDecoration(shape: BoxShape.circle),
+        width: sizer.w(60.2),
+        height: sizer.w(60.2),
+        child: ClipOval(
+          child:
+              isNetwork
+                  ? Image.network(
+                    url,
+                    fit: BoxFit.cover,
+                    width: sizer.w(60.2),
+                    height: sizer.w(60.2),
+                    errorBuilder: (context, error, stackTrace) {
+                      return Image.asset(
+                        AppImages.profileDummy,
+                        fit: BoxFit.cover,
+                        width: sizer.w(60.2),
+                        height: sizer.w(60.2),
+                      );
+                    },
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) {
+                        return child;
+                      }
+
+                      return Center(
+                        child: Container(
+                          width: sizer.w(52),
+                          height: sizer.w(52),
+                          padding: EdgeInsets.all(sizer.w(10)),
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.5,
+                            color: AppColor.primaryColor2,
+                            value:
+                                loadingProgress.expectedTotalBytes != null
+                                    ? loadingProgress.cumulativeBytesLoaded /
+                                        loadingProgress.expectedTotalBytes!
+                                    : null,
+                          ),
+                        ),
+                      );
+                    },
+                  )
+                  : Image.asset(
+                    AppImages.profileDummy,
+                    width: sizer.w(60.2),
+                    height: sizer.w(60.2),
+                    fit: BoxFit.cover,
+                  ),
+        ),
       ),
-      subtitle: MyMontserratText(
-        text: 'Contact No. ${number ?? ''}',
-        color: AppColor.textGrey,
-        fontSize: sizer.w(12),
-        fontWeight: FontWeight.w500,
-      ),
+      title:
+          (name != null && name!.isNotEmpty)
+              ? MyMontserratText(
+                text: name!,
+                color: AppColor.black,
+                fontSize: sizer.w(15.91),
+                fontWeight: FontWeight.w500,
+                maxLines: 1,
+              )
+              : null,
+      subtitle:
+          (number != null && number!.isNotEmpty)
+              ? MyMontserratText(
+                text: 'Contact No. $number',
+                color: AppColor.textGrey,
+                fontSize: sizer.w(11.61),
+                fontWeight: FontWeight.w500,
+              )
+              : null,
       trailing:
           trailingIcon
               ? Padding(
-                padding: EdgeInsets.all(sizer.w(13)),
-                child: InkWell(
-                  onTap: onTap,
-                  child: Icon(
-                    Icons.arrow_forward_ios,
-                    size: sizer.w(24),
-                    color: AppColor.sheltenGrey,
-                  ),
+                padding: EdgeInsets.all(sizer.w(12.9)),
+                child: Icon(
+                  Icons.arrow_forward_ios,
+                  size: sizer.w(23.65),
+                  color: AppColor.textGreyColor2,
                 ),
               )
-              : const SizedBox.shrink(),
+              : GestureDetector(
+                onTap: () async {
+                  if (number != null && number!.isNotEmpty) {
+                    final Uri launchUri = Uri(
+                      scheme: 'tel',
+                      path: number!.replaceAll(RegExp(r'\s+'), ''),
+                    );
+                    if (await canLaunchUrl(launchUri)) {
+                      await launchUrl(launchUri);
+                    } else {
+                      debugPrint('Could not launch $launchUri');
+                    }
+                  }
+                },
+                child: Padding(
+                  padding: EdgeInsets.only(right: sizer.w(12)),
+                  child: SvgPicture.asset(AppSvg.call),
+                ),
+              ),
     );
-  }
-
-  Widget _buildAvatar(String? url, double size) {
-    if (url == null || url.isEmpty) {
-      return SvgPicture.asset(
-        AppSvg.dummyNoProfile,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-      );
-    }
-
-    if (url.startsWith('http') || url.startsWith('https')) {
-      return Image.network(
-        url,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return SvgPicture.asset(
-            AppSvg.dummyNoProfile,
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-          );
-        },
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) return child;
-          return SizedBox(
-            width: size,
-            height: size,
-            child: const Center(
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          );
-        },
-      );
-    }
-
-    return Image.asset(url, width: size, height: size, fit: BoxFit.cover);
   }
 }

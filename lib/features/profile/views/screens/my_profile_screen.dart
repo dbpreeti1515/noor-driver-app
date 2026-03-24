@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -43,47 +42,59 @@ class MyProfileScreen extends StatelessWidget {
                     final user = profileController.rxUser.value;
                     final pickedImage = controller.pickedImage.value;
 
-                    ImageProvider? backgroundImage;
-                    if (pickedImage != null) {
-                      backgroundImage = FileImage(pickedImage);
-                    } else if (user.profilePicture != null &&
-                        user.profilePicture!.isNotEmpty) {
-                      try {
-                        if (user.profilePicture!.startsWith('http')) {
-                          backgroundImage = NetworkImage(user.profilePicture!);
-                        } else {
-                          final baseUrl = ApiConstants.baseUrls.url.replaceAll(
-                            "/api/v1/",
-                            "",
-                          );
-                          backgroundImage = NetworkImage(
-                            "$baseUrl/${user.profilePicture}",
-                          );
-                        }
-                      } catch (e) {
-                        log("🔴 MyProfileScreen: Image URL Error: $e");
-                        backgroundImage = null; // Fallback to child SVG
-                      }
-                    }
-
-                    return CircleAvatar(
-                      radius: sizer.w(50),
-                      backgroundColor: AppColor.profileBlack,
-                      backgroundImage: backgroundImage,
-                      onBackgroundImageError: (_, __) {
-                        log("🔴 MyProfileScreen: Failed to load network image");
-                        // CircleAvatar doesn't automatically fallback visually if backgroundImage is set but fails,
-                        // but typically it just shows bg color.
-                        // To show asset on error, we would need state management or a different widget.
-                        // But avoiding the crash is priority.
-                      },
-                      child:
-                          backgroundImage == null
-                              ? SvgPicture.asset(
-                                AppSvg.noProfile,
+                    return Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          width: 1,
+                          color: AppColor.dateGrey,
+                        ),
+                      ),
+                      height: sizer.w(110),
+                      width: sizer.w(110),
+                      child: ClipOval(
+                        child: pickedImage != null
+                            ? Image.file(
+                                pickedImage,
                                 fit: BoxFit.cover,
                               )
-                              : null,
+                            : (user.profilePicture != null &&
+                                    user.profilePicture!.isNotEmpty)
+                                ? Image.network(
+                                    user.profilePicture!.startsWith('http')
+                                        ? user.profilePicture!
+                                        : "${ApiConstants.baseUrls.url.replaceAll("/api/v1/", "")}/${user.profilePicture}",
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return SvgPicture.asset(
+                                        AppSvg.noProfile,
+                                        fit: BoxFit.scaleDown,
+                                      );
+                                    },
+                                    loadingBuilder:
+                                        (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return Center(
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 1.5,
+                                          color: AppColor.containerColor2,
+                                          value: loadingProgress
+                                                      .expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
+                                        ),
+                                      );
+                                    },
+                                  )
+                                : SvgPicture.asset(
+                                    AppSvg.noProfile,
+                                    fit: BoxFit.scaleDown,
+                                  ),
+                      ),
                     );
                   }),
                   Positioned(

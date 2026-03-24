@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import '../../../../core/l10n/l10n_service.dart';
+import '../../controllers/booking_detail_controller.dart';
+import '../../controllers/bookings_controller.dart';
+import '../../models/booking_trips_model.dart';
+import 'trip_container.dart';
+import '../../../../utils/components/empty_state/empty_state_widget.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_json.dart';
+import '../../../../utils/constants/app_sizer.dart';
+import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/utils.dart';
+
+class BookingTripWidget extends StatefulWidget {
+  final RxList<BookingData> orders;
+  final Future<void> Function() onRefresh;
+  final Future<void> Function() onLoadMore;
+
+  const BookingTripWidget({
+    super.key,
+    required this.orders,
+    required this.onRefresh,
+    required this.onLoadMore,
+  });
+
+  @override
+  State<BookingTripWidget> createState() => _BookingTripWidgetState();
+}
+
+class _BookingTripWidgetState extends State<BookingTripWidget> {
+  late final BookingsController controller;
+  late final BookingDetailController bookingDetailController;
+  final ScrollController _scrollController = ScrollController();
+
+  final RefreshController _refreshController = RefreshController(
+    initialRefresh: false,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<BookingsController>();
+    bookingDetailController = Get.put(BookingDetailController());
+  }
+
+  @override
+  void dispose() {
+    _refreshController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppSizer sizer = AppSizer(context);
+
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+          scrollDirection: Axis.vertical,
+          itemCount: 6,
+          separatorBuilder: (_, __) => SizedBox(height: sizer.h(16)),
+          itemBuilder: (context, index) {
+            return TripContainer(isLoading: true);
+          },
+        );
+      }
+
+      return SmartRefresher(
+        controller: _refreshController,
+        enablePullDown: true,
+        enablePullUp: true,
+        header: CustomHeader(
+          height: 90,
+          builder: (_, __) {
+            return Center(
+              child: Lottie.asset(AppJson.refreshTruck, height: 70),
+            );
+          },
+        ),
+        footer: ClassicFooter(
+          canLoadingIcon: null,
+          failedIcon: null,
+          idleIcon: null,
+          loadingIcon: CircularProgressIndicator(color: AppColor.primaryColor2),
+          idleText: "Pull up to load more",
+          canLoadingText: "",
+          loadingText: "Loading...",
+          noDataText: "",
+          failedText: "",
+          textStyle: GoogleFonts.montserrat(
+            color: AppColor.textGrey,
+            fontSize: sizer.w(14),
+          ),
+        ),
+        onRefresh: () async {
+          await widget.onRefresh();
+          _refreshController.refreshCompleted();
+        },
+        onLoading: () async {
+          if (!controller.isMoreLoading.value) {
+            await widget.onLoadMore();
+          }
+          _refreshController.loadComplete();
+        },
+        child:
+            widget.orders.isEmpty
+                ? ListView(
+                  children: [
+                    SizedBox(
+                      height: sizer.h(600),
+                      child: Center(
+                        child: EmptyStateWidget(
+                          iconPath: AppSvg.noProduct,
+                          title: "No Trip Found",
+                          description: "You don't have any trips yet.",
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+                : ListView.separated(
+                  controller: _scrollController,
+                  itemCount: widget.orders.length,
+                  separatorBuilder: (BuildContext context, int index) {
+                    return SizedBox(height: sizer.h(15.05));
+                  },
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  itemBuilder: (context, index) {
+                    final booking = widget.orders[index];
+                    return InkWell(
+                      onTap: () {
+                        bookingDetailController.getBookingDetail(
+                          booking.id ?? '',
+                          context,
+                        );
+                      },
+                      child: TripContainer(
+                        tagText: booking.status,
+                        tripId: booking.tripuuid ?? "",
+                        tagColor: ColorUtils.getStatusValue(booking.status),
+                        imageUrl: booking.customerProfilePicture,
+                        name: booking.customerName ?? "",
+                        number: booking.customerPhoneNumber ?? "",
+                        address: booking.pickupLocation?.location ?? "",
+                      ),
+                    ).animate().fade(delay: 100.ms).moveY(begin: 100, end: 0);
+                  },
+                ),
+      );
+    });
+  }
+}

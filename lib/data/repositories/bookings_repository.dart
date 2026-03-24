@@ -1,113 +1,195 @@
+import 'dart:developer';
+import 'dart:io';
 import '../../utils/ApiConstants/api_constants.dart';
+import '../../utils/ApiConstants/api_params.dart';
 import '../datasources/ApiManager/api_response_model.dart';
 import '../datasources/ApiManager/network_api_service.dart';
 import '../../utils/constants/enum.dart';
+import '../../features/booking_section/models/booking_trips_model.dart';
 
 class BookingsRepository {
-  final NetworkApiServices _apiServices = NetworkApiServices();
+  final NetworkApiServices _apiService = NetworkApiServices();
 
-  Future<ApiResponse> getBookings(String apis) async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: apis,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Get Bookings--------------------
+  Future<ApiResponse<List<BookingData>>> getBookings({
+    required BookingTripsStatus status,
+    required int page,
+    required int limit,
+  }) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.getDriverBookings,
+      method: HttpMethod.get,
+      includeHeaders: true,
+      queryParams: {
+        ApiParams.key.status: status.name,
+        ApiParams.key.page: page.toString(),
+        ApiParams.key.limit: limit.toString(),
+      },
+    );
+    log(response.toString());
+    return ApiResponse.fromJson(
+      response,
+      (d) =>
+          (d as List)
+              .map((x) => BookingData.fromJson(x as Map<String, dynamic>))
+              .toList(),
+    );
   }
 
-  Future<ApiResponse> getBookingDetail() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingMapDetailEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Get Booking Detail--------------------
+  Future<ApiResponse> getBookingDetail(String id) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints:
+          "${ApiConstants.endPoints.getDriverBookingDetail}/$id/trip-details",
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    log(response.toString());
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getBookingMapDetail() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingMapDetailEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Arrive at Pickup--------------------
+  Future<ApiResponse> arriveAtPickup(String tripId) async {
+    final endpoint = ApiConstants.endPoints.arriveAtPickup.replaceAll(
+      'tripId',
+      tripId,
+    );
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+    );
+    log("Arrive Pickup Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getBookingStartTrip() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingStartTripEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
+  ///--------------------Upload Proof--------------------
+  Future<ApiResponse> uploadProof({
+    required String tripId,
+    required String stage,
+    required List<File> documents,
+    int? deliveryIndex,
+  }) async {
+    final endpoint = ApiConstants.endPoints.uploadProof.replaceAll(
+      'tripId',
+      tripId,
+    );
+
+    final Map<String, dynamic> body = {ApiParams.key.stage: stage};
+    if (deliveryIndex != null) {
+      body[ApiParams.key.deliveryIndex] = deliveryIndex;
     }
+
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+      files: {"documents": documents},
+    );
+    log("Upload Proof Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getBookingEndTrip() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingEndTripEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Verify Pickup OTP--------------------
+  Future<ApiResponse> verifyPickupOtp({
+    required String tripId,
+    required MapSD body,
+  }) async {
+    final endpoint = ApiConstants.endPoints.verifyPickupOtp.replaceAll(
+      'tripId',
+      tripId,
+    );
+
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    log("Verify Pickup OTP Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getBookingCancel() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingCancelEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Arrive at Delivery--------------------
+  Future<ApiResponse> arriveAtDelivery({
+    required String tripId,
+    required int deliveryIndex,
+  }) async {
+    final endpoint = ApiConstants.endPoints.arrivedDelivery.replaceAll(
+      'tripId',
+      tripId,
+    );
+
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: {ApiParams.key.deliveryIndex: deliveryIndex},
+    );
+    log("Arrive Delivery Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getBookingComplete() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingCompleteEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Verify Delivery OTP--------------------
+  Future<ApiResponse> verifyDeliveryOtp({
+    required String tripId,
+    required MapSD body,
+  }) async {
+    final endpoint = ApiConstants.endPoints.verifyDeliveryOtp.replaceAll(
+      'tripId',
+      tripId,
+    );
+
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    log("Verify Delivery OTP Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getBookingRating() async {
-    try {
-      final response = await _apiServices.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.bookingRatingEndpoint,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-      return ApiResponse.fromJson(response, (d) => d);
-    } catch (e) {
-      rethrow;
-    }
+  ///--------------------Resend Trip OTP--------------------
+  Future<ApiResponse> resendTripOtp({
+    required String tripId,
+    required MapSD body,
+  }) async {
+    final endpoint = ApiConstants.endPoints.resendTripOtp.replaceAll(
+      'tripId',
+      tripId,
+    );
+
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    log("Resend OTP Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> getAllMesseges({required String tripId}) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.getAllMesseges}/$tripId",
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> sendTripChat({
+    required String tripId,
+    required MapSD body,
+  }) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.sendMessage}/$tripId",
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
   }
 }

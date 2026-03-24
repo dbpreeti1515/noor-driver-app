@@ -22,16 +22,27 @@ class ApiEndPoints {
   final String updatePassword = "users/update-password";
   final String helpSupport = "users/help-support";
   final String notificationEndpoint = "users/notifications";
-  // Mook apis
+
+  // Bookings section
+  final String getDriverBookings = "driver/bookings";
+  final String getDriverBookingDetail = "driver/booking";
+
+  // Chat Section
+  final String getAllMesseges = "chat/trip";
+  final String sendMessage = "chat/trip";
+
+  // Trip Flow
+  final String arriveAtPickup = "driver/bookings/tripId/arrived-pickup";
+  final String uploadProof = "driver/bookings/tripId/upload-document";
+  final String verifyPickupOtp = "driver/bookings/tripId/verify-pickup-otp";
+  final String arrivedDelivery = "driver/bookings/tripId/arrived-delivery";
+  final String verifyDeliveryOtp = "driver/bookings/tripId/verify-delivery-otp";
+  final String resendTripOtp = "driver/bookings/tripId/resend-otp";
+
+  // Mock apis (keeping for backward compatibility or future use)
   final String scheduledTripsEndpoint = "scheduled/trips";
   final String completedTripsEndpoint = "scheduled/trips_completed";
   final String cancelledTripsEndpoint = "scheduled/trips_cancelled";
-  final String bookingMapDetailEndpoint = "scheduled/trips";
-  final String bookingStartTripEndpoint = "scheduled/trips";
-  final String bookingEndTripEndpoint = "scheduled/trips";
-  final String bookingCancelEndpoint = "scheduled/trips";
-  final String bookingCompleteEndpoint = "users/bookings";
-  final String bookingRatingEndpoint = "users/bookings";
 
   // Chat APIs
   final String chatListEndpoint = "users/chats";

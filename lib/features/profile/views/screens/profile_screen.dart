@@ -1,20 +1,17 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/features/profile/controller/profile_controller.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/profile/views/widgets/profile_menu.dart';
+import 'package:seer_app_driver_side/features/profile/views/widgets/profile_header_info.dart';
 import 'package:seer_app_driver_side/utils/components/alert%20dialogue/custom_alert_dialogue.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_images.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
-import 'package:seer_app_driver_side/utils/ApiConstants/api_constants.dart';
-import 'package:seer_app_driver_side/features/authentication/model/auth_model.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -25,100 +22,51 @@ class ProfileScreen extends StatelessWidget {
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
-      // appBar: SimpleAppbar(title: L10n.tr.profile),
-      appBar: AppBar(
-        backgroundColor: AppColor.white,
-        leadingWidth: sizer.w(16),
-        toolbarHeight: sizer.w(130),
-        automaticallyImplyLeading: false,
-        scrolledUnderElevation: 0.0,
-        centerTitle: false,
-        title: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                MyMontserratText(
-                  text: L10n.tr.profile,
-                  color: AppColor.textBlackColor,
-                  fontSize: sizer.w(20),
-                  fontWeight: FontWeight.w600,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(sizer.h(160)),
+        child:
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: sizer.w(20)),
+              decoration: BoxDecoration(
+                color: AppColor.white,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(sizer.w(30)),
+                  bottomRight: Radius.circular(sizer.w(30)),
                 ),
-              ],
-            ),
-            SizedBox(height: sizer.h(12)),
-            Obx(() {
-              final user = controller.rxUser.value;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: sizer.w(28),
-                    backgroundImage: _buildProfileImage(context, user),
-                    onBackgroundImageError: (_, __) {
-                      log(
-                        "🔴 ProfileScreen: Image Load Error (onBackgroundImageError)",
-                      );
-                    },
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: sizer.w(6),
+                    offset: Offset(0, sizer.h(2)),
                   ),
-                  SizedBox(width: sizer.w(24)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                ],
+              ),
+              child: SafeArea(
+                bottom: false,
+                child: Column(
+                  children: [
+                    SizedBox(height: sizer.h(15)),
+                    Row(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: MyMontserratText(
-                                text: user.fullName ?? 'Guest User',
-                                fontSize: sizer.w(20),
-                                fontWeight: FontWeight.w600,
-                                color: AppColor.textColor,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            SizedBox(width: sizer.w(10)),
-                            GestureDetector(
-                              onTap: () {
-                                context.pushNamed(RouteConstants.myProfile);
-                              },
-                              child: MyMontserratText(
-                                decorationColor: AppColor.primaryColor2,
-                                textDecoration: TextDecoration.underline,
-                                text: L10n.tr.editProfile,
-                                fontSize: sizer.w(14),
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.primaryColor2,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: sizer.h(5)),
                         MyMontserratText(
-                          text: user.phoneNumber ?? '',
-                          fontSize: sizer.w(16),
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.black,
+                          text: L10n.tr.profile,
+                          color: AppColor.textBlackColor,
+                          fontSize: sizer.w(20),
+                          fontWeight: FontWeight.w600,
                         ),
                       ],
                     ),
-                  ),
-                ],
-              );
-            }),
-          ],
-        ),
-        elevation: 1,
-
-        shadowColor: AppColor.borderColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(sizer.w(30)),
-            bottomRight: Radius.circular(sizer.w(30)),
-          ),
-        ),
+                    SizedBox(height: sizer.h(12)),
+                    Obx(() {
+                      return ProfileHeaderInfo(
+                        user: controller.rxUser.value,
+                        sizer: sizer,
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            ).animate().fade(delay: 100.ms).slideY(begin: -0.2, end: 0),
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
@@ -128,10 +76,7 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizer.w(15),
-                  vertical: sizer.h(20),
-                ),
+                padding: EdgeInsets.symmetric(horizontal: sizer.w(15)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -194,9 +139,6 @@ class ProfileScreen extends StatelessWidget {
                           title: L10n.tr.notification,
                           icon: AppSvg.notificationIcon,
                           onTap: () {
-                            log(
-                              "👤 ProfileScreen: Navigating to Notification Screen",
-                            );
                             context.pushNamed(RouteConstants.notification);
                           },
                         ),
@@ -229,32 +171,13 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ],
-                ),
+                ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
               ),
             ],
           ),
         );
       }),
     );
-  }
-
-  ImageProvider _buildProfileImage(BuildContext context, AuthDataModel user) {
-    if (user.profilePicture != null && user.profilePicture!.isNotEmpty) {
-      try {
-        // If it's already a full URL, use it directly
-        if (user.profilePicture!.startsWith('http')) {
-          return NetworkImage(user.profilePicture!);
-        }
-
-        // Otherwise append to base URL
-        final baseUrl = ApiConstants.baseUrls.url.replaceAll("/api/v1/", "");
-        return NetworkImage("$baseUrl/${user.profilePicture}");
-      } catch (e) {
-        log("🔴 ProfileScreen: Image URL Error: $e");
-        return AssetImage(AppImages.profileDummy);
-      }
-    }
-    return AssetImage(AppImages.profileDummy);
   }
 }
 

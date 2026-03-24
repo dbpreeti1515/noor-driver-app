@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:geolocator/geolocator.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/state_manager.dart';
@@ -63,7 +65,16 @@ class LoginController extends GetxController {
 
           if (authModel.isVerified == true) {
             log("home screen");
-            context.pushReplacementNamed(RouteConstants.enableLocation);
+            bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+            PermissionStatus locationStatus = await Permission.location.status;
+            
+            if (context.mounted) {
+              if (serviceEnabled && locationStatus.isGranted) {
+                context.pushReplacementNamed(RouteConstants.accountVerification);
+              } else {
+                context.pushReplacementNamed(RouteConstants.enableLocation);
+              }
+            }
           } else if (authModel.isVerified == false) {
             log("otp screen");
             context.pushNamed(

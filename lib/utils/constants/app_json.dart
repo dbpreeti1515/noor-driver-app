@@ -1,4 +1,8 @@
 class AppJson {
   static final String splashAnimation = "assets/lotties/seer_animation.json";
   static final String noInternet = "assets/lotties/no_internet.json";
+  static const String seerAnimation = "assets/lotties/splash.json";
+  static const String refreshTruck = "assets/lotties/refresh_truck.json";
+  static const String noData = "assets/lotties/no_data.json";
+  static const String sayHi = "assets/lotties/say_hi.json";
 }

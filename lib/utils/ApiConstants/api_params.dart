@@ -17,6 +17,11 @@ class _Key {
   final String deviceToken = "deviceToken";
   final String role = "role";
   final String fullName = "fullName";
+  final String status = "status";
+  final String page = "page";
+  final String limit = "limit";
+  final String stage = "stage";
+  final String deliveryIndex = "deliveryIndex";
 }
 
 class ApiHeaders {

@@ -223,12 +223,7 @@ class AppRouter {
         name: RouteConstants.bookingDetailScreen,
         path: AppRoutes.bookingDetailScreen,
         pageBuilder: (context, state) {
-          final bookingId = state.extra as String?;
-          return _buildTransitionPage(
-            context,
-            state,
-            BookingDetailScreen(bookingId: bookingId),
-          );
+          return _buildTransitionPage(context, state, BookingDetailScreen());
         },
       ),
       GoRoute(

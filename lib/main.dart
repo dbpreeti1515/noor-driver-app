@@ -18,6 +18,7 @@ void main() async {
   await GetStorage.init();
   Get.put(LanguageController());
   await AppLocalStorage.init('seer_app_driver_side');
+
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],

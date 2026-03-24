@@ -123,26 +123,21 @@ class LoginScreen extends StatelessWidget {
           ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(16.5), // 430 * 0.05
-            // vertical: sizer.h(16.6), // 932 * 0.05
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ReusableButton(
-                onTap: () async {
-                  if (_loginFormKey.currentState!.validate()) {
-                    await controller.login(context);
-                  }
-                },
-                text: L10n.tr.login,
-                backgroundColor: AppColor.primaryColor2,
-                textColor: AppColor.primaryColor1,
-              ),
-            ],
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(16.5), // 430 * 0.05
+          vertical: sizer.h(16.6), // 932 * 0.05
+        ),
+        child: SafeArea(
+          child: ReusableButton(
+            onTap: () async {
+              if (_loginFormKey.currentState!.validate()) {
+                await controller.login(context);
+              }
+            },
+            text: L10n.tr.login,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
           ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
       ),

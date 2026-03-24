@@ -27,76 +27,86 @@ class ForgotPassScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(21),
-          vertical: sizer.h(10),
-        ),
-        child: SingleChildScrollView(
-          child: Form(
-            key: controller.formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: sizer.h(80)),
-                GestureDetector(
-                  onTap: () {
-                    context.pop();
-                  },
-                  child: SvgPicture.asset(
-                    AppSvg.backbutton,
-                    height: sizer.h(12),
-                    width: sizer.w(6),
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          controller.clearController();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColor.primaryColor1,
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(21),
+            vertical: sizer.h(10),
+          ),
+          child: SingleChildScrollView(
+            child: Form(
+              key: controller.formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: sizer.h(80)),
+                  GestureDetector(
+                    onTap: () {
+                      context.pop();
+                    },
+                    child: SvgPicture.asset(
+                      AppSvg.backbutton,
+                      height: sizer.h(12),
+                      width: sizer.w(6),
+                    ),
                   ),
-                ),
-                SizedBox(height: sizer.h(20)),
-                MyMontserratText(
-                  text: L10n.tr.forgotYourPass,
-                  fontSize: sizer.w(24),
-                  fontWeight: FontWeight.w700,
-                  color: AppColor.primaryColor2,
-                ),
-                SizedBox(height: sizer.h(5)),
-                MyMontserratText(
-                  text: L10n.tr.forgetDescription,
-                  fontSize: sizer.w(15),
-                  maxLines: 5,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.textGreyColor,
-                ),
-                SizedBox(height: sizer.h(20)),
-                PhoneInputField(controller: controller.phoneNumberController),
-              ],
+                  SizedBox(height: sizer.h(20)),
+                  MyMontserratText(
+                    text: L10n.tr.forgotYourPass,
+                    fontSize: sizer.w(24),
+                    fontWeight: FontWeight.w700,
+                    color: AppColor.primaryColor2,
+                  ),
+                  SizedBox(height: sizer.h(5)),
+                  MyMontserratText(
+                    text: L10n.tr.forgetDescription,
+                    fontSize: sizer.w(15),
+                    maxLines: 5,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textGreyColor,
+                  ),
+                  SizedBox(height: sizer.h(20)),
+                  PhoneInputField(controller: controller.phoneNumberController),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(21),
-          vertical: sizer.h(85),
-        ),
-        child: ReusableButton(
-          onTap: () async {
-            final success = await controller.sendOtp(context);
-            if (success) {
-              if (context.mounted) {
-                context.pushNamed(
-                  RouteConstants.otpVerification,
-                  extra: {
-                    'origin': origin,
-                    'phoneNumber':
-                        '+${controller.phoneNumberController.value.countryCode}${controller.phoneNumberController.value.nsn}',
-                  },
-                );
-              }
-            }
-          },
-          text: L10n.tr.getOtp,
-          backgroundColor: AppColor.primaryColor2,
-          textColor: AppColor.primaryColor1,
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(21),
+            vertical: sizer.h(16),
+          ),
+          child: SafeArea(
+            child: ReusableButton(
+              onTap: () async {
+                final success = await controller.sendOtp(context);
+                if (success) {
+                  if (context.mounted) {
+                    context.pushNamed(
+                      RouteConstants.otpVerification,
+                      extra: {
+                        'origin': origin,
+                        'phoneNumber':
+                            '+${controller.phoneNumberController.value.countryCode}${controller.phoneNumberController.value.nsn}',
+                      },
+                    );
+                  }
+                  controller.clearController();
+                }
+              },
+              text: L10n.tr.getOtp,
+              backgroundColor: AppColor.primaryColor2,
+              textColor: AppColor.primaryColor1,
+            ),
+          ),
         ),
       ),
     );

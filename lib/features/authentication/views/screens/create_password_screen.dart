@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -47,22 +48,22 @@ class CreatePasswordScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: sizer.h(80)),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          context.pop();
-                        },
-                        child: SvgPicture.asset(
-                          AppSvg.backbutton,
-                          height: sizer.h(12),
-                          width: sizer.w(6),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: sizer.h(30)),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.start,
+                  //   children: [
+                  //     GestureDetector(
+                  //       onTap: () {
+                  //         context.pop();
+                  //       },
+                  //       child: SvgPicture.asset(
+                  //         AppSvg.backbutton,
+                  //         height: sizer.h(12),
+                  //         width: sizer.w(6),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  // SizedBox(height: sizer.h(30)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.createPassword,
@@ -161,33 +162,39 @@ class CreatePasswordScreen extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: sizer.w(21),
-          vertical: sizer.h(85),
+          vertical: sizer.h(16),
         ),
-        child: ReusableButton(
-          onTap: () async {
-            if (formKey1.currentState?.validate() ?? false) {
-              final success = await controller.resetPassword(
-                phoneNumber,
-                context,
-              );
-              if (success) {
-                controller.clearControllers();
-                if (origin.toLowerCase() == 'forgot_password' ||
-                    origin.toLowerCase() == 'login') {
-                  context.pushNamed(RouteConstants.login);
-                } else {
-                  context.goNamed(RouteConstants.bottomBar);
+        child: SafeArea(
+          child: ReusableButton(
+            onTap: () async {
+              if (formKey1.currentState?.validate() ?? false) {
+                final success = await controller.resetPassword(
+                  phoneNumber,
+                  context,
+                );
+                if (success) {
+                  controller.clearControllers();
+                  if (origin.toLowerCase() == 'forgot_password' ||
+                      origin.toLowerCase() == 'login') {
+                    if (context.mounted) {
+                      context.pushNamed(RouteConstants.login);
+                    }
+                  } else {
+                    if (context.mounted) {
+                      context.goNamed(RouteConstants.bottomBar);
+                    }
+                  }
                 }
               }
-            }
-          },
-          text: L10n.tr.createPassword,
-          backgroundColor: AppColor.primaryColor2,
-          textColor: AppColor.primaryColor1,
+            },
+            text: L10n.tr.createPassword,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
       ),
     );

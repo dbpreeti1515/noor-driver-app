@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +78,7 @@ class EnableLocationScreen extends StatelessWidget {
             SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap: () {
-                context.go(AppRoutes.accountVerification);
+                context.go(AppRoutes.bottomBar);
               },
               text: L10n.tr.maybeLater,
               backgroundColor: AppColor.white,
@@ -89,7 +90,7 @@ class EnableLocationScreen extends StatelessWidget {
             ),
             SizedBox(height: sizer.h(93)),
           ],
-        ),
+        ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -15,9 +16,14 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
+
+  // ✅ Initialize Firebase (NO silent failure)
+  await Firebase.initializeApp();
+
   await GetStorage.init();
   Get.put(LanguageController());
   await AppLocalStorage.init('seer_app_driver_side');
+
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],

@@ -18,11 +18,13 @@ class TermsAndConditionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(CmsController());
     final sizer = AppSizer(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadTermAndCondition();
+    });
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.termsAndCondition,
-
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: Obx(() {

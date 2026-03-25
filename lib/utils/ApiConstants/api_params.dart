@@ -27,6 +27,7 @@ class _Key {
   final String chatNotification = "chatNotifications";
   final String termsAndConditionsSlug = "terms-and-conditions";
   final String privacyPolicySlug = "privacy";
+  final String message = "message";
 }
 
 class ApiHeaders {

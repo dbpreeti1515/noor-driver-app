@@ -18,6 +18,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final CmsController controller = Get.put(CmsController());
     final sizer = AppSizer(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadPrivacyPolicy();
+    });
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.privacyPolicy,

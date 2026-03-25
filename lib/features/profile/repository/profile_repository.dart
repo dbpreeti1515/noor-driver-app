@@ -76,7 +76,7 @@ class ProfileRepository {
       method: HttpMethod.get,
       includeHeaders: false,
     );
-    log(response.toString());
+    log("cmsssssssss ${response.toString()}");
     return ApiResponse.fromJson(response, (d) => d);
   }
 }

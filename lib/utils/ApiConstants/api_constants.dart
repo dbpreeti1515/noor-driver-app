@@ -6,6 +6,7 @@ class ApiConstants {
 
 class _BaseUrls {
   const _BaseUrls();
+
   final String url = "https://seerbackend-syub5.ondigitalocean.app/api/v1/";
 }
 

@@ -15,7 +15,6 @@ class RouteConstants {
   static const String termsAndCondition = 'terms_and_condition_screen';
   static const String notification = 'notification_screen';
   static const String helpSupport = 'help_support_screen';
-  static const String feedback = 'feedback_screen';
   static const String enableLocation = 'enable_location_screen';
   static const String accountVerification = 'account_verification_screen';
   static const String chatDetail = 'chat_detail_screen';
@@ -48,7 +47,6 @@ class AppRoutes {
   static const String termsAndCondition = '/terms_and_condition';
   static const String notification = '/notification';
   static const String helpSupport = '/help_support';
-  static const String feedback = '/feedback';
   static const String enableLocation = '/enable_location_screen';
   static const String accountVerification = '/account_verification_screen';
   static const String chatDetail = '/chat_detail_screen';

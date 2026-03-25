@@ -14,24 +14,26 @@ import 'package:seer_app_driver_side/utils/components/empty_state/empty_state_wi
 import 'package:seer_app_driver_side/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
+import 'package:seer_app_driver_side/utils/constants/app_json.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
+import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/constants/enum.dart';
 import 'package:seer_app_driver_side/utils/formatters/formatter.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/utils.dart';
+import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
 
 class BookingDetailScreen extends StatelessWidget {
   BookingDetailScreen({super.key});
 
   final bookingsController = Get.put(BookingsController());
+
   final bookingDetailController = Get.put(BookingDetailController());
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.bookingDetail,
         leadingIcon: Padding(
@@ -45,13 +47,13 @@ class BookingDetailScreen extends StatelessWidget {
           if (bookingDetailController.isLoading.value) {
             return Row(
               children: [
-                AppShimmerEffect.buildDefaultShimmer(
+                AppShimerEffect.buildDefaultShimmer(
                   height: sizer.h(48),
                   width: sizer.w(48),
                   radius: sizer.w(100),
                 ),
                 SizedBox(width: sizer.w(10)),
-                AppShimmerEffect.buildDefaultShimmer(
+                AppShimerEffect.buildDefaultShimmer(
                   height: sizer.h(48),
                   width: sizer.w(48),
                   radius: sizer.w(100),
@@ -73,15 +75,15 @@ class BookingDetailScreen extends StatelessWidget {
               InkWell(
                 onTap: () {
                   context.pushNamed(
-                    RouteConstants.chatDetail,
-                    extra: {
-                      'id': data?.id,
-                      'name': data?.customerName,
-                      'imageUrl': data?.customerProfilePicture,
-                    },
+                    RouteConstants.chatDetailScreen,
+                    extra: ChatModel(
+                      id: data?.id?.toString(),
+                      name: data?.customerName,
+                      imageUrl: data?.customerProfilePicture,
+                    ),
                   );
                 },
-                child: SvgPicture.asset(AppSvg.blackChat, width: sizer.w(50)),
+                child: SvgPicture.asset(AppSvg.chatIcon, width: sizer.w(50)),
               ),
               SizedBox(width: sizer.w(5)),
               InkWell(
@@ -91,7 +93,7 @@ class BookingDetailScreen extends StatelessWidget {
                     builder: (context) => alertBox(context),
                   );
                 },
-                child: SvgPicture.asset(AppSvg.alertNotify, width: sizer.w(50)),
+                child: SvgPicture.asset(AppSvg.alertIcon, width: sizer.w(50)),
               ),
             ],
           );
@@ -101,16 +103,17 @@ class BookingDetailScreen extends StatelessWidget {
         final data = bookingDetailController.bookingDetailData.value;
 
         if (bookingDetailController.isLoading.value) {
-          return AppShimmerEffect.buildBookingDetailShimmer(context);
+          return AppShimerEffect.buildBookingDetailShimmer(context);
         }
         if (data == null) {
           return SizedBox(
             height: sizer.h(700),
             child: Center(
               child: EmptyStateWidget(
-                iconPath: AppSvg.noProduct,
+                iconPath: AppJson.noInternet,
                 title: L10n.tr.somethingWentWrong,
-                description: "Trip detail not found",
+                description: L10n.tr.tripDetailNotFound,
+                isLottie: true,
               ),
             ),
           );
@@ -121,9 +124,15 @@ class BookingDetailScreen extends StatelessWidget {
               children: [
                 SizedBox(height: sizer.h(20)),
                 ExpandableDeliveryCard(
-                  title: L10n.tr.pickup,
+                  title: L10n.tr.pickUp,
+                  status: data.pickupLocation?.status.toString() ?? "",
+                  statusColor: ColorUtils.getTripLocationStatusColor(
+                    TripEnumUtils.getTripEnum(data.pickupLocation?.status),
+                  ),
                   address: data.pickupLocation?.location.toString() ?? "",
                   svgIconPath: AppSvg.pickUp,
+                  isExpandable: true,
+                  initiallyExpanded: false,
                   senderName: data.pickupLocation?.name.toString() ?? "",
                   senderNumber:
                       data.pickupLocation?.phoneNumber.toString() ?? "",
@@ -138,11 +147,17 @@ class BookingDetailScreen extends StatelessWidget {
                       children: [
                         SizedBox(height: sizer.h(18.64)),
                         ExpandableDeliveryCard(
-                          title: L10n.tr.dropoff,
+                          title: L10n.tr.dropOff,
+                          status: delivery.status.toString(),
+                          statusColor: ColorUtils.getTripLocationStatusColor(
+                            TripEnumUtils.getTripEnum(delivery.status),
+                          ),
                           address: delivery.location.toString(),
                           svgIconPath: AppSvg.dropOff,
-                          reviverName: delivery.name.toString(),
-                          reviverNumber: delivery.phoneNumber.toString(),
+                          isExpandable: true,
+                          initiallyExpanded: false,
+                          receiverName: delivery.name.toString(),
+                          receiverNumber: delivery.phoneNumber.toString(),
                           orderType: delivery.orderType.toString(),
                           approximateWeight:
                               delivery.approximateWeight.toString(),
@@ -161,15 +176,15 @@ class BookingDetailScreen extends StatelessWidget {
       }),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(21.5),
-          vertical: sizer.w(20),
+          horizontal: sizer.w(21.5), // 430 * 0.05
+          vertical: sizer.w(20), // 430 * 0.1
         ),
         child: SafeArea(
           child: Obx(() {
             final data = bookingDetailController.bookingDetailData.value;
             final statusEnum = ColorUtils.getStatusValue(data?.status);
             if (bookingDetailController.isLoading.value) {
-              return AppShimmerEffect.buildDefaultShimmer(
+              return AppShimerEffect.buildDefaultShimmer(
                 height: sizer.h(48),
                 width: sizer.w(387),
               );
@@ -177,7 +192,7 @@ class BookingDetailScreen extends StatelessWidget {
 
             if (statusEnum == BookingTripsStatus.completed ||
                 statusEnum == BookingTripsStatus.cancel) {
-              return const SizedBox.shrink();
+              return SizedBox.shrink();
             }
             return ReusableButton(
               onTap: () {

@@ -200,20 +200,20 @@ class CustumerCard extends StatelessWidget {
       return ListTile(
         contentPadding: EdgeInsets.zero,
         leading: ClipOval(
-          child: AppShimmerEffect.buildDefaultShimmer(
+          child: AppShimerEffect.buildDefaultShimmer(
             width: sizer.w(60.2),
             height: sizer.w(60.2),
             radius: sizer.w(30.1),
           ),
         ),
-        title: AppShimmerEffect.buildDefaultShimmer(
+        title: AppShimerEffect.buildDefaultShimmer(
           width: sizer.w(120),
           height: sizer.h(18),
           radius: sizer.w(6),
         ),
         subtitle: Padding(
           padding: EdgeInsets.only(top: sizer.h(4)),
-          child: AppShimmerEffect.buildDefaultShimmer(
+          child: AppShimerEffect.buildDefaultShimmer(
             width: sizer.w(100),
             height: sizer.h(14),
             radius: sizer.w(6),
@@ -330,7 +330,7 @@ class CustumerCard extends StatelessWidget {
                 },
                 child: Padding(
                   padding: EdgeInsets.only(right: sizer.w(12)),
-                  child: SvgPicture.asset(AppSvg.call),
+                  child: SvgPicture.asset(AppSvg.callButton),
                 ),
               ),
     );

@@ -194,15 +194,33 @@ class NetworkApiServices {
     }
 
     for (final entry in files.entries) {
-      if (entry.value != null) {
+      final value = entry.value;
+      if (value == null) continue;
+
+      // `files` can be either a single `File` or a list/iterable of `File`s.
+      if (value is File) {
+        final path = value.path;
         request.files.add(
           await http.MultipartFile.fromPath(
             entry.key,
-            entry.value.path,
-            filename: entry.value.path.split('/').last,
+            path,
+            filename: path.split('/').last,
             contentType: MediaType('image', 'jpeg'),
           ),
         );
+      } else if (value is Iterable) {
+        for (final item in value) {
+          if (item is! File) continue;
+          final path = item.path;
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              entry.key,
+              path,
+              filename: path.split('/').last,
+              contentType: MediaType('image', 'jpeg'),
+            ),
+          );
+        }
       }
     }
 

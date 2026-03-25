@@ -38,10 +38,13 @@ class AppSvg {
   static const String trackIcon = 'assets/svgs/track_icon.svg';
   static const String backIcon = 'assets/svgs/back_icon.svg';
   static const String chatFrame = 'assets/svgs/chat_frame.svg';
+  // Used in booking detail screen.
+  static const String chatIcon = chatFrame;
   static const String emailText = 'assets/svgs/email_text.svg';
   static const String paymentCard = 'assets/svgs/payment_card.svg';
   static const String cvcIcon = 'assets/svgs/cvc_icon.svg';
   static const String call = 'assets/svgs/call.svg';
+  static const String callButton = 'assets/svgs/call_button.svg';
   static const String backbutton = 'assets/svgs/back_button.svg';
   static const String arrowRight = 'assets/svgs/arrow-right.svg';
   static const String helpSupportIcon = 'assets/svgs/help_support_Icon.svg';
@@ -61,6 +64,8 @@ class AppSvg {
 
   static const String ratingStar = 'assets/svgs/star.svg';
   static const String alertNotify = 'assets/svgs/alert_notify.svg';
+  // Used in booking detail screen.
+  static const String alertIcon = alertNotify;
   static const String msgSeen = 'assets/svgs/msg_seen.svg';
   static const String searchIcon = 'assets/svgs/search_icon.svg';
   static const String sliderImage = 'assets/svgs/slider_image.svg';

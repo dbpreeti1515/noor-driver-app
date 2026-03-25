@@ -19,6 +19,8 @@ class RouteConstants {
   static const String enableLocation = 'enable_location_screen';
   static const String accountVerification = 'account_verification_screen';
   static const String chatDetail = 'chat_detail_screen';
+  // Kept for backward compatibility with older UI code.
+  static const String chatDetailScreen = chatDetail;
   static const String bookingDetailScreen = 'booking_detail_screen';
   static const String bookingMapDetail = 'booking_map_detail_screen';
   static const String changeLanguage = 'change_language_screen';

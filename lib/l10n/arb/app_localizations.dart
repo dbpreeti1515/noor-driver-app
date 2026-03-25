@@ -1264,6 +1264,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms and Condition not found'**
   String get termsAndConditionNotFound;
+
+  /// No description provided for @tripIdNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip ID not found'**
+  String get tripIdNotFound;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// No description provided for @pleaseUploadAtLeastOneImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload at least one image'**
+  String get pleaseUploadAtLeastOneImage;
+
+  /// No description provided for @pleaseEnterAValid4DigitOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 4 digit OTP'**
+  String get pleaseEnterAValid4DigitOtp;
+
+  /// No description provided for @tripOrDeliveryDetailsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip or delivery details missing'**
+  String get tripOrDeliveryDetailsMissing;
+
+  /// No description provided for @pleaseEnterValidOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid OTP'**
+  String get pleaseEnterValidOtp;
+
+  /// No description provided for @tripDetailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip details not found'**
+  String get tripDetailNotFound;
+
+  /// No description provided for @pickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-Up'**
+  String get pickUp;
+
+  /// No description provided for @dropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-Off'**
+  String get dropOff;
+
+  /// No description provided for @arrivedAtPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at Pickup Location'**
+  String get arrivedAtPickup;
+
+  /// No description provided for @arrivedAtDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at Delivery Location'**
+  String get arrivedAtDrop;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @attachDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach Documents'**
+  String get attachDocs;
+
+  /// No description provided for @senderOtpNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the 4 digit OTP sent to the sender’s mobile number'**
+  String get senderOtpNotice;
+
+  /// No description provided for @receiverOtpNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 4 digit OTP sent to receiver’s number'**
+  String get receiverOtpNotice;
+
+  /// No description provided for @selectAddressDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an address from below to start delivering on that address.'**
+  String get selectAddressDesc;
+
+  /// No description provided for @tripCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Completed Successfully!'**
+  String get tripCompleted;
+
+  /// No description provided for @returnToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to Home'**
+  String get returnToHome;
+
+  /// No description provided for @senderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender Name'**
+  String get senderName;
+
+  /// No description provided for @pickupDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Date'**
+  String get pickupDate;
+
+  /// No description provided for @pickupTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup Time'**
+  String get pickupTime;
+
+  /// No description provided for @receiverNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver Number'**
+  String get receiverNumber;
+
+  /// No description provided for @orderType.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Type'**
+  String get orderType;
+
+  /// No description provided for @approximateWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate Weight'**
+  String get approximateWeight;
+
+  /// No description provided for @lengthWidthHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Length x Width x Height'**
+  String get lengthWidthHeight;
+
+  /// No description provided for @deliveryProductDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Product Description'**
+  String get deliveryProductDescription;
+
+  /// No description provided for @didntReceiveOtpResendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive OTP? Resend OTP'**
+  String get didntReceiveOtpResendOtp;
+
+  /// No description provided for @passwordChangedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully!'**
+  String get passwordChangedSuccessfully;
+
+  /// No description provided for @saveAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Addresses'**
+  String get saveAddresses;
 }
 
 class _AppLocalizationsDelegate

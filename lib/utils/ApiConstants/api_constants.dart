@@ -6,7 +6,7 @@ class ApiConstants {
 
 class _BaseUrls {
   const _BaseUrls();
-  // final String url = "https://seer-api-abdallah-noor.onrender.com/api/v1/";  //old
+
   final String url = "https://seerbackend-syub5.ondigitalocean.app/api/v1/";
 }
 
@@ -40,11 +40,6 @@ class ApiEndPoints {
   final String arrivedDelivery = "driver/bookings/tripId/arrived-delivery";
   final String verifyDeliveryOtp = "driver/bookings/tripId/verify-delivery-otp";
   final String resendTripOtp = "driver/bookings/tripId/resend-otp";
-
-  // Mock apis (keeping for backward compatibility or future use)
-  final String scheduledTripsEndpoint = "scheduled/trips";
-  final String completedTripsEndpoint = "scheduled/trips_completed";
-  final String cancelledTripsEndpoint = "scheduled/trips_cancelled";
 
   // Chat APIs
   final String chatListEndpoint = "users/chats";

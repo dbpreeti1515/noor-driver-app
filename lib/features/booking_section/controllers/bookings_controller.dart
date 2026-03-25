@@ -17,7 +17,7 @@ class BookingsController extends GetxController {
   final RxList<BookingData> scheduledTrips = <BookingData>[].obs;
   final RxList<BookingData> completedTrips = <BookingData>[].obs;
 
-  ///--------------------Pagination & Refresh--------------------
+  ///--------------------Scheduled Pagination & Refresh--------------------
   int _scheduledPage = 1;
   int _completedPage = 1;
 
@@ -32,9 +32,10 @@ class BookingsController extends GetxController {
       scheduledTrips.clear();
       isLoading.value = true;
     } else {
-      if (!_hasNextScheduled || isMoreLoading.value) return;
-      _scheduledPage++;
-      isMoreLoading.value = true;
+      if (!_hasNextScheduled || isMoreLoading.value) {
+        _scheduledPage++;
+        isMoreLoading.value = true;
+      }
     }
 
     try {
@@ -59,9 +60,10 @@ class BookingsController extends GetxController {
       completedTrips.clear();
       isLoading.value = true;
     } else {
-      if (!_hasNextCompleted || isMoreLoading.value) return;
-      _completedPage++;
-      isMoreLoading.value = true;
+      if (!_hasNextCompleted || isMoreLoading.value) {
+        _completedPage++;
+        isMoreLoading.value = true;
+      }
     }
     try {
       _hasNextCompleted = await _fetchBookingList(
@@ -94,7 +96,6 @@ class BookingsController extends GetxController {
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: false,
         successSnackbarHide: true,
-        context: Get.context!,
         response: response,
         onSuccess: (message, res) {
           final data = res.data;

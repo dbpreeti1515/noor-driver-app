@@ -63,15 +63,15 @@ class NetworkApiServices {
   }) async {
     final connectivityResult = await Connectivity().checkConnectivity();
 
-    final baseUrl = Uri.parse(
-    ApiConstants.baseUrls.url + endpoints,
-  ).replace(
-    queryParameters: {
-      'lng': Get.locale?.languageCode ?? 'en',
-    },
-  );
-      
-  
+    final baseUrl = Uri.parse(ApiConstants.baseUrls.url + endpoints);
+
+    // Merge `lng` with any incoming query params (e.g. `page`, `limit`).
+    // This matches the Single-driver app behavior and avoids dropping `lng`.
+    final activeQueryParams = queryParams != null
+        ? Map<String, dynamic>.from(queryParams)
+        : <String, dynamic>{};
+    activeQueryParams['lng'] = Get.locale?.languageCode ?? 'en';
+
 
     if (connectivityResult == ConnectivityResult.none) {
       if (onQueueRequest != null) {
@@ -80,7 +80,7 @@ class NetworkApiServices {
           url:  baseUrl,
           method: method,
           body: body,
-          queryParams: queryParams,
+          queryParams: activeQueryParams,
           files: files,
           id: id,
           includeHeaders: includeHeaders,
@@ -101,7 +101,7 @@ class NetworkApiServices {
       }
     }
 
-    final Uri finalUrl = _buildUrl(baseUrl, id, queryParams);
+    final Uri finalUrl = _buildUrl(baseUrl, id, activeQueryParams);
 
     try {
       if (files != null && files.isNotEmpty) {
@@ -138,7 +138,14 @@ class NetworkApiServices {
       url = url.replace(path: '${url.path}/$id');
     }
     if (queryParams != null && queryParams.isNotEmpty) {
-      url = url.replace(queryParameters: queryParams);
+      // Uri.queryParameters expects string values. Convert ints/bools to strings.
+      final stringParams = queryParams.map((key, value) {
+        if (value is Iterable) {
+          return MapEntry(key, value.map((v) => v.toString()).toList());
+        }
+        return MapEntry(key, value?.toString());
+      });
+      url = url.replace(queryParameters: stringParams);
     }
     return url;
   }

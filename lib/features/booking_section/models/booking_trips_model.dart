@@ -203,7 +203,7 @@ class PickupLocation {
     location: json["location"],
     name: json["name"],
     phoneNumber: json["phoneNumber"],
-    date: json["date"] == null ? null : DateTime.parse(json["date"]),
+    date: json["date"] == null ? null : DateTime.tryParse(json["date"]),
     time: json["time"],
   );
 
@@ -215,3 +215,4 @@ class PickupLocation {
     "time": time,
   };
 }
+

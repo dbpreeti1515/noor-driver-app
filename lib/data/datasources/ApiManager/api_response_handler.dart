@@ -49,7 +49,10 @@ class ApiResponseHandler {
                 status == Status.error
                     ? SnackbarType.error
                     : SnackbarType.warning,
-            title: status == Status.error ? L10n.tr.serverError : L10n.tr.attention,
+            title:
+                status == Status.error
+                    ? L10n.tr.serverError
+                    : L10n.tr.attention,
             context: context,
             message: message,
           );

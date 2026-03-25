@@ -14,6 +14,7 @@ import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_json.dart';
 import '../../../../utils/constants/app_sizer.dart';
 import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/constants/app_images.dart';
 import '../../../../utils/utils.dart';
 
 class BookingTripWidget extends StatefulWidget {
@@ -145,7 +146,10 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                         tagText: booking.status,
                         tripId: booking.tripuuid ?? "",
                         tagColor: ColorUtils.getStatusValue(booking.status),
-                        imageUrl: booking.customerProfilePicture,
+                        imageUrl: (booking.customerProfilePicture?.isNotEmpty ??
+                                false)
+                            ? booking.customerProfilePicture
+                            : AppImages.profileDummy,
                         name: booking.customerName ?? "",
                         number: booking.customerPhoneNumber ?? "",
                         address: booking.pickupLocation?.location ?? "",

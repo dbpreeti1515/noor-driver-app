@@ -10,7 +10,7 @@ import '../../features/booking_section/models/booking_trips_model.dart';
 class BookingsRepository {
   final NetworkApiServices _apiService = NetworkApiServices();
 
-  ///--------------------Get Bookings--------------------
+  ///--------------------3 in in--------------------
   Future<ApiResponse<List<BookingData>>> getBookings({
     required BookingTripsStatus status,
     required int page,
@@ -22,8 +22,8 @@ class BookingsRepository {
       includeHeaders: true,
       queryParams: {
         ApiParams.key.status: status.name,
-        ApiParams.key.page: page.toString(),
-        ApiParams.key.limit: limit.toString(),
+        ApiParams.key.page: page,
+        ApiParams.key.limit: limit,
       },
     );
     log(response.toString());
@@ -36,7 +36,7 @@ class BookingsRepository {
     );
   }
 
-  ///--------------------Get Booking Detail--------------------
+  ///--------------------3 in in--------------------
   Future<ApiResponse> getBookingDetail(String id) async {
     final response = await _apiService.sendHttpRequest(
       endpoints:

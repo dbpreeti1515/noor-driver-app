@@ -14,7 +14,6 @@ import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
 import 'package:seer_app_driver_side/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/change_language_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/change_password_screen.dart';
-import 'package:seer_app_driver_side/features/profile/views/screens/feedback_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/help_support_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/my_profile_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/notification_screen.dart';
@@ -211,13 +210,6 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, HelpSupportScreen()),
-      ),
-      GoRoute(
-        name: RouteConstants.feedback,
-        path: AppRoutes.feedback,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, FeedbackScreen()),
       ),
       GoRoute(
         name: RouteConstants.bookingDetailScreen,

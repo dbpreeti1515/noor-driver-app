@@ -88,4 +88,11 @@ class Validator {
     }
     return null;
   }
+
+  static String? helpSupport(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.validationfieldempty;
+    }
+    return null;
+  }
 }

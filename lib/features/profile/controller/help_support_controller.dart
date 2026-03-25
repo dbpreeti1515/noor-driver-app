@@ -2,51 +2,40 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app_driver_side/features/profile/repository/profile_repository.dart';
-import 'package:seer_app_driver_side/utils/components/snackbar/app_snackbar.dart';
+import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
+import 'package:seer_app_driver_side/utils/components/loaders/full_screen_loader.dart';
 
 class HelpSupportController extends GetxController {
-  final ProfileRepository _profileRepository = ProfileRepository();
-  final TextEditingController messageController = TextEditingController();
-  final RxBool isLoading = false.obs;
+  // ------------------- TextEditingController -------------------
+  TextEditingController messageController = TextEditingController();
 
+  // ------------------- Repo ------------------------
+  final repo = ProfileRepository();
+
+  // ------------------- Help Support ------------------------
   Future<void> submitHelpSupport(BuildContext context) async {
-    if (messageController.text.trim().isEmpty) {
-      showErrorSnackbar(context, "Please enter your query");
-      return;
-    }
-
-    isLoading.value = true;
-
     try {
-      final data = {"message": messageController.text.trim()};
-
-      final response = await _profileRepository.helpSupport(data);
-
-      if (response.status == Status.success) {
-        if (context.mounted) {
-          showSuccessSnackbar(
-            context,
-            "Query submitted successfully. We will contact you soon.",
-          );
-          messageController.clear();
-          Navigator.pop(context);
-        }
-      } else {
-        if (context.mounted) {
-          ApiResponseHandler.handleResponse(
-            context: context,
-            response: response,
-          );
-        }
+      FullScreenLoader.show();
+      final data = {ApiParams.key.message: messageController.text};
+      final response = await repo.helpSupport(data);
+      if (context.mounted) {
+        ApiResponseHandler.handleResponse(
+          response: response,
+          context: context,
+          onSuccess: (message, _) {
+            context.pop();
+            messageController.clear();
+          },
+        );
       }
-    } catch (e) {
-      log("Help & Support Error: $e");
-      showErrorSnackbar(context, "Something went wrong. Please try again.");
+    } catch (e, st) {
+      log("*****************${e.toString()}");
+      log("*****************${st.toString()}");
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
     }
   }
 }

@@ -64,7 +64,7 @@ class ChatListScreen extends StatelessWidget {
               final chat = controller.chats[index];
               return ChatTile(
                 onTap: () {
-                  context.pushNamed(RouteConstants.chatDetail, extra: chat.id);
+                  context.pushNamed(RouteConstants.chatDetail, extra: chat);
                 },
                 name: chat.name ?? '',
                 message: chat.lastMessage ?? '',

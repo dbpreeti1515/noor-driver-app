@@ -639,4 +639,98 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get termsAndConditionNotFound => 'شرائط و ضوابط نہیں ملے';
+
+  @override
+  String get tripIdNotFound => 'ٹرپ آئی ڈی نہیں ملا';
+
+  @override
+  String get success => 'کامیابی';
+
+  @override
+  String get pleaseUploadAtLeastOneImage =>
+      'براہ کرم کم از کم ایک تصویر اپ لوڈ کریں';
+
+  @override
+  String get pleaseEnterAValid4DigitOtp =>
+      'براہ کرم درست 4 ہندسوں والا OTP درج کریں';
+
+  @override
+  String get tripOrDeliveryDetailsMissing =>
+      'ٹرپ یا ڈیلیوری کی تفصیلات غائب ہیں';
+
+  @override
+  String get pleaseEnterValidOtp => 'براہ کرم درست OTP درج کریں';
+
+  @override
+  String get tripDetailNotFound => 'ٹرپ کی تفصیلات نہیں ملیں';
+
+  @override
+  String get pickUp => 'پک اپ';
+
+  @override
+  String get dropOff => 'ڈراپ آف';
+
+  @override
+  String get arrivedAtPickup => 'پک اپ لوکیشن پر پہنچ گئے';
+
+  @override
+  String get arrivedAtDrop => 'ڈیلیوری لوکیشن پر پہنچ گئے';
+
+  @override
+  String get customer => 'کسٹمر';
+
+  @override
+  String get attachDocs => 'دستاویزات اٹیچ کریں';
+
+  @override
+  String get senderOtpNotice =>
+      'براہ کرم بھیجنے والے کے موبائل نمبر پر بھیجا گیا 4 ہندسوں کا OTP درج کریں';
+
+  @override
+  String get receiverOtpNotice =>
+      'وصول کنندہ کے نمبر پر بھیجا گیا 4 ہندسوں کا OTP درج کریں';
+
+  @override
+  String get selectAddressDesc =>
+      'اس پتے پر ڈیلیوری شروع کرنے کے لیے نیچے سے ایک پتہ منتخب کریں۔';
+
+  @override
+  String get tripCompleted => 'ٹرپ کامیابی سے مکمل ہو گیا!';
+
+  @override
+  String get returnToHome => 'واپس ہوم پر';
+
+  @override
+  String get senderName => 'بھیجنے والے کا نام';
+
+  @override
+  String get pickupDate => 'پک اپ کی تاریخ';
+
+  @override
+  String get pickupTime => 'پک اپ کا وقت';
+
+  @override
+  String get receiverNumber => 'وصول کنندہ کا نمبر';
+
+  @override
+  String get orderType => 'آرڈر کی قسم';
+
+  @override
+  String get approximateWeight => 'تقریبی وزن';
+
+  @override
+  String get lengthWidthHeight => 'لمبائی x چوڑائی x اونچائی';
+
+  @override
+  String get deliveryProductDescription => 'ڈیلیوری پروڈکٹ کی تفصیل';
+
+  @override
+  String get didntReceiveOtpResendOtp =>
+      'کیا آپ کو OTP موصول نہیں ہوا؟ دوبارہ بھیجیں';
+
+  @override
+  String get passwordChangedSuccessfully => 'پاس ورڈ کامیابی سے تبدیل ہو گیا!';
+
+  @override
+  String get saveAddresses => 'پتے محفوظ کریں';
 }

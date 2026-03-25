@@ -91,7 +91,7 @@ class MyProfileScreen extends StatelessWidget {
                     bottom: sizer.h(3),
                     child: GestureDetector(
                       onTap: () {
-                        AppBottomSheet.showImageSourceBottomSheet(
+                        AppBottomsheet.showImageSourceBottomSheet(
                           context,
                           cameraTap: () {
                             controller.pickImages(ImageSource.camera, context);

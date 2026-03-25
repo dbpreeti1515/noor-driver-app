@@ -627,4 +627,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsAndConditionNotFound => 'لم يتم العثور على الشروط والأحكام';
+
+  @override
+  String get tripIdNotFound => 'لم يتم العثور على رقم الرحلة';
+
+  @override
+  String get success => 'تم بنجاح';
+
+  @override
+  String get pleaseUploadAtLeastOneImage => 'يرجى رفع صورة واحدة على الأقل';
+
+  @override
+  String get pleaseEnterAValid4DigitOtp =>
+      'يرجى إدخال رمز OTP صالح مكون من 4 أرقام';
+
+  @override
+  String get tripOrDeliveryDetailsMissing => 'بيانات الرحلة أو التسليم مفقودة';
+
+  @override
+  String get pleaseEnterValidOtp => 'يرجى إدخال رمز OTP صالح';
+
+  @override
+  String get tripDetailNotFound => 'لم يتم العثور على تفاصيل الرحلة';
+
+  @override
+  String get pickUp => 'الاستلام';
+
+  @override
+  String get dropOff => 'التوصيل';
+
+  @override
+  String get arrivedAtPickup => 'وصلت إلى موقع الاستلام';
+
+  @override
+  String get arrivedAtDrop => 'وصلت إلى موقع التسليم';
+
+  @override
+  String get customer => 'العميل';
+
+  @override
+  String get attachDocs => 'إرفاق المستندات';
+
+  @override
+  String get senderOtpNotice =>
+      'يرجى إدخال رمز التحقق المكون من 4 أرقام المرسل إلى رقم هاتف المرسل';
+
+  @override
+  String get receiverOtpNotice =>
+      'أدخل رمز التحقق المكون من 4 أرقام المرسل إلى رقم المستلم';
+
+  @override
+  String get selectAddressDesc =>
+      'حدد عنوانًا من أدناه لبدء التسليم إلى هذا العنوان.';
+
+  @override
+  String get tripCompleted => 'تمت الرحلة بنجاح!';
+
+  @override
+  String get returnToHome => 'العودة إلى الصفحة الرئيسية';
+
+  @override
+  String get senderName => 'اسم المرسل';
+
+  @override
+  String get pickupDate => 'تاريخ الاستلام';
+
+  @override
+  String get pickupTime => 'وقت الاستلام';
+
+  @override
+  String get receiverNumber => 'رقم المستلم';
+
+  @override
+  String get orderType => 'نوع الطلب';
+
+  @override
+  String get approximateWeight => 'الوزن التقريبي';
+
+  @override
+  String get lengthWidthHeight => 'الطول x العرض x الارتفاع';
+
+  @override
+  String get deliveryProductDescription => 'وصف منتج التسليم';
+
+  @override
+  String get didntReceiveOtpResendOtp => 'لم تستلم رمز OTP؟ أعد الإرسال';
+
+  @override
+  String get passwordChangedSuccessfully => 'تم تغيير كلمة المرور بنجاح!';
+
+  @override
+  String get saveAddresses => 'حفظ العناوين';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
@@ -8,17 +9,19 @@ class ExpandableDeliveryCard extends StatefulWidget {
   final String title;
   final String address;
   final String svgIconPath;
-
   final bool isSelected;
+  final bool isExpandable;
+  final bool initiallyExpanded;
 
   // Drop Off Fields
-  final String? reviverName;
-  final String? reviverNumber;
+  final String? receiverName;
+  final String? receiverNumber;
   final String? orderType;
   final String? approximateWeight;
   final String? dimensions;
   final String? description;
-
+  final String? status;
+  final Color? statusColor;
   // Pick Up Fields
   final String? senderName;
   final String? senderNumber;
@@ -31,8 +34,10 @@ class ExpandableDeliveryCard extends StatefulWidget {
     required this.address,
     required this.svgIconPath,
     this.isSelected = false,
-    this.reviverName,
-    this.reviverNumber,
+    this.isExpandable = true,
+    this.initiallyExpanded = false,
+    this.receiverName,
+    this.receiverNumber,
     this.orderType,
     this.approximateWeight,
     this.dimensions,
@@ -41,6 +46,8 @@ class ExpandableDeliveryCard extends StatefulWidget {
     this.senderNumber,
     this.pickupDate,
     this.pickupTime,
+    this.status,
+    this.statusColor,
   });
 
   @override
@@ -49,7 +56,13 @@ class ExpandableDeliveryCard extends StatefulWidget {
 
 class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
     with SingleTickerProviderStateMixin {
-  bool _isExpanded = false;
+  late bool _isExpanded;
+
+  @override
+  void initState() {
+    super.initState();
+    _isExpanded = widget.initiallyExpanded;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,13 +84,16 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           // Header
           GestureDetector(
-            onTap: () {
-              setState(() {
-                _isExpanded = !_isExpanded;
-              });
+            onTap:  () {
+              if (widget.isExpandable) {
+                setState(() {
+                  _isExpanded = !_isExpanded;
+                });
+              }
             },
             behavior: HitTestBehavior.opaque,
             child: Row(
@@ -98,12 +114,28 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                             fontWeight: FontWeight.w700,
                             color: AppColor.shelterBlack,
                           ),
-                          Icon(
-                            _isExpanded
-                                ? Icons.keyboard_arrow_up
-                                : Icons.keyboard_arrow_down,
-                            size: sizer.w(25),
-                            color: AppColor.shelterBlack,
+                          Row(
+                            children: [
+                              widget.status != null
+                                  ? MyMontserratText(
+                                    text: widget.status ?? '',
+                                    fontSize: sizer.w(16),
+                                    fontWeight: FontWeight.w500,
+                                    color:
+                                        widget.statusColor ??
+                                        AppColor.containerColor,
+                                  )
+                                  : SizedBox.shrink(),
+                              SizedBox(width: sizer.w(10)),
+                              if (widget.isExpandable)
+                                Icon(
+                                  _isExpanded
+                                      ? Icons.keyboard_arrow_up
+                                      : Icons.keyboard_arrow_down,
+                                  size: sizer.w(25),
+                                  color: AppColor.shelterBlack,
+                                ),
+                            ],
                           ),
                         ],
                       ),
@@ -129,50 +161,57 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: sizer.h(19)),
-                if (widget.senderName != null) ...[
+                if (widget.title.toLowerCase().contains("pick") ||
+                    widget.senderName != null) ...[
                   // Pick Up Layout
+                  if (widget.senderName != null ||
+                      widget.senderNumber != null) ...[
+                    _buildGridRow(
+                      sizer,
+                      label1: L10n.tr.senderName,
+                      value1: widget.senderName ?? '',
+                      label2: L10n.tr.phoneNumber,
+                      value2: widget.senderNumber ?? '',
+                    ),
+                    SizedBox(height: sizer.h(19)),
+                  ],
                   _buildGridRow(
                     sizer,
-                    label1: "Sender Name",
-                    value1: widget.senderName ?? '',
-                    label2: "Phone Number",
-                    value2: widget.senderNumber ?? '',
-                  ),
-                  SizedBox(height: sizer.h(19)),
-                  _buildGridRow(
-                    sizer,
-                    label1: "Pick-Up Date",
+                    label1: L10n.tr.pickupDate,
                     value1: widget.pickupDate ?? '',
-                    label2: "Pick-Up Time",
+                    label2: L10n.tr.pickupTime,
                     value2: widget.pickupTime ?? '',
                   ),
                 ] else ...[
                   // Drop Off Layout
+                  if (widget.receiverName != null ||
+                      widget.receiverNumber != null) ...[
+                    _buildGridRow(
+                      sizer,
+                      label1: L10n.tr.receiverName,
+                      value1: widget.receiverName ?? '',
+                      label2: L10n.tr.receiverNumber,
+                      value2: widget.receiverNumber ?? '',
+                    ),
+                    SizedBox(height: sizer.h(19)),
+                  ],
                   _buildGridRow(
                     sizer,
-                    label1: "Reviver Name",
-                    value1: widget.reviverName ?? '',
-                    label2: "Reviver Number",
-                    value2: widget.reviverNumber ?? '',
-                  ),
-                  SizedBox(height: sizer.h(19)),
-                  _buildGridRow(
-                    sizer,
-                    label1: "Order Type",
+                    label1: L10n.tr.orderType,
                     value1: widget.orderType ?? '',
-                    label2: "Approximate Weight",
+                    label2: L10n.tr.approximateWeight,
                     value2: widget.approximateWeight ?? '',
                   ),
                   SizedBox(height: sizer.h(19)),
                   _buildDataBlock(
                     sizer,
-                    "Length X Width X Height",
+                    L10n.tr.lengthWidthHeight,
                     widget.dimensions ?? '',
                   ),
                   SizedBox(height: sizer.h(19)),
                   _buildDataBlock(
                     sizer,
-                    "Delivery Product Description",
+                    L10n.tr.deliveryProductDescription,
                     widget.description ?? '',
                   ),
                 ],

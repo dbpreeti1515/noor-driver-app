@@ -48,7 +48,7 @@ class LoginController extends GetxController {
             '+${phoneNumber.value.countryCode}${phoneNumber.value.nsn}',
         ApiParams.key.password: passwordController.text.trim(),
         ApiParams.key.deviceToken: token,
-        ApiParams.key.role: UserType.company.name,
+        ApiParams.key.role: UserType.driver.name,
       };
       log("data is -----------------login----------------$data");
       bool loginSuccess = false;

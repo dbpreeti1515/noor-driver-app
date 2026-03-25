@@ -634,4 +634,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsAndConditionNotFound => 'Terms and Condition not found';
+
+  @override
+  String get tripIdNotFound => 'Trip ID not found';
+
+  @override
+  String get success => 'Success';
+
+  @override
+  String get pleaseUploadAtLeastOneImage => 'Please upload at least one image';
+
+  @override
+  String get pleaseEnterAValid4DigitOtp => 'Please enter a valid 4 digit OTP';
+
+  @override
+  String get tripOrDeliveryDetailsMissing => 'Trip or delivery details missing';
+
+  @override
+  String get pleaseEnterValidOtp => 'Please enter a valid OTP';
+
+  @override
+  String get tripDetailNotFound => 'Trip details not found';
+
+  @override
+  String get pickUp => 'Pick-Up';
+
+  @override
+  String get dropOff => 'Drop-Off';
+
+  @override
+  String get arrivedAtPickup => 'Arrived at Pickup Location';
+
+  @override
+  String get arrivedAtDrop => 'Arrived at Delivery Location';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get attachDocs => 'Attach Documents';
+
+  @override
+  String get senderOtpNotice =>
+      'Please enter the 4 digit OTP sent to the sender’s mobile number';
+
+  @override
+  String get receiverOtpNotice => 'Enter 4 digit OTP sent to receiver’s number';
+
+  @override
+  String get selectAddressDesc =>
+      'Select an address from below to start delivering on that address.';
+
+  @override
+  String get tripCompleted => 'Trip Completed Successfully!';
+
+  @override
+  String get returnToHome => 'Return to Home';
+
+  @override
+  String get senderName => 'Sender Name';
+
+  @override
+  String get pickupDate => 'Pickup Date';
+
+  @override
+  String get pickupTime => 'Pickup Time';
+
+  @override
+  String get receiverNumber => 'Receiver Number';
+
+  @override
+  String get orderType => 'Order Type';
+
+  @override
+  String get approximateWeight => 'Approximate Weight';
+
+  @override
+  String get lengthWidthHeight => 'Length x Width x Height';
+
+  @override
+  String get deliveryProductDescription => 'Delivery Product Description';
+
+  @override
+  String get didntReceiveOtpResendOtp => 'Didn\'t receive OTP? Resend OTP';
+
+  @override
+  String get passwordChangedSuccessfully => 'Password changed successfully!';
+
+  @override
+  String get saveAddresses => 'Save Addresses';
 }

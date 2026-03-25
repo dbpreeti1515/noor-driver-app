@@ -1,84 +1,273 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-enum BookingStage {
-  arrivedAtPickup,
-  pickupDocsAttached,
-  verifyPickUpOtp,
-  selectDropDetail,
-  arrivedAtDrop,
-  dropDocsAttached,
-  verifyDropOtp,
-  tripCompleted,
-}
+import 'package:image_picker/image_picker.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
+import 'package:seer_app_driver_side/data/datasources/ApiManager/network_api_service.dart';
+import 'package:seer_app_driver_side/data/repositories/bookings_repository.dart';
+import 'package:seer_app_driver_side/data/snackbar/app_snackbar.dart';
+import 'package:seer_app_driver_side/features/booking_section/controllers/booking_detail_controller.dart';
+import 'package:seer_app_driver_side/features/booking_section/models/booking_detail_model.dart';
+import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
+import 'package:seer_app_driver_side/utils/constants/enum.dart';
+import 'package:seer_app_driver_side/utils/utils.dart';
 
 class DropPoint {
   final String address;
   final String name;
-  final String date;
-  final String phone;
-  final String time;
   final String orderType;
-  final String approximateWeight;
-  final String dimensions;
+  final String phone;
+  final String appxWeight;
+  final String lwh;
   final String description;
+  final int originalIndex;
 
   DropPoint({
     required this.address,
     required this.name,
-    required this.date,
+    required this.orderType,
     required this.phone,
-    required this.time,
-    this.orderType = "Liquid Product",
-    this.approximateWeight = "40 Kg",
-    this.dimensions = "30 X 20 X 10 cm",
-    this.description =
-        "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
+    required this.appxWeight,
+    required this.lwh,
+    required this.description,
+    required this.originalIndex,
   });
 }
 
 class BookingBottomSheetController extends GetxController {
+  final BookingsRepository _bookingsRepo = BookingsRepository();
+
   Rx<BookingStage> stage = BookingStage.arrivedAtPickup.obs;
+  Rx<BookingDetailData?> bookingDetail = Rx<BookingDetailData?>(null);
+  RxBool isLoading = false.obs;
 
   RxBool hasError = false.obs;
-  TextEditingController otpController = TextEditingController();
+  late TextEditingController otpController;
+
+  // Safe reset: always dispose old controller before creating a new one.
+  void _resetOtpController() {
+    try {
+      otpController.dispose();
+    } catch (_) {}
+    otpController = TextEditingController();
+  }
 
   // Document/image lists
   final pickUpImages = <File>[].obs;
   final dropOffImages = <File>[].obs;
 
   // Drop address tracking
-  final RxList<DropPoint> remainingDropPoints =
-      <DropPoint>[
-        DropPoint(
-          address: "4517 Washington Ave. Manchester, Kentucky 39495",
-          name: "Archit Barman",
-          date: "26/08/2025",
-          phone: "987 987 9876",
-          time: "12:30pm",
-          orderType: "Liquid Product",
-          approximateWeight: "40 Kg",
-          dimensions: "30 X 20 X 10 cm",
-          description:
-              "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
-        ),
-        DropPoint(
-          address: "8734 Preston Rd. Inglewood, Maine 98380",
-          name: "Shivam Das",
-          date: "26/08/2025",
-          phone: "878 787 7878",
-          time: "3:00pm",
-          orderType: "Electronics",
-          approximateWeight: "5 Kg",
-          dimensions: "10 X 10 X 5 cm",
-          description: "Latest model smartphone with high resolution camera.",
-        ),
-      ].obs;
+  final RxList<DropPoint> remainingDropPoints = <DropPoint>[].obs;
 
   RxInt selectedDropIndex = (-1).obs;
   RxBool isDropSelected = false.obs;
   DropPoint? currentDropPoint;
+
+  @override
+  void onInit() {
+    otpController = TextEditingController();
+    super.onInit();
+    try {
+      final bookingsController = Get.find<BookingDetailController>();
+      ever(bookingsController.bookingDetailData, (BookingDetailData? data) {
+        if (data != null) {
+          setBookingDetail(data);
+        }
+      });
+      if (bookingsController.bookingDetailData.value != null) {
+        setBookingDetail(bookingsController.bookingDetailData.value!);
+      }
+    } catch (e) {
+      debugPrint("BookingBottomSheetController: BookingsController not found");
+    }
+  }
+
+  @override
+  void onClose() {
+    try {
+      otpController.dispose();
+    } catch (_) {}
+    super.onClose();
+  }
+
+  Future<void> refreshBookingDetail() async {
+    final tripId = bookingDetail.value?.id;
+    if (tripId == null) return;
+    try {
+      final response = await _bookingsRepo.getBookingDetail(tripId);
+      if (response.status == Status.success) {
+        final data = BookingDetailData.fromJson(response.data);
+        try {
+          Get.find<BookingDetailController>().bookingDetailData.value = data;
+        } catch (_) {
+          setBookingDetail(data);
+        }
+      }
+    } catch (e) {
+      debugPrint("Error refreshing booking detail: $e");
+    }
+  }
+
+  // pick images methods
+
+  Future<void> pickImage(List<File> targetList, ImageSource source) async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: source);
+    if (pickedFile != null) targetList.add(File(pickedFile.path));
+  }
+
+  void removeImage(List<File> targetList, int index) =>
+      targetList.removeAt(index);
+
+  /// Sets the booking detail and populates drop points
+  void setBookingDetail(BookingDetailData data) {
+    bookingDetail.value = data;
+
+    // Remember current selection to restore it
+    int? previouslySelectedOriginal = currentDropPoint?.originalIndex;
+
+    remainingDropPoints.clear();
+    if (data.deliveryLocation != null) {
+      for (int i = 0; i < data.deliveryLocation!.length; i++) {
+        var loc = data.deliveryLocation![i];
+        TripEnums dropStatus = TripEnumUtils.getTripEnum(
+          loc.status?.toLowerCase(),
+        );
+        if (dropStatus != TripEnums.completed) {
+          remainingDropPoints.add(
+            DropPoint(
+              address: loc.location ?? '',
+              name: loc.name ?? '',
+              orderType: loc.orderType ?? '',
+              phone: loc.phoneNumber ?? '',
+              appxWeight: "${loc.approximateWeight ?? 0} Kg",
+              lwh:
+                  "${loc.dimensions?.length ?? 0} x ${loc.dimensions?.width ?? 0} x ${loc.dimensions?.height ?? 0}",
+              description: loc.productDescription ?? '',
+              originalIndex: i,
+            ),
+          );
+        }
+      }
+    }
+
+    // Restore selection safely if it still exists
+    if (previouslySelectedOriginal != null) {
+      int restoredIdx = remainingDropPoints.indexWhere(
+        (dp) => dp.originalIndex == previouslySelectedOriginal,
+      );
+      if (restoredIdx != -1) {
+        selectedDropIndex.value = restoredIdx;
+        currentDropPoint = remainingDropPoints[restoredIdx];
+      } else {
+        selectedDropIndex.value = -1;
+        currentDropPoint = null;
+        isDropSelected.value = false;
+      }
+    }
+
+    _determineInitialStage(data);
+  }
+
+  void _determineInitialStage(BookingDetailData data) {
+    String? pickupStatusStr = data.pickupLocation?.status?.toLowerCase();
+    TripEnums pickupStatus = TripEnumUtils.getTripEnum(pickupStatusStr);
+
+    if (pickupStatus == TripEnums.pending) {
+      stage.value = BookingStage.arrivedAtPickup;
+      return;
+    } else if (pickupStatus == TripEnums.arrived) {
+      final proofPhotos = data.pickupLocation?.proofPhotos ?? [];
+      if (proofPhotos.isEmpty) {
+        // Documents not yet uploaded — show upload screen
+        if (stage.value != BookingStage.verifyPickUpOtp) {
+          stage.value = BookingStage.pickupDocsAttached;
+        }
+      } else {
+        // Documents already uploaded — go straight to OTP
+        stage.value = BookingStage.verifyPickUpOtp;
+      }
+      return;
+    }
+
+    if (pickupStatus == TripEnums.completed) {
+      if (data.deliveryLocation == null || data.deliveryLocation!.isEmpty) {
+        stage.value = BookingStage.tripCompleted;
+        return;
+      }
+
+      int arrivedIdx = data.deliveryLocation!.indexWhere(
+        (loc) =>
+            TripEnumUtils.getTripEnum(loc.status?.toLowerCase()) ==
+            TripEnums.arrived,
+      );
+
+      if (arrivedIdx != -1) {
+        int dropPointIndex = remainingDropPoints.indexWhere(
+          (dp) => dp.originalIndex == arrivedIdx,
+        );
+        if (dropPointIndex != -1) {
+          selectDrop(dropPointIndex);
+        }
+
+        final proofPhotos = data.deliveryLocation![arrivedIdx].proofPhotos;
+        if (proofPhotos.isEmpty) {
+          // Documents not yet uploaded — show upload screen
+          if (stage.value != BookingStage.verifyDropOtp) {
+            stage.value = BookingStage.dropDocsAttached;
+          }
+        } else {
+          // Documents already uploaded — go straight to OTP
+          stage.value = BookingStage.verifyDropOtp;
+        }
+        return;
+      }
+
+      bool allCompleted = data.deliveryLocation!.every(
+        (loc) =>
+            TripEnumUtils.getTripEnum(loc.status?.toLowerCase()) ==
+            TripEnums.completed,
+      );
+
+      if (allCompleted) {
+        stage.value = BookingStage.tripCompleted;
+        return;
+      }
+
+      int pendingCount =
+          data.deliveryLocation!
+              .where(
+                (loc) =>
+                    TripEnumUtils.getTripEnum(loc.status?.toLowerCase()) ==
+                    TripEnums.pending,
+              )
+              .length;
+
+      if (pendingCount >= 1) {
+        // Check if we are already in arrivedAtDrop with a valid pending selection
+        if (stage.value == BookingStage.arrivedAtDrop &&
+            currentDropPoint != null) {
+          int selectedOriginal = currentDropPoint!.originalIndex;
+          if (selectedOriginal < data.deliveryLocation!.length) {
+            var status = TripEnumUtils.getTripEnum(
+              data.deliveryLocation![selectedOriginal].status?.toLowerCase(),
+            );
+            if (status == TripEnums.pending) {
+              // User already selected and is in the delivery flow — keep it.
+              return;
+            }
+          }
+        }
+
+        // Always let user select manually, even if only 1 remains.
+        isDropSelected.value = false;
+        selectedDropIndex.value = -1;
+        stage.value = BookingStage.selectDropDetail;
+        return;
+      }
+    }
+  }
 
   /// Selects a drop point for current delivery flow
   void selectDrop(int index) {
@@ -90,18 +279,22 @@ class BookingBottomSheetController extends GetxController {
   }
 
   /// Advances to the next stage in the booking flow
-  void nextStage() {
+  Future<void> nextStage(BuildContext context) async {
     switch (stage.value) {
       case BookingStage.arrivedAtPickup:
-        stage.value = BookingStage.pickupDocsAttached;
+        await _handleArriveAtPickup(context);
         break;
 
       case BookingStage.pickupDocsAttached:
-        stage.value = BookingStage.verifyPickUpOtp;
+        if (await _handleUploadProof('pickup', context)) {
+          _resetOtpController();
+          stage.value = BookingStage.verifyPickUpOtp;
+          await refreshBookingDetail();
+        }
         break;
 
       case BookingStage.verifyPickUpOtp:
-        stage.value = BookingStage.selectDropDetail;
+        await _handleVerifyPickupOtp(context);
         break;
 
       case BookingStage.selectDropDetail:
@@ -111,15 +304,19 @@ class BookingBottomSheetController extends GetxController {
         break;
 
       case BookingStage.arrivedAtDrop:
-        stage.value = BookingStage.dropDocsAttached;
+        await _handleArriveAtDelivery(context);
         break;
 
       case BookingStage.dropDocsAttached:
-        stage.value = BookingStage.verifyDropOtp;
+        if (await _handleUploadProof('delivery', context)) {
+          _resetOtpController();
+          stage.value = BookingStage.verifyDropOtp;
+          await refreshBookingDetail();
+        }
         break;
 
       case BookingStage.verifyDropOtp:
-        _handleDropCompletion();
+        await _handleVerifyDeliveryOtp(context);
         break;
 
       case BookingStage.tripCompleted:
@@ -127,70 +324,399 @@ class BookingBottomSheetController extends GetxController {
     }
   }
 
-  /// Handles completion of a drop point
-  void _handleDropCompletion() {
-    // Remove the completed drop
-    if (selectedDropIndex.value >= 0 &&
-        selectedDropIndex.value < remainingDropPoints.length) {
-      remainingDropPoints.removeAt(selectedDropIndex.value);
+  /// API Call for Arrived at Pickup
+  Future<void> _handleArriveAtPickup(BuildContext context) async {
+    final tripId = bookingDetail.value?.id;
+    if (tripId == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.tripIdNotFound,
+        type: SnackbarType.error,
+      );
+      return;
     }
 
-    // Reset states
-    selectedDropIndex.value = -1;
-    isDropSelected.value = false;
-    currentDropPoint = null;
-    dropOffImages.clear();
-
-    if (remainingDropPoints.isNotEmpty) {
-      stage.value = BookingStage.selectDropDetail;
-    } else {
-      stage.value = BookingStage.tripCompleted;
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.arriveAtPickup(tripId);
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
+        await refreshBookingDetail();
+      } else {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+    } finally {
+      isLoading.value = false;
     }
   }
 
-  /// Resets the booking flow to its initial state
-  void resetBookingFlow() {
-    stage.value = BookingStage.arrivedAtPickup;
+  /// API Call for Upload Proof
+  Future<bool> _handleUploadProof(
+    String stageName,
+    BuildContext context,
+  ) async {
+    final tripId = bookingDetail.value?.id;
+    if (tripId == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.tripIdNotFound,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
+    final images = stageName == "pickup" ? pickUpImages : dropOffImages;
+    if (images.isEmpty) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.pleaseUploadAtLeastOneImage,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.uploadProof(
+        tripId: tripId,
+        stage: stageName,
+        documents: images,
+        deliveryIndex: currentDropPoint?.originalIndex,
+      );
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
+        return true;
+      } else {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+        return false;
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// API Call for Verify Pickup OTP
+  Future<bool> _handleVerifyPickupOtp(BuildContext context) async {
+    final tripId = bookingDetail.value?.id;
+    final otp = otpController.text.trim();
+
+    if (tripId == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.tripIdNotFound,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
+    if (otp.length < 4) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.pleaseEnterAValid4DigitOtp,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
     hasError.value = false;
-    otpController.clear();
-    pickUpImages.clear();
-    dropOffImages.clear();
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.verifyPickupOtp(
+        tripId: tripId,
+        body: {ApiParams.key.otp: otp},
+      );
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
 
-    // Restore initial mock data
-    remainingDropPoints.assignAll([
-      DropPoint(
-        address: "4517 Washington Ave. Manchester, Kentucky 39495",
-        name: "Archit Barman",
-        date: "26/08/2025",
-        phone: "987 987 9876",
-        time: "12:30pm",
-        orderType: "Liquid Product",
-        approximateWeight: "40 Kg",
-        dimensions: "30 X 20 X 10 cm",
-        description:
-            "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
-      ),
-      DropPoint(
-        address: "8734 Preston Rd. Inglewood, Maine 98380",
-        name: "Shivam Das",
-        date: "26/08/2025",
-        phone: "878 787 7878",
-        time: "3:00pm",
-        orderType: "Electronics",
-        approximateWeight: "5 Kg",
-        dimensions: "10 X 10 X 5 cm",
-        description: "Latest model smartphone with high resolution camera.",
-      ),
-    ]);
-
-    selectedDropIndex.value = -1;
-    isDropSelected.value = false;
-    currentDropPoint = null;
+        hasError.value = false;
+        pickUpImages.clear();
+        await refreshBookingDetail();
+        return true;
+      } else {
+        hasError.value = true;
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+        return false;
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
   }
 
-  @override
-  void onClose() {
-    otpController.dispose();
-    super.onClose();
+  /// Returns true if the user can navigate back to a previous stage
+  bool canGoBack() {
+    return stage.value != BookingStage.arrivedAtPickup;
+  }
+
+  /// Navigates to the previous stage in the booking flow
+  void previousStage() {
+    hasError.value = false;
+    switch (stage.value) {
+      case BookingStage.pickupDocsAttached:
+        stage.value = BookingStage.arrivedAtPickup;
+        pickUpImages.clear();
+        break;
+
+      case BookingStage.verifyPickUpOtp:
+        stage.value = BookingStage.pickupDocsAttached;
+
+        break;
+
+      case BookingStage.selectDropDetail:
+        otpController = TextEditingController();
+        stage.value = BookingStage.verifyPickUpOtp;
+        break;
+
+      case BookingStage.arrivedAtDrop:
+        stage.value = BookingStage.selectDropDetail;
+        break;
+
+      case BookingStage.dropDocsAttached:
+        stage.value = BookingStage.arrivedAtDrop;
+        dropOffImages.clear();
+        break;
+
+      case BookingStage.verifyDropOtp:
+        stage.value = BookingStage.dropDocsAttached;
+
+        break;
+
+      case BookingStage.tripCompleted:
+        // Usually can't go back from completed, but if needed:
+        // stage.value = BookingStage.verifyDropOtp;
+        break;
+
+      case BookingStage.arrivedAtPickup:
+        // Cannot go back further internally
+        break;
+    }
+  }
+
+  /// API Call for Arrived at Delivery
+  Future<bool> _handleArriveAtDelivery(BuildContext context) async {
+    final tripId = bookingDetail.value?.id;
+    final deliveryIndex = currentDropPoint?.originalIndex;
+
+    if (tripId == null || deliveryIndex == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.tripOrDeliveryDetailsMissing,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.arriveAtDelivery(
+        tripId: tripId,
+        deliveryIndex: deliveryIndex,
+      );
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
+        await refreshBookingDetail();
+        return true;
+      } else {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+        return false;
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// API Call for Verify Delivery OTP
+  Future<bool> _handleVerifyDeliveryOtp(BuildContext context) async {
+    final tripId = bookingDetail.value?.id;
+    final deliveryIndex = currentDropPoint?.originalIndex;
+    final otp = otpController.text.trim();
+
+    if (tripId == null || deliveryIndex == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.tripOrDeliveryDetailsMissing,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
+    if (otp.length < 4) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.pleaseEnterValidOtp,
+        type: SnackbarType.error,
+      );
+      return false;
+    }
+
+    hasError.value = false;
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.verifyDeliveryOtp(
+        tripId: tripId,
+        body: {
+          ApiParams.key.otp: otp,
+          ApiParams.key.deliveryIndex: deliveryIndex,
+        },
+      );
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
+
+        hasError.value = false;
+        dropOffImages.clear();
+        isDropSelected.value = false;
+        selectedDropIndex.value = -1;
+        currentDropPoint = null;
+        await refreshBookingDetail();
+        return true;
+      } else {
+        hasError.value = true;
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+        return false;
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// API Call for Resend OTP
+  Future<void> handleResendOtp(BuildContext context) async {
+    final tripId = bookingDetail.value?.id;
+    if (tripId == null) return;
+
+    final isPickup = stage.value == BookingStage.verifyPickUpOtp;
+    final MapSD body = {ApiParams.key.stage: isPickup ? "pickup" : "delivery"};
+
+    if (!isPickup) {
+      body[ApiParams.key.deliveryIndex] = currentDropPoint?.originalIndex;
+    }
+
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.resendTripOtp(
+        tripId: tripId,
+        body: body,
+      );
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
+      } else {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

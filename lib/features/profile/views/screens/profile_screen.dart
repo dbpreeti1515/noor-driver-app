@@ -23,7 +23,6 @@ class ProfileScreen extends StatelessWidget {
     final CurrentUserController profileController = Get.put(
       CurrentUserController(),
     );
-    final LogoutController logoutController = Get.put(LogoutController());
 
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
@@ -277,6 +276,10 @@ class ProfileScreen extends StatelessWidget {
                         title: L10n.tr.logout,
                         icon: AppSvg.logout,
                         onTap: () {
+                          final LogoutController logoutController = Get.put(
+                            LogoutController(),
+                          );
+
                           CustomAlertPopup.showCustomAlertPopup(
                             context: context,
                             title: L10n.tr.logout,

@@ -79,4 +79,16 @@ class ProfileRepository {
     log("cmsssssssss ${response.toString()}");
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  //------------- Update Language -------------
+  Future<ApiResponse> updateLanguage(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.updateLanguage,
+      method: HttpMethod.patch,
+      body: data,
+      includeHeaders: true,
+    );
+    log(response.toString());
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

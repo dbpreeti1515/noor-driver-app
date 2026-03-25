@@ -1,9 +1,7 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app_driver_side/data/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
 import 'package:seer_app_driver_side/utils/components/loaders/full_screen_loader.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
@@ -46,12 +44,13 @@ class ChangePasswordController extends GetxController {
 
       if (context.mounted) {
         ApiResponseHandler.handleResponse(
+          shouldShowSnackbar: true,
+          successSnackbarHide: false,
           response: response,
           context: context,
           onSuccess: (message, _) async {
             if (context.mounted) {
               context.pop();
-              AppSnackBar.showSnackbar(context: context, title: message);
             }
             clearControllers();
           },

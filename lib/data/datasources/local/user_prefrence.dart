@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 
 import 'storage_utility.dart';
@@ -169,5 +170,15 @@ class UserPreferences {
 
     // Keep onboarding state
     await setIsFirstTime(isFirst);
+  }
+
+  Future<String> getLanguage() async {
+    final box = GetStorage();
+    return box.read('language') ?? 'en';
+  }
+
+  Future<void> setLanguage(String language) async {
+    final box = GetStorage();
+    await box.write('language', language);
   }
 }

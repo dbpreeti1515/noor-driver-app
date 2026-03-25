@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
@@ -16,7 +17,6 @@ class ChangeLanguageScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.changeLanguage,
         leadingIcon: Icon(Icons.arrow_back),
@@ -41,7 +41,7 @@ class ChangeLanguageScreen extends StatelessWidget {
               ),
             ),
           ],
-        ),
+        ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
       ),
     );
   }
@@ -62,14 +62,16 @@ class ChangeLanguageScreen extends StatelessWidget {
                 ? const Icon(Icons.check_circle, color: AppColor.primaryColor2)
                 : null,
         onTap: () {
+          // controller.updateLanguageApi(context, index);
           CustomAlertPopup.showCustomAlertPopup(
             icon: Icons.language,
             context: context,
             title: L10n.tr.changeLanguage,
             description: L10n.tr.areYouSureChangeLanguage,
+            isLoading: controller.isLoading,
             onTapText: L10n.tr.yes,
             onTap: () {
-              controller.selectLanguage(index);
+              controller.updateLanguageApi(context, index);
               context.pop();
             },
           );

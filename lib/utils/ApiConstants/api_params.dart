@@ -28,6 +28,7 @@ class _Key {
   final String termsAndConditionsSlug = "terms-and-conditions";
   final String privacyPolicySlug = "privacy";
   final String message = "message";
+  final String language = "language";
 }
 
 class ApiHeaders {

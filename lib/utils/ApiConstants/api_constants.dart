@@ -44,4 +44,7 @@ class ApiEndPoints {
   // Chat APIs
   final String chatListEndpoint = "users/chats";
   final String chatDetailsEndpoint = "users/chats/";
+
+  // Language
+  final String updateLanguage = "users/language";
 }

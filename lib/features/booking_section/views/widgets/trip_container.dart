@@ -43,10 +43,7 @@ class TripContainer extends StatelessWidget {
       padding: EdgeInsets.all(sizer.w(15)),
       decoration: BoxDecoration(
         color: AppColor.white,
-        border: Border.all(
-          width: 0.5,
-          color: AppColor.black.withOpacity(0.1),
-        ),
+        border: Border.all(width: 0.5, color: AppColor.black.withOpacity(0.1)),
         borderRadius: BorderRadius.circular(sizer.w(12)),
       ),
       child:

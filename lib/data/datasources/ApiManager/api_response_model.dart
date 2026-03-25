@@ -46,12 +46,21 @@ class ApiResponse<T> {
       parsedData = fromJsonT(json['data']);
     }
 
+    // Some APIs can return `pagination` as null or a non-Map type.
+    // Cast safely to avoid runtime exceptions when indexing by keys.
+    Map<String, dynamic>? parsedPagination;
+    if (json['pagination'] != null && json['pagination'] is Map) {
+      parsedPagination = Map<String, dynamic>.from(
+        json['pagination'] as Map,
+      );
+    }
+
     return ApiResponse<T>(
       status: _parseStatus(json['status']),
       message: json['message'] ?? '',
       token: parsedToken,
       data: parsedData,
-      pagination: json['pagination'],
+      pagination: parsedPagination,
     );
   }
 
@@ -114,11 +123,15 @@ class TokenModel {
 
   TokenModel({required this.accessToken /*required this.refreshToken*/});
 
-  factory TokenModel.fromJson(String? json) {
-    return TokenModel(
-      accessToken: json ?? "",
-      // refreshToken: json['refreshToken'] ?? "",
-    );
+  factory TokenModel.fromJson(dynamic json) {
+    if (json is String) {
+      return TokenModel(accessToken: json);
+    } else if (json is Map) {
+      return TokenModel(
+        accessToken: json['accessToken'] ?? json['token'] ?? "",
+      );
+    }
+    return TokenModel(accessToken: "");
   }
 
   Map<String, dynamic> toJson() {

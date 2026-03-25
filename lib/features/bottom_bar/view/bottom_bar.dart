@@ -18,7 +18,7 @@ class BottomBarScreen extends StatelessWidget {
 
   final List<Widget> pages = [
     BookingScreen(),
-    ChatListScreen(),
+    // ChatListScreen(),
     ProfileScreen(),
   ];
 
@@ -86,17 +86,17 @@ class BottomBarScreen extends StatelessWidget {
                       ),
                       label: L10n.tr.bookings,
                     ),
-                    BottomNavigationBarItem(
-                      icon: Padding(
-                        padding: EdgeInsets.only(bottom: sizer.h(5)),
-                        child: SvgPicture.asset(
-                          controller.selectedIndex.value == 1
-                              ? AppSvg.greenChat
-                              : AppSvg.blackChat,
-                        ),
-                      ),
-                      label: L10n.tr.chat,
-                    ),
+                    // BottomNavigationBarItem(
+                    //   icon: Padding(
+                    //     padding: EdgeInsets.only(bottom: sizer.h(5)),
+                    //     child: SvgPicture.asset(
+                    //       controller.selectedIndex.value == 1
+                    //           ? AppSvg.greenChat
+                    //           : AppSvg.blackChat,
+                    //     ),
+                    //   ),
+                    //   label: L10n.tr.chat,
+                    // ),
                     BottomNavigationBarItem(
                       icon: Padding(
                         padding: EdgeInsets.only(bottom: sizer.h(5)),

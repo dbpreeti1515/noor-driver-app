@@ -223,5 +223,6 @@
   "deliveryProductDescription": "ڈیلیوری پروڈکٹ کی تفصیل",
   "didntReceiveOtpResendOtp": "کیا آپ کو OTP موصول نہیں ہوا؟ دوبارہ بھیجیں",
   "passwordChangedSuccessfully": "پاس ورڈ کامیابی سے تبدیل ہو گیا!",
-  "saveAddresses": "پتے محفوظ کریں"
+  "saveAddresses": "پتے محفوظ کریں",
+  "onTheWay": "راستے میں"
 }

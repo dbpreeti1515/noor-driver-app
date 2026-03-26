@@ -723,4 +723,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveAddresses => 'Save Addresses';
+
+  @override
+  String get onTheWay => 'On The Way';
 }

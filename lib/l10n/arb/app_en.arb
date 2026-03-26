@@ -222,5 +222,6 @@
   "deliveryProductDescription": "Delivery Product Description",
   "didntReceiveOtpResendOtp": "Didn't receive OTP? Resend OTP",
   "passwordChangedSuccessfully": "Password changed successfully!",
-  "saveAddresses": "Save Addresses"
+  "saveAddresses": "Save Addresses",
+  "onTheWay": "On The Way"
 }

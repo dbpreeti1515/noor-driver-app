@@ -83,18 +83,18 @@ class BookingDetailScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: SvgPicture.asset(AppSvg.chatIcon, width: sizer.w(50)),
+                child: SvgPicture.asset(AppSvg.blackChat),
               ),
-              SizedBox(width: sizer.w(5)),
-              InkWell(
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) => alertBox(context),
-                  );
-                },
-                child: SvgPicture.asset(AppSvg.alertIcon, width: sizer.w(50)),
-              ),
+              // SizedBox(width: sizer.w(5)),
+              // InkWell(
+              //   onTap: () {
+              //     showDialog(
+              //       context: context,
+              //       builder: (context) => alertBox(context),
+              //     );
+              //   },
+              //   child: SvgPicture.asset(AppSvg.alertIcon, width: sizer.w(50)),
+              // ),
             ],
           );
         }),

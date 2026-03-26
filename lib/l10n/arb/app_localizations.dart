@@ -1438,6 +1438,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save Addresses'**
   String get saveAddresses;
+
+  /// No description provided for @onTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On The Way'**
+  String get onTheWay;
 }
 
 class _AppLocalizationsDelegate

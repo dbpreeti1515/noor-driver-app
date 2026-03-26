@@ -733,4 +733,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get saveAddresses => 'پتے محفوظ کریں';
+
+  @override
+  String get onTheWay => 'راستے میں';
 }

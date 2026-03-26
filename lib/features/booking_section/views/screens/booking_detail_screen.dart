@@ -199,8 +199,11 @@ class BookingDetailScreen extends StatelessWidget {
             return ReusableButton(
               onTap: () {
                 // context.pushNamed(RouteConstants.bookingMapDetail);
-                if (data?.status == 'accepted') {
-                  bookingBottomSheetController.startTrip(context);
+                if (data?.status == "accepted") {
+                  bookingBottomSheetController.startTrip(
+                    data!.id.toString(),
+                    context,
+                  );
                 } else {
                   context.pushNamed(RouteConstants.bookingMapDetail);
                 }

@@ -49,7 +49,7 @@ class BookingsRepository {
   }
 
   ///--------------------Start Trip--------------------
-  Future<ApiResponse> startTrip(String tripId) async {
+  Future<ApiResponse> startTrip({required String tripId}) async {
     final endpoint = ApiConstants.endPoints.startTrip.replaceAll(
       'tripId',
       tripId,

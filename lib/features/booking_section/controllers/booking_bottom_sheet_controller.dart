@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
@@ -11,6 +12,7 @@ import 'package:seer_app_driver_side/features/booking_section/controllers/bookin
 import 'package:seer_app_driver_side/features/booking_section/models/booking_detail_model.dart';
 import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
 import 'package:seer_app_driver_side/utils/constants/enum.dart';
+import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/utils.dart';
 
 class DropPoint {
@@ -346,6 +348,8 @@ class BookingBottomSheetController extends GetxController {
           message: response.message,
           type: SnackbarType.success,
         );
+        context.pushNamed(RouteConstants.bookingMapDetail);
+
         await refreshBookingDetail();
       } else {
         AppSnackBar.showSnackbar(

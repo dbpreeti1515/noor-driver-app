@@ -4,9 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/features/booking_section/controllers/booking_bottom_sheet_controller.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/booking_detail_controller.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/bookings_controller.dart';
-import 'package:seer_app_driver_side/features/booking_section/views/widgets/alert_box.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/widgets/expandable_delivery_card.dart';
 import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app_driver_side/utils/components/buttons/text_button.dart';
@@ -29,6 +29,8 @@ class BookingDetailScreen extends StatelessWidget {
   final bookingsController = Get.put(BookingsController());
 
   final bookingDetailController = Get.put(BookingDetailController());
+
+  final bookingBottomSheetController = Get.put(BookingBottomSheetController());
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +198,12 @@ class BookingDetailScreen extends StatelessWidget {
             }
             return ReusableButton(
               onTap: () {
-                context.pushNamed(RouteConstants.bookingMapDetail);
+                // context.pushNamed(RouteConstants.bookingMapDetail);
+                if (data?.status == 'accepted') {
+                  bookingBottomSheetController.startTrip(context);
+                } else {
+                  context.pushNamed(RouteConstants.bookingMapDetail);
+                }
               },
               text: L10n.tr.startTrip,
               backgroundColor: AppColor.greenText,

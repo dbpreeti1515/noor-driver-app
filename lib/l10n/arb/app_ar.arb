@@ -223,5 +223,6 @@
   "deliveryProductDescription": "وصف منتج التسليم",
   "didntReceiveOtpResendOtp": "لم تستلم رمز OTP؟ أعد الإرسال",
   "passwordChangedSuccessfully": "تم تغيير كلمة المرور بنجاح!",
-  "saveAddresses": "حفظ العناوين"
+  "saveAddresses": "حفظ العناوين",
+  "onTheWay": "في الطريق"
 }

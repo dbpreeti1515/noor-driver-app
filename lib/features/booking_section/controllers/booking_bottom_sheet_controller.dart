@@ -324,6 +324,49 @@ class BookingBottomSheetController extends GetxController {
     }
   }
 
+  Future<void> startTrip(BuildContext context) async {
+    final tripId = bookingDetail.value?.id;
+    if (tripId == null) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: L10n.tr.tripIdNotFound,
+        type: SnackbarType.error,
+      );
+      return;
+    }
+
+    isLoading.value = true;
+    try {
+      final response = await _bookingsRepo.startTrip(tripId);
+      if (context.mounted && response.status == Status.success) {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.success,
+          message: response.message,
+          type: SnackbarType.success,
+        );
+        await refreshBookingDetail();
+      } else {
+        AppSnackBar.showSnackbar(
+          context: context,
+          title: L10n.tr.error,
+          message: response.message,
+          type: SnackbarType.error,
+        );
+      }
+    } catch (e) {
+      AppSnackBar.showSnackbar(
+        context: context,
+        title: L10n.tr.error,
+        message: e.toString(),
+        type: SnackbarType.error,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   /// API Call for Arrived at Pickup
   Future<void> _handleArriveAtPickup(BuildContext context) async {
     final tripId = bookingDetail.value?.id;

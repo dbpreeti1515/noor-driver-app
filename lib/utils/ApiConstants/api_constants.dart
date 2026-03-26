@@ -34,6 +34,7 @@ class ApiEndPoints {
   final String sendMessage = "chat/trip";
 
   // Trip Flow
+  final String startTrip = "driver/bookings/tripId/start-trip";
   final String arriveAtPickup = "driver/bookings/tripId/arrived-pickup";
   final String uploadProof = "driver/bookings/tripId/upload-document";
   final String verifyPickupOtp = "driver/bookings/tripId/verify-pickup-otp";

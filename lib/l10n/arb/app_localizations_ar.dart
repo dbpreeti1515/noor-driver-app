@@ -718,4 +718,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveAddresses => 'حفظ العناوين';
+
+  @override
+  String get onTheWay => 'في الطريق';
 }

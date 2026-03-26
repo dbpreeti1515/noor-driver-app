@@ -48,6 +48,21 @@ class BookingsRepository {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
+  ///--------------------Start Trip--------------------
+  Future<ApiResponse> startTrip(String tripId) async {
+    final endpoint = ApiConstants.endPoints.startTrip.replaceAll(
+      'tripId',
+      tripId,
+    );
+    final response = await _apiService.sendHttpRequest(
+      endpoints: endpoint,
+      method: HttpMethod.post,
+      includeHeaders: true,
+    );
+    log("Start Trip Response: $response");
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
   ///--------------------Arrive at Pickup--------------------
   Future<ApiResponse> arriveAtPickup(String tripId) async {
     final endpoint = ApiConstants.endPoints.arriveAtPickup.replaceAll(

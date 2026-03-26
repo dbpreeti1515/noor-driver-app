@@ -34,6 +34,16 @@ class BookingMapScreenController extends GetxController {
     mapController.value = controller;
   }
 
+  @override
+  void onClose() {
+    // Prevent late async callbacks from calling into a disposed map.
+    try {
+      mapController.value?.dispose();
+    } catch (_) {}
+    mapController.value = null;
+    super.onClose();
+  }
+
   Future<void> requestLocationPermission() async {
     final status = await Permission.location.request();
     if (status.isGranted) {
@@ -52,9 +62,16 @@ class BookingMapScreenController extends GetxController {
 
       currentLocation.value = LatLng(position.latitude, position.longitude);
 
-      mapController.value?.animateCamera(
-        CameraUpdate.newLatLngZoom(currentLocation.value, 14),
-      );
+      try {
+        final controller = mapController.value;
+        if (controller == null || isClosed) return;
+        await controller.animateCamera(
+          CameraUpdate.newLatLngZoom(currentLocation.value, 14),
+        );
+      } catch (e) {
+        // Some devices throw when the map is not fully ready yet.
+        debugPrint("animateCamera(currentLocation) failed: $e");
+      }
 
       markers.add(
         Marker(
@@ -69,6 +86,10 @@ class BookingMapScreenController extends GetxController {
   }
 
   Future<void> drawRouteBetweenPoints(LatLng start, LatLng end) async {
+    // Capture the current controller so we don't animate after disposal.
+    final controllerAtCallTime = mapController.value;
+    if (controllerAtCallTime == null) return;
+
     final polylinePoints = PolylinePoints(
       apiKey: 'AIzaSyCQ4pjqi6m2VKB2Wp83L4rtnEKZD9eWUy0',
     );
@@ -86,6 +107,9 @@ class BookingMapScreenController extends GetxController {
     if (result.points.isNotEmpty) {
       final routeCoords =
           result.points.map((e) => LatLng(e.latitude, e.longitude)).toList();
+
+      if (isClosed || mapController.value != controllerAtCallTime) return;
+      if (routeCoords.isEmpty) return;
 
       polylines.clear();
       polylines.add(
@@ -111,9 +135,23 @@ class BookingMapScreenController extends GetxController {
         ),
       ]);
 
-      mapController.value?.animateCamera(
-        CameraUpdate.newLatLngBounds(_boundsFromLatLngList(routeCoords), 50),
-      );
+      try {
+        // `newLatLngBounds` can be fragile with very small/degenerate routes.
+        if (routeCoords.length == 1) {
+          await controllerAtCallTime.animateCamera(
+            CameraUpdate.newLatLngZoom(routeCoords.first, 14),
+          );
+        } else {
+          await controllerAtCallTime.animateCamera(
+            CameraUpdate.newLatLngBounds(
+              _boundsFromLatLngList(routeCoords),
+              50,
+            ),
+          );
+        }
+      } catch (e) {
+        debugPrint("animateCamera(route) failed: $e");
+      }
     } else {
       log('❌ Error fetching polyline: ${result.errorMessage}');
     }
@@ -121,6 +159,10 @@ class BookingMapScreenController extends GetxController {
 
   /// Utility to create bounds around route
   LatLngBounds _boundsFromLatLngList(List<LatLng> list) {
+    if (list.isEmpty) {
+      // Shouldn't happen because we guard above, but keep this safe.
+      return LatLngBounds(northeast: LatLng(0, 0), southwest: LatLng(0, 0));
+    }
     double x0 = list.first.latitude;
     double x1 = list.first.latitude;
     double y0 = list.first.longitude;

@@ -224,5 +224,11 @@
   "didntReceiveOtpResendOtp": "کیا آپ کو OTP موصول نہیں ہوا؟ دوبارہ بھیجیں",
   "passwordChangedSuccessfully": "پاس ورڈ کامیابی سے تبدیل ہو گیا!",
   "saveAddresses": "پتے محفوظ کریں",
-  "onTheWay": "راستے میں"
+  "onTheWay": "راستے میں",
+  "inDelivery": "راستے میں",
+  "accepted": "قبول",
+  "completed": "مکمل",
+  "cancelled": "منسوخ",
+  "pending": "زیر التوا",
+  "arrived": "پہنچ گیا"
 }

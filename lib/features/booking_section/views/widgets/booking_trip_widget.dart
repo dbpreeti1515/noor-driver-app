@@ -143,13 +143,23 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                         );
                       },
                       child: TripContainer(
-                        tagText: booking.status,
+                        tagText:
+                            booking.status == "in_delivery"
+                                ? L10n.tr.inDelivery
+                                : booking.status == "accepted"
+                                ? L10n.tr.accepted
+                                : booking.status == "completed"
+                                ? L10n.tr.completed
+                                : booking.status == "cancelled"
+                                ? L10n.tr.cancelled
+                                : booking.status,
                         tripId: booking.tripuuid ?? "",
                         tagColor: ColorUtils.getStatusValue(booking.status),
-                        imageUrl: (booking.customerProfilePicture?.isNotEmpty ??
-                                false)
-                            ? booking.customerProfilePicture
-                            : AppImages.profileDummy,
+                        imageUrl:
+                            (booking.customerProfilePicture?.isNotEmpty ??
+                                    false)
+                                ? booking.customerProfilePicture
+                                : AppImages.profileDummy,
                         name: booking.customerName ?? "",
                         number: booking.customerPhoneNumber ?? "",
                         address: booking.pickupLocation?.location ?? "",

@@ -88,7 +88,7 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
         children: [
           // Header
           GestureDetector(
-            onTap:  () {
+            onTap: () {
               if (widget.isExpandable) {
                 setState(() {
                   _isExpanded = !_isExpanded;

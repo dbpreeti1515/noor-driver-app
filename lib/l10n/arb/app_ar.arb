@@ -224,5 +224,11 @@
   "didntReceiveOtpResendOtp": "لم تستلم رمز OTP؟ أعد الإرسال",
   "passwordChangedSuccessfully": "تم تغيير كلمة المرور بنجاح!",
   "saveAddresses": "حفظ العناوين",
-  "onTheWay": "في الطريق"
+  "onTheWay": "في الطريق",
+  "inDelivery": "في الطريق",
+  "accepted": "تم القبول",
+  "completed": "تم الانتهاء",
+  "cancelled": "تم الإلغاء",
+  "pending": "قيد الانتظار",
+  "arrived": "وصلت"
 }

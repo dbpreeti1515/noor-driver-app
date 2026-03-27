@@ -736,4 +736,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get onTheWay => 'راستے میں';
+
+  @override
+  String get inDelivery => 'راستے میں';
+
+  @override
+  String get accepted => 'قبول';
+
+  @override
+  String get completed => 'مکمل';
+
+  @override
+  String get cancelled => 'منسوخ';
+
+  @override
+  String get pending => 'زیر التوا';
+
+  @override
+  String get arrived => 'پہنچ گیا';
 }

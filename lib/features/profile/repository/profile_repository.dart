@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
@@ -19,10 +20,11 @@ class ProfileRepository {
       endpoints: ApiConstants.endPoints.getProfileEndpoint,
       method: HttpMethod.patch,
       body: data,
-      files:
-          profilePicture != null
-              ? {ApiParams.key.profilePicture: profilePicture}
-              : null,
+      files: profilePicture != null
+          ? {
+              ApiParams.key.profilePicture: File(profilePicture.path),
+            }
+          : null,
       includeHeaders: true,
     );
     return ApiResponse.fromJson(response, (d) => d);

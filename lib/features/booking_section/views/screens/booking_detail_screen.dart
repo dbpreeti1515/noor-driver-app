@@ -56,7 +56,12 @@ class BookingDetailScreen extends StatelessWidget {
           if (statusEnum == BookingTripsStatus.completed ||
               statusEnum == BookingTripsStatus.cancel) {
             return MyMontserratText(
-              text: statusString?.capitalizeFirst ?? '',
+              text:
+                  statusString == "completed"
+                      ? L10n.tr.completed
+                      : statusString == "cancel"
+                      ? L10n.tr.cancel
+                      : "",
               color: ColorUtils.getTripStatusColor(statusEnum),
               fontSize: sizer.w(15),
               fontWeight: FontWeight.w600,

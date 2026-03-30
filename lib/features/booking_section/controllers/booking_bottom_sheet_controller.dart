@@ -1,9 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app_driver_side/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app_driver_side/data/repositories/bookings_repository.dart';
@@ -11,6 +13,7 @@ import 'package:seer_app_driver_side/data/snackbar/app_snackbar.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/booking_detail_controller.dart';
 import 'package:seer_app_driver_side/features/booking_section/models/booking_detail_model.dart';
 import 'package:seer_app_driver_side/utils/ApiConstants/api_params.dart';
+import 'package:seer_app_driver_side/utils/components/loaders/full_screen_loader.dart';
 import 'package:seer_app_driver_side/utils/constants/enum.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/utils.dart';
@@ -38,7 +41,7 @@ class DropPoint {
 }
 
 class BookingBottomSheetController extends GetxController {
-  final BookingsRepository _bookingsRepo = BookingsRepository();
+  final BookingsRepository bookingsRepo = BookingsRepository();
 
   Rx<BookingStage> stage = BookingStage.arrivedAtPickup.obs;
   Rx<BookingDetailData?> bookingDetail = Rx<BookingDetailData?>(null);
@@ -97,7 +100,7 @@ class BookingBottomSheetController extends GetxController {
     final tripId = bookingDetail.value?.id;
     if (tripId == null) return;
     try {
-      final response = await _bookingsRepo.getBookingDetail(tripId);
+      final response = await bookingsRepo.getBookingDetail(tripId);
       if (response.status == Status.success) {
         final data = BookingDetailData.fromJson(response.data);
         try {
@@ -326,48 +329,24 @@ class BookingBottomSheetController extends GetxController {
     }
   }
 
-  Future<void> startTrip(BuildContext context) async {
-    final tripId = bookingDetail.value?.id;
-    if (tripId == null) {
-      AppSnackBar.showSnackbar(
-        context: context,
-        title: L10n.tr.error,
-        message: L10n.tr.tripIdNotFound,
-        type: SnackbarType.error,
-      );
-      return;
-    }
-
-    isLoading.value = true;
+Future<void> startTrip(String tripId, BuildContext context) async {
     try {
-      final response = await _bookingsRepo.startTrip(tripId);
-      if (context.mounted && response.status == Status.success) {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: L10n.tr.success,
-          message: response.message,
-          type: SnackbarType.success,
-        );
-        context.pushNamed(RouteConstants.bookingMapDetail);
-
-        await refreshBookingDetail();
-      } else {
-        AppSnackBar.showSnackbar(
-          context: context,
-          title: L10n.tr.error,
-          message: response.message,
-          type: SnackbarType.error,
-        );
-      }
-    } catch (e) {
-      AppSnackBar.showSnackbar(
-        context: context,
-        title: L10n.tr.error,
-        message: e.toString(),
-        type: SnackbarType.error,
+      FullScreenLoader.show();
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: true,
+        successSnackbarHide: true,
+        response: await bookingsRepo.startTrip(tripId: tripId),
+        onSuccess: (message, response) {
+          context.pushNamed(RouteConstants.bookingMapDetail);
+        },
+        onError: (message, response) {
+          AppSnackBar.showSnackbar(context: context, title: message);
+        },
       );
+    } catch (e) {
+      log(e.toString());
     } finally {
-      isLoading.value = false;
+      FullScreenLoader.stopLoading();
     }
   }
 
@@ -386,7 +365,7 @@ class BookingBottomSheetController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await _bookingsRepo.arriveAtPickup(tripId);
+      final response = await bookingsRepo.arriveAtPickup(tripId);
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
@@ -444,7 +423,7 @@ class BookingBottomSheetController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await _bookingsRepo.uploadProof(
+      final response = await bookingsRepo.uploadProof(
         tripId: tripId,
         stage: stageName,
         documents: images,
@@ -508,7 +487,7 @@ class BookingBottomSheetController extends GetxController {
     hasError.value = false;
     isLoading.value = true;
     try {
-      final response = await _bookingsRepo.verifyPickupOtp(
+      final response = await bookingsRepo.verifyPickupOtp(
         tripId: tripId,
         body: {ApiParams.key.otp: otp},
       );
@@ -613,7 +592,7 @@ class BookingBottomSheetController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await _bookingsRepo.arriveAtDelivery(
+      final response = await bookingsRepo.arriveAtDelivery(
         tripId: tripId,
         deliveryIndex: deliveryIndex,
       );
@@ -677,7 +656,7 @@ class BookingBottomSheetController extends GetxController {
     hasError.value = false;
     isLoading.value = true;
     try {
-      final response = await _bookingsRepo.verifyDeliveryOtp(
+      final response = await bookingsRepo.verifyDeliveryOtp(
         tripId: tripId,
         body: {
           ApiParams.key.otp: otp,
@@ -736,7 +715,7 @@ class BookingBottomSheetController extends GetxController {
 
     isLoading.value = true;
     try {
-      final response = await _bookingsRepo.resendTripOtp(
+      final response = await bookingsRepo.resendTripOtp(
         tripId: tripId,
         body: body,
       );

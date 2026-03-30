@@ -46,20 +46,10 @@ class BookingDetailScreen extends StatelessWidget {
           final statusString = data?.status;
           final statusEnum = ColorUtils.getStatusValue(statusString);
           if (bookingDetailController.isLoading.value) {
-            return Row(
-              children: [
-                AppShimerEffect.buildDefaultShimmer(
-                  height: sizer.h(48),
-                  width: sizer.w(48),
-                  radius: sizer.w(100),
-                ),
-                SizedBox(width: sizer.w(10)),
-                AppShimerEffect.buildDefaultShimmer(
-                  height: sizer.h(48),
-                  width: sizer.w(48),
-                  radius: sizer.w(100),
-                ),
-              ],
+            return AppShimerEffect.buildDefaultShimmer(
+              height: sizer.h(48),
+              width: sizer.w(35),
+              radius: sizer.w(100),
             );
           }
           if (statusEnum == BookingTripsStatus.completed ||
@@ -198,8 +188,11 @@ class BookingDetailScreen extends StatelessWidget {
             return ReusableButton(
               onTap: () {
                 // context.pushNamed(RouteConstants.bookingMapDetail);
-                if (data?.status == 'accepted') {
-                  bookingBottomSheetController.startTrip(context);
+                if (data?.status == "accepted") {
+                  bookingBottomSheetController.startTrip(
+                    data!.id.toString(),
+                    context,
+                  );
                 } else {
                   context.pushNamed(RouteConstants.bookingMapDetail);
                 }

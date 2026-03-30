@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/booking_bottom_sheet_controller.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/booking_detail_controller.dart';
 import 'package:seer_app_driver_side/features/booking_section/controllers/bookings_controller.dart';
@@ -15,11 +16,10 @@ import 'package:seer_app_driver_side/utils/components/custom_bottomsheet/app_bot
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_images.dart';
-import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/constants/enum.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
-import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 
 class BookingBottomSheet extends StatelessWidget {
   final BookingBottomSheetController controller = Get.put(
@@ -54,7 +54,7 @@ class BookingBottomSheet extends StatelessWidget {
             L10n.tr.arrivedAtPickup,
             AppSvg.pickUp,
             detail?.customerName ?? L10n.tr.customer,
-            detail?.pickupLocation?.phoneNumber ?? '',
+            detail?.customerPhoneNumber ?? "N/A",
             detail?.pickupLocation?.location ?? "N/A",
             detail?.customerProfilePicture,
           );
@@ -64,7 +64,7 @@ class BookingBottomSheet extends StatelessWidget {
             context,
             L10n.tr.attachDocs,
             detail?.customerName ?? L10n.tr.customer,
-            detail?.pickupLocation?.phoneNumber ?? '',
+            detail?.customerPhoneNumber ?? "N/A",
             controller.pickUpImages,
             detail?.customerProfilePicture,
           );
@@ -401,7 +401,7 @@ class BookingBottomSheet extends StatelessWidget {
               onTap: () {
                 final bookingController = Get.put(BookingsController());
                 bookingController.getScheduleTrips(isRefresh: true);
-                context.go(AppRoutes.bottomBar);
+                context.goNamed(RouteConstants.bottomBar);
               },
               text: L10n.tr.returnToHome,
               textColor: AppColor.white,

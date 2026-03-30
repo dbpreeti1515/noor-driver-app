@@ -1,6 +1,6 @@
-import 'dart:async';
 import 'dart:developer';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -9,21 +9,20 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 
 class BookingMapScreenController extends GetxController {
-  // ********************* Initializations *********************
-  final apiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
-  final Rx<GoogleMapController?> mapController = Rx<GoogleMapController?>(null);
-  final RxDouble zoom = 14.0.obs;
-
-  // ********************* Variables *********************
-  final RxBool isLocationGranted = false.obs;
-  static const LatLng _fallbackLocation = LatLng(22.7196, 75.8577);
-  final Rx<LatLng> currentLocation = _fallbackLocation.obs;
+  Rx<GoogleMapController?> mapController = Rx<GoogleMapController?>(null);
+  RxBool isLocationGranted = false.obs;
+  Rx<LatLng> currentLocation = const LatLng(46.5, -119.5).obs;
 
   final RxSet<Polyline> polylines = <Polyline>{}.obs;
   final RxSet<Marker> markers = <Marker>{}.obs;
 
-  CameraPosition get initialPosition =>
-      CameraPosition(target: currentLocation.value, zoom: zoom.value);
+  final CameraPosition initialPosition = const CameraPosition(
+    target: LatLng(46.5, -119.5),
+    zoom: 1.0,
+  );
+
+  // Replace with your actual key (KEEP PRIVATE)
+  final String googleApiKey = 'AIzaSyCQ4pjqi6m2VKB2Wp83L4rtnEKZD9eWUy0';
 
   @override
   void onInit() {
@@ -33,22 +32,16 @@ class BookingMapScreenController extends GetxController {
 
   void onMapCreated(GoogleMapController controller) {
     mapController.value = controller;
-    _setStaticMarkersAndRoute();
   }
 
-  void onCameraMove(CameraPosition position) {
-    zoom.value = position.zoom;
-  }
-
-  void _setStaticMarkersAndRoute() {
-    // Define points near current location
-    final lat = currentLocation.value.latitude;
-    final lng = currentLocation.value.longitude;
-
-    final LatLng drop1 = LatLng(lat + 0.010, lng + 0.010);
-    final LatLng drop2 = LatLng(lat + 0.015, lng + 0.015);
-
-    drawMultiPointRoute([currentLocation.value, drop1, drop2]);
+  @override
+  void onClose() {
+    // Prevent late async callbacks from calling into a disposed map.
+    try {
+      mapController.value?.dispose();
+    } catch (_) {}
+    mapController.value = null;
+    super.onClose();
   }
 
   Future<void> requestLocationPermission() async {
@@ -63,98 +56,113 @@ class BookingMapScreenController extends GetxController {
 
   Future<void> getCurrentLocation() async {
     try {
-      final position = await Geolocator.getCurrentPosition(
+      Position position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
 
       currentLocation.value = LatLng(position.latitude, position.longitude);
-    } catch (e) {
-      log("Error getting location, using fallback: $e");
-      currentLocation.value = _fallbackLocation;
-    } finally {
-      mapController.value?.animateCamera(
-        CameraUpdate.newLatLngZoom(currentLocation.value, 14),
-      );
-    }
-  }
 
-  Future<void> drawMultiPointRoute(List<LatLng> points) async {
-    if (apiKey == null || apiKey!.isEmpty) {
-      log("❌ Error: Google Maps API Key is missing");
-      return;
-    }
-
-    final polylinePoints = PolylinePoints(apiKey: apiKey!);
-    List<LatLng> totalRouteCoords = [];
-
-    markers.clear();
-    for (int i = 0; i < points.length; i++) {
-      BitmapDescriptor icon;
-      String title;
-      if (i == 0) {
-        icon = BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue);
-        title = "Current Location";
-      } else if (i == 1) {
-        icon = BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
-        title = "Pickup Location";
-      } else {
-        icon = BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed);
-        title = "Drop-off ${i - 1}";
+      try {
+        final controller = mapController.value;
+        if (controller == null || isClosed) return;
+        await controller.animateCamera(
+          CameraUpdate.newLatLngZoom(currentLocation.value, 14),
+        );
+      } catch (e) {
+        // Some devices throw when the map is not fully ready yet.
+        debugPrint("animateCamera(currentLocation) failed: $e");
       }
 
       markers.add(
         Marker(
-          markerId: MarkerId('point_$i'),
-          position: points[i],
-          icon: icon,
-          infoWindow: InfoWindow(title: title),
+          markerId: const MarkerId("currentLocation"),
+          position: currentLocation.value,
+          infoWindow: const InfoWindow(title: "You are here"),
         ),
       );
+    } catch (e) {
+      debugPrint("Error getting location: $e");
     }
+  }
 
-    for (int i = 0; i < points.length - 1; i++) {
-      final request = PolylineRequest(
-        origin: PointLatLng(points[i].latitude, points[i].longitude),
-        destination: PointLatLng(
-          points[i + 1].latitude,
-          points[i + 1].longitude,
-        ),
-        mode: TravelMode.driving,
-      );
+  Future<void> drawRouteBetweenPoints(LatLng start, LatLng end) async {
+    // Capture the current controller so we don't animate after disposal.
+    final controllerAtCallTime = mapController.value;
+    if (controllerAtCallTime == null) return;
 
-      final result = await polylinePoints.getRouteBetweenCoordinates(
-        request: request,
-      );
+    final polylinePoints = PolylinePoints(
+      apiKey: 'AIzaSyCQ4pjqi6m2VKB2Wp83L4rtnEKZD9eWUy0',
+    );
 
-      if (result.points.isNotEmpty) {
-        totalRouteCoords.addAll(
-          result.points.map((e) => LatLng(e.latitude, e.longitude)),
-        );
-      }
-    }
+    final request = PolylineRequest(
+      origin: PointLatLng(start.latitude, start.longitude),
+      destination: PointLatLng(end.latitude, end.longitude),
+      mode: TravelMode.driving,
+    );
 
-    if (totalRouteCoords.isNotEmpty) {
+    final result = await polylinePoints.getRouteBetweenCoordinates(
+      request: request,
+    );
+
+    if (result.points.isNotEmpty) {
+      final routeCoords =
+          result.points.map((e) => LatLng(e.latitude, e.longitude)).toList();
+
+      if (isClosed || mapController.value != controllerAtCallTime) return;
+      if (routeCoords.isEmpty) return;
+
       polylines.clear();
       polylines.add(
         Polyline(
           polylineId: const PolylineId("route"),
-          points: totalRouteCoords,
+          points: routeCoords,
           color: AppColor.buttonColor,
           width: 5,
         ),
       );
 
-      mapController.value?.animateCamera(
-        CameraUpdate.newLatLngBounds(
-          _boundsFromLatLngList(totalRouteCoords),
-          50,
+      markers.clear();
+      markers.addAll([
+        Marker(
+          markerId: const MarkerId('start'),
+          position: start,
+          infoWindow: const InfoWindow(title: 'Start'),
         ),
-      );
+        Marker(
+          markerId: const MarkerId('end'),
+          position: end,
+          infoWindow: const InfoWindow(title: 'End'),
+        ),
+      ]);
+
+      try {
+        // `newLatLngBounds` can be fragile with very small/degenerate routes.
+        if (routeCoords.length == 1) {
+          await controllerAtCallTime.animateCamera(
+            CameraUpdate.newLatLngZoom(routeCoords.first, 14),
+          );
+        } else {
+          await controllerAtCallTime.animateCamera(
+            CameraUpdate.newLatLngBounds(
+              _boundsFromLatLngList(routeCoords),
+              50,
+            ),
+          );
+        }
+      } catch (e) {
+        debugPrint("animateCamera(route) failed: $e");
+      }
+    } else {
+      log('❌ Error fetching polyline: ${result.errorMessage}');
     }
   }
 
   /// Utility to create bounds around route
   LatLngBounds _boundsFromLatLngList(List<LatLng> list) {
+    if (list.isEmpty) {
+      // Shouldn't happen because we guard above, but keep this safe.
+      return LatLngBounds(northeast: LatLng(0, 0), southwest: LatLng(0, 0));
+    }
     double x0 = list.first.latitude;
     double x1 = list.first.latitude;
     double y0 = list.first.longitude;

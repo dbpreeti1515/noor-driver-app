@@ -10,6 +10,8 @@ import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 
+import '../../controllers/booking_detail_controller.dart';
+
 class BookingMapScreen extends StatelessWidget {
   final controller = Get.put(BookingMapScreenController());
 
@@ -24,7 +26,16 @@ class BookingMapScreen extends StatelessWidget {
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
         trailingIcon: SvgPicture.asset(AppSvg.blackChat),
         trailingTap: () {
-          context.pushNamed(RouteConstants.chatDetail);
+          final data =
+              Get.find<BookingDetailController>().bookingDetailData.value;
+          context.pushNamed(
+            RouteConstants.chatDetailScreen,
+            extra: {
+              'tripId': data?.id?.toString(),
+              'name': data?.customerName,
+              'imageUrl': data?.customerProfilePicture,
+            },
+          );
         },
       ),
       body: Obx(() {

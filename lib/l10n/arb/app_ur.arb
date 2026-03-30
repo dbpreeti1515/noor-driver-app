@@ -224,5 +224,9 @@
   "didntReceiveOtpResendOtp": "کیا آپ کو OTP موصول نہیں ہوا؟ دوبارہ بھیجیں",
   "passwordChangedSuccessfully": "پاس ورڈ کامیابی سے تبدیل ہو گیا!",
   "saveAddresses": "پتے محفوظ کریں",
-  "onTheWay": "راستے میں"
+  "onTheWay": "راستے میں",
+  "hi": "ہیلو",
+  "say": "کہیں",
+  "you": "آپ",
+  "unknown": "نامعلوم"
 }

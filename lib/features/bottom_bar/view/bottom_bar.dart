@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app_driver_side/features/booking_section/views/screens/booking_screen.dart';
 import 'package:seer_app_driver_side/features/bottom_bar/controller/bottom_bar_controller.dart';
-import 'package:seer_app_driver_side/features/chatting/views/screens/chat_list_screen.dart';
 import 'package:seer_app_driver_side/features/profile/views/screens/profile_screen.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';

@@ -1,43 +1,60 @@
-class ChatMessage {
-  final String? id;
-  final String? message;
-  final bool isSender;
-  final DateTime? timestamp;
-  final String? senderId;
+class ChatDetailModel {
+  String? sId;
+  String? message;
+  String? type;
+  String? createdAt;
+  Sender? sender;
 
-  ChatMessage({
-    this.id,
+  ChatDetailModel({
+    this.sId,
     this.message,
-    this.isSender = false,
-    this.timestamp,
-    this.senderId,
+    this.type,
+    this.createdAt,
+    this.sender,
   });
 
-  factory ChatMessage.fromJson(
-    Map<String, dynamic> json,
-    String currentUserId,
-  ) {
-    final senderId =
-        json['senderId']?.toString() ?? json['fromUserId']?.toString();
-    return ChatMessage(
-      id: json['_id']?.toString() ?? json['id']?.toString(),
-      message: json['message']?.toString() ?? '',
-      isSender: senderId == currentUserId,
-      timestamp:
-          json['createdAt'] != null
-              ? DateTime.tryParse(json['createdAt'].toString())
-              : json['timestamp'] != null
-              ? DateTime.tryParse(json['timestamp'].toString())
-              : DateTime.now(),
-      senderId: senderId,
-    );
+  ChatDetailModel.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    message = json['message'];
+    type = json['type'];
+    createdAt = json['createdAt'];
+    sender = json['sender'] != null ? Sender.fromJson(json['sender']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'message': message,
-      'senderId': senderId,
-      'createdAt': timestamp?.toIso8601String(),
-    };
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['message'] = message;
+    data['type'] = type;
+    data['createdAt'] = createdAt;
+    if (sender != null) {
+      data['sender'] = sender!.toJson();
+    }
+    return data;
+  }
+}
+
+class Sender {
+  String? sId;
+  String? name;
+  String? role;
+  String? profilePicture;
+
+  Sender({this.sId, this.name, this.role, this.profilePicture});
+
+  Sender.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    name = json['name'];
+    role = json['role'];
+    profilePicture = json['profilePicture'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['name'] = name;
+    data['role'] = role;
+    data['profilePicture'] = profilePicture;
+    return data;
   }
 }

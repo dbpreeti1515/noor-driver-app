@@ -4,6 +4,8 @@ import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import '../../../../core/l10n/l10n_service.dart';
 
 class ChatBubble extends StatelessWidget {
   final String message;
@@ -25,8 +27,9 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
 
+    Widget bubble;
     if (isSender) {
-      return Padding(
+      bubble = Padding(
         padding: EdgeInsets.symmetric(vertical: sizer.h(10)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -34,7 +37,7 @@ class ChatBubble extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(right: sizer.w(17)),
               child: MyMontserratText(
-                text: 'You',
+                text: L10n.tr.you,
                 fontSize: sizer.w(15),
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
@@ -82,7 +85,7 @@ class ChatBubble extends StatelessWidget {
         ),
       );
     } else {
-      return Padding(
+      bubble = Padding(
         padding: EdgeInsets.symmetric(
           vertical: sizer.h(10),
           horizontal: sizer.w(17),
@@ -109,7 +112,7 @@ class ChatBubble extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyMontserratText(
-                    text: senderName ?? 'Unknown',
+                    text: senderName ?? L10n.tr.unknown,
                     fontSize: sizer.w(15),
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
@@ -153,5 +156,13 @@ class ChatBubble extends StatelessWidget {
         ),
       );
     }
+    return bubble
+        .animate()
+        .fade(duration: 300.ms)
+        .scale(
+          duration: 300.ms,
+          begin: const Offset(0.8, 0.8),
+          curve: Curves.easeOutBack,
+        );
   }
 }

@@ -721,4 +721,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onTheWay => 'في الطريق';
+
+  @override
+  String get hi => 'مرحباً';
+
+  @override
+  String get say => 'قل';
+
+  @override
+  String get you => 'أنت';
+
+  @override
+  String get unknown => 'غير معروف';
 }

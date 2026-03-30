@@ -37,7 +37,7 @@ void main() async {
   await notificationService.requestPermission();
   notificationService.getToken();
 
-  final String token = await FirebaseMessaging.instance.getToken() ?? '';
+  final String token = await FirebaseMessaging.instance.getAPNSToken() ?? '';
   log('🔥 Firebase token: $token');
   runApp(const MyApp());
 }

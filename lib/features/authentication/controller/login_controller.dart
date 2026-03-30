@@ -39,7 +39,7 @@ class LoginController extends GetxController {
 
   //------------------------------------------api call for login------------------
   Future<bool> login(BuildContext context) async {
-    final String token = await FirebaseMessaging.instance.getToken() ?? '';
+    final String token = await FirebaseMessaging.instance.getAPNSToken() ?? '';
     log('🔥 Firebase token: $token');
     FullScreenLoader.show();
     try {
@@ -67,10 +67,12 @@ class LoginController extends GetxController {
             log("home screen");
             bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
             PermissionStatus locationStatus = await Permission.location.status;
-            
+
             if (context.mounted) {
               if (serviceEnabled && locationStatus.isGranted) {
-                context.pushReplacementNamed(RouteConstants.accountVerification);
+                context.pushReplacementNamed(
+                  RouteConstants.accountVerification,
+                );
               } else {
                 context.pushReplacementNamed(RouteConstants.enableLocation);
               }

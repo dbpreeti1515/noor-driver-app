@@ -29,6 +29,8 @@ class _Key {
   final String privacyPolicySlug = "privacy";
   final String message = "message";
   final String language = "language";
+  final String type = "type";
+  final String tripId = "tripId";
 }
 
 class ApiHeaders {

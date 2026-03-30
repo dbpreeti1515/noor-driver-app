@@ -223,5 +223,9 @@
   "didntReceiveOtpResendOtp": "Didn't receive OTP? Resend OTP",
   "passwordChangedSuccessfully": "Password changed successfully!",
   "saveAddresses": "Save Addresses",
-  "onTheWay": "On The Way"
+  "onTheWay": "On The Way",
+  "hi": "Hi",
+  "say": "Say",
+  "you": "You",
+  "unknown": "Unknown"
 }

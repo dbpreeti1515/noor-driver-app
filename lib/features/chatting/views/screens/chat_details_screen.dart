@@ -1,151 +1,308 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:seer_app_driver_side/features/chatting/controller/chatting_details_controller.dart';
-import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
-import 'package:seer_app_driver_side/features/chatting/views/widgets/chat_bubble.dart';
-import 'package:seer_app_driver_side/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app_driver_side/utils/constants/app_colors.dart';
-import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
-import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
-import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 
-class ChatDetailsScreen extends StatelessWidget {
-  final ChatModel chatData;
-  const ChatDetailsScreen({super.key, required this.chatData});
+import '../../../../core/l10n/l10n_service.dart';
+import '../../../../utils/components/appbar/simple_appbar.dart';
+import '../../../../utils/components/shimmer/app_shimmer_effect.dart';
+import '../../../../utils/constants/app_colors.dart';
+import '../../../../utils/constants/app_json.dart';
+import '../../../../utils/constants/app_sizer.dart';
+import '../../../../utils/constants/app_svg.dart';
+import '../../../../utils/formatters/formatter.dart';
+import '../../controller/chatting_details_controller.dart';
+import '../widgets/chat_bubble.dart';
+
+class ChatDetailScreen extends StatefulWidget {
+  final String tripId;
+  final String name;
+  final String imageUrl;
+  const ChatDetailScreen({
+    required this.tripId,
+    required this.name,
+    required this.imageUrl,
+    super.key,
+  });
+
+  @override
+  State<ChatDetailScreen> createState() => _ChatDetailScreenState();
+}
+
+class _ChatDetailScreenState extends State<ChatDetailScreen> {
+  final ChattingDetailController controller = Get.put(
+    ChattingDetailController(),
+  );
+
+  //late Worker messagesWorker;
+
+  @override
+  void dispose() {
+    controller.scrollController.dispose();
+
+    //  messagesWorker.dispose();
+    controller.closeSocket();
+    Get.delete<ChattingDetailController>();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.tripId.isNotEmpty) {
+      controller.getTripChat(tripId: widget.tripId);
+      controller.initSocketAndJoin(widget.tripId);
+    }
+
+    // Auto-scroll to latest message when messages list changes
+    // messagesWorker = ever(controller.messages, (_) {
+    //   if (controller.scrollController.hasClients) {
+    //     Future.delayed(const Duration(milliseconds: 100), () {
+    //       if (controller.scrollController.hasClients) {
+    //         controller.scrollController.animateTo(
+    //           0,
+    //           duration: const Duration(milliseconds: 300),
+    //           curve: Curves.easeOut,
+    //         );
+    //       }
+    //     });
+    //   }
+    // });
+  }
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.put(ChattingDetailsController(chatData: chatData));
-
     return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
+      backgroundColor: AppColor.bgColor,
       resizeToAvoidBottomInset: true,
       appBar: SimpleAppbar(
-        title: chatData.name ?? 'Chat',
+        title: widget.name,
         leadingIcon: SvgPicture.asset(AppSvg.backbutton),
-        profileIcon: CircleAvatar(
-          radius: sizer.w(21),
-          backgroundImage:
-              chatData.imageUrl != null &&
-                      (chatData.imageUrl!.startsWith('http') ||
-                          chatData.imageUrl!.startsWith('https'))
-                  ? NetworkImage(chatData.imageUrl!)
-                  : null,
-          child:
-              chatData.imageUrl == null ||
-                      (!chatData.imageUrl!.startsWith('http') &&
-                          !chatData.imageUrl!.startsWith('https'))
-                  ? const Icon(Icons.person)
-                  : null,
-        ),
-      ),
-      body: Stack(
-        children: [
-          Obx(() {
-            if (controller.isLoading.value && controller.messages.isEmpty) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            if (controller.errorMessage.isNotEmpty &&
-                controller.messages.isEmpty) {
-              return Center(child: Text(controller.errorMessage.value));
-            }
-
-            return ListView.builder(
-              controller: controller.scrollController,
-              padding: EdgeInsets.only(
-                top: sizer.h(10),
-                bottom: sizer.h(120),
-                left: sizer.w(10),
-                right: sizer.w(10),
-              ),
-              itemCount: controller.messages.length,
-              itemBuilder: (context, index) {
-                final message = controller.messages[index];
-                return ChatBubble(
-                  message: message.message ?? '',
-                  isSender: message.isSender,
-                  senderName: message.isSender ? null : chatData.name,
-                  profileImage: message.isSender ? null : chatData.imageUrl,
-                  time: "", // You might want to format message.timestamp here
-                );
-              },
-            );
-          }),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColor.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(sizer.w(13)),
-                  topRight: Radius.circular(sizer.w(13)),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColor.sheltenGrey,
-                    blurRadius: 6,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(17),
-                vertical: sizer.h(14),
-              ),
-              child: SafeArea(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
-                        decoration: BoxDecoration(
-                          color: AppColor.textfieldColor.withAlpha(
-                            (.1 * 255).round(),
-                          ),
-                          borderRadius: BorderRadius.circular(sizer.w(13)),
-                          border: Border.all(
-                            width: sizer.w(1),
-                            color: AppColor.textBlackColor,
-                          ),
-                        ),
-                        child: TextField(
-                          controller: controller.textController,
-                          style: TextStyle(
-                            fontSize: sizer.w(15),
-                            color: AppColor.textBlackColor,
-                          ),
-                          decoration: InputDecoration(
-                            hintText: L10n.tr.writeYourMessageHere,
-                            border: InputBorder.none,
-                            hintStyle: TextStyle(
-                              color: AppColor.textGreyColor,
-                              fontSize: sizer.w(15),
+        profileIcon: Container(
+          width: sizer.w(52),
+          height: sizer.w(52),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(width: 1, color: AppColor.borderColor),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: ClipOval(
+            child:
+                widget.imageUrl.isNotEmpty
+                    ? Image.network(
+                      widget.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Padding(
+                          padding: EdgeInsets.all(sizer.w(8)),
+                          child: SvgPicture.asset(
+                            AppSvg.profileLogo,
+                            colorFilter: ColorFilter.mode(
+                              AppColor.borderColor,
+                              BlendMode.srcIn,
                             ),
                           ),
-                          cursorColor: AppColor.greenText,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: sizer.w(13)),
-                    GestureDetector(
-                      onTap: () {
-                        controller.sendMessage();
+                        );
                       },
-                      child: CircleAvatar(
-                        backgroundColor: AppColor.greenText,
-                        radius: sizer.w(26),
-                        child: const Icon(
-                          Icons.send,
-                          color: Colors.white,
-                          size: 20,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) {
+                          return child;
+                        }
+                        return Center(
+                          child: Container(
+                            width: sizer.w(52),
+                            height: sizer.w(52),
+                            padding: EdgeInsets.all(sizer.w(10)),
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 1.5,
+                              color: AppColor.containerColor2,
+                              value:
+                                  loadingProgress.expectedTotalBytes != null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                          loadingProgress.expectedTotalBytes!
+                                      : null,
+                            ),
+                          ),
+                        );
+                      },
+                    )
+                    : SvgPicture.asset(
+                      AppSvg.profileLogo,
+                      fit: BoxFit.scaleDown,
+                      height: sizer.h(40),
+                    ),
+          ),
+        ),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: Obx(() {
+              if (controller.isLoading.value) {
+                return ListView.builder(
+                  itemCount: 6,
+                  itemBuilder:
+                      (_, index) => AppShimerEffect.buildChatBubbleShimmer(
+                        context,
+                        isSender: index.isEven,
+                      ),
+                );
+              }
+              if (controller.messages.isEmpty) {
+                return Center(
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.messagesController.text = L10n.tr.hi;
+                      controller.sendTripChat(tripId: widget.tripId);
+                      controller.messagesController.clear();
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Lottie.asset(
+                          AppJson.sayHi,
+                          height: sizer.h(150),
+                          width: sizer.w(150),
+                        ),
+                        RichText(
+                          text: TextSpan(
+                            style: TextStyle(
+                              fontSize: sizer.w(18),
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: "${L10n.tr.say} ",
+                                style: GoogleFonts.montserrat(
+                                  color: AppColor.sheltenGrey,
+                                  fontSize: sizer.w(18),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              TextSpan(
+                                text: "${L10n.tr.hi}👋",
+                                style: GoogleFonts.montserrat(
+                                  color: AppColor.greenText,
+                                  fontSize: sizer.w(18),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+              return ListView.builder(
+                controller: controller.scrollController,
+                reverse: true,
+                padding: EdgeInsets.only(bottom: sizer.h(9)),
+                itemCount: controller.messages.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == controller.messages.length) {
+                    return SizedBox(height: sizer.h(10));
+                  }
+                  final msg = controller.messages[index];
+
+                  final bool isSender =
+                      msg.sender?.sId == controller.currentUserId.value;
+
+                  return ChatBubble(
+                    message: msg.message ?? "",
+                    isSender: isSender,
+                    senderName: msg.sender?.name,
+                    time: TFormatter.timeAgo(msg.createdAt ?? ''),
+                  );
+                },
+              );
+            }),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColor.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(sizer.w(13)),
+                topRight: Radius.circular(sizer.w(13)),
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColor.sheltenGrey,
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(17),
+              vertical: sizer.h(9),
+            ),
+            child: SafeArea(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+                      decoration: BoxDecoration(
+                        color: AppColor.textfieldColor.withAlpha(
+                          (.1 * 255).round(),
+                        ),
+                        borderRadius: BorderRadius.circular(sizer.w(13)),
+                        border: Border.all(
+                          width: sizer.w(0.1),
+                          color: AppColor.textBlackColor,
                         ),
                       ),
+                      child: TextField(
+                        controller: controller.messagesController,
+                        maxLines: 5,
+                        minLines: 1,
+                        style: TextStyle(
+                          fontSize: sizer.w(15),
+                          color: AppColor.textBlackColor,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: L10n.tr.writeYourMessageHere,
+                          border: InputBorder.none,
+                          hintStyle: TextStyle(
+                            color: AppColor.textGreyColor,
+                            fontSize: sizer.w(15),
+                          ),
+                        ),
+                        cursorColor: AppColor.greenText,
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                  SizedBox(width: sizer.w(13)),
+                  GestureDetector(
+                    onTap: () {
+                      if (controller.messagesController.text
+                          .trim()
+                          .isNotEmpty) {
+                        controller.sendTripChat(tripId: widget.tripId);
+                        controller.messagesController.clear();
+                      }
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: AppColor.greenText,
+                      radius: sizer.w(26),
+                      child: const Icon(
+                        Icons.send,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

@@ -726,4 +726,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onTheWay => 'On The Way';
+
+  @override
+  String get hi => 'Hi';
+
+  @override
+  String get say => 'Say';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get unknown => 'Unknown';
 }

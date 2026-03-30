@@ -224,5 +224,9 @@
   "didntReceiveOtpResendOtp": "لم تستلم رمز OTP؟ أعد الإرسال",
   "passwordChangedSuccessfully": "تم تغيير كلمة المرور بنجاح!",
   "saveAddresses": "حفظ العناوين",
-  "onTheWay": "في الطريق"
+  "onTheWay": "في الطريق",
+  "hi": "مرحباً",
+  "say": "قل",
+  "you": "أنت",
+  "unknown": "غير معروف"
 }

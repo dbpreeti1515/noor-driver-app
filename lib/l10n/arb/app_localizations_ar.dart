@@ -723,6 +723,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onTheWay => 'في الطريق';
 
   @override
+  String get inDelivery => 'في الطريق';
+
+  @override
+  String get accepted => 'تم القبول';
+
+  @override
+  String get completed => 'تم الانتهاء';
+
+  @override
+  String get cancelled => 'تم الإلغاء';
+
+  @override
+  String get pending => 'قيد الانتظار';
+
+  @override
+  String get arrived => 'وصلت';
   String get hi => 'مرحباً';
 
   @override

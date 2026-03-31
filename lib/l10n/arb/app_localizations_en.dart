@@ -728,6 +728,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onTheWay => 'On The Way';
 
   @override
+  String get inDelivery => 'In Delivery';
+
+  @override
+  String get accepted => 'Accepted';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get arrived => 'Arrived';
   String get hi => 'Hi';
 
   @override

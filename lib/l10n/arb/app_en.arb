@@ -224,6 +224,13 @@
   "passwordChangedSuccessfully": "Password changed successfully!",
   "saveAddresses": "Save Addresses",
   "onTheWay": "On The Way",
+  "inDelivery": "In Delivery",
+  "accepted": "Accepted",
+  "completed": "Completed",
+  "cancelled": "Cancelled",
+  "pending": "Pending",
+  "arrived": "Arrived",
+  
   "hi": "Hi",
   "say": "Say",
   "you": "You",

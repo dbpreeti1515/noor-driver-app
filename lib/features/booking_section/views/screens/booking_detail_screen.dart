@@ -55,7 +55,12 @@ class BookingDetailScreen extends StatelessWidget {
           if (statusEnum == BookingTripsStatus.completed ||
               statusEnum == BookingTripsStatus.cancel) {
             return MyMontserratText(
-              text: statusString?.capitalizeFirst ?? '',
+              text:
+                  statusString == "completed"
+                      ? L10n.tr.completed
+                      : statusString == "cancel"
+                      ? L10n.tr.cancel
+                      : "",
               color: ColorUtils.getTripStatusColor(statusEnum),
               fontSize: sizer.w(15),
               fontWeight: FontWeight.w600,
@@ -116,7 +121,16 @@ class BookingDetailScreen extends StatelessWidget {
                 SizedBox(height: sizer.h(20)),
                 ExpandableDeliveryCard(
                   title: L10n.tr.pickUp,
-                  status: data.pickupLocation?.status.toString() ?? "",
+                  status:
+                      data.pickupLocation?.status == "pending"
+                          ? L10n.tr.pending
+                          : data.pickupLocation?.status == "arrived"
+                          ? L10n.tr.arrived
+                          : data.pickupLocation?.status == "completed"
+                          ? L10n.tr.completed
+                          : data.pickupLocation?.status == "cancelled"
+                          ? L10n.tr.cancel
+                          : data.pickupLocation?.status,
                   statusColor: ColorUtils.getTripLocationStatusColor(
                     TripEnumUtils.getTripEnum(data.pickupLocation?.status),
                   ),
@@ -139,7 +153,16 @@ class BookingDetailScreen extends StatelessWidget {
                         SizedBox(height: sizer.h(18.64)),
                         ExpandableDeliveryCard(
                           title: L10n.tr.dropOff,
-                          status: delivery.status.toString(),
+                          status:
+                              delivery.status == "pending"
+                                  ? L10n.tr.pending
+                                  : delivery.status == "arrived"
+                                  ? L10n.tr.arrived
+                                  : delivery.status == "completed"
+                                  ? L10n.tr.completed
+                                  : delivery.status == "cancelled"
+                                  ? L10n.tr.cancel
+                                  : delivery.status,
                           statusColor: ColorUtils.getTripLocationStatusColor(
                             TripEnumUtils.getTripEnum(delivery.status),
                           ),

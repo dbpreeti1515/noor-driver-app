@@ -229,6 +229,10 @@
   "completed": "Completed",
   "cancelled": "Cancelled",
   "pending": "Pending",
-  "arrived": "Arrived"
+  "arrived": "Arrived",
   
+  "hi": "Hi",
+  "say": "Say",
+  "you": "You",
+  "unknown": "Unknown"
 }

@@ -230,5 +230,9 @@
   "completed": "مکمل",
   "cancelled": "منسوخ",
   "pending": "زیر التوا",
-  "arrived": "پہنچ گیا"
+  "arrived": "پہنچ گیا",
+  "hi": "ہیلو",
+  "say": "کہیں",
+  "you": "آپ",
+  "unknown": "نامعلوم"
 }

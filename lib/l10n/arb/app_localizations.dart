@@ -1480,6 +1480,29 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arrived'**
   String get arrived;
+  /// No description provided for @hi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi'**
+  String get hi;
+
+  /// No description provided for @say.
+  ///
+  /// In en, this message translates to:
+  /// **'Say'**
+  String get say;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
 }
 
 class _AppLocalizationsDelegate

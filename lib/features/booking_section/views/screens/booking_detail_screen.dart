@@ -21,7 +21,6 @@ import 'package:seer_app_driver_side/utils/constants/enum.dart';
 import 'package:seer_app_driver_side/utils/formatters/formatter.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/utils/utils.dart';
-import 'package:seer_app_driver_side/features/chatting/model/chat_model.dart';
 
 class BookingDetailScreen extends StatelessWidget {
   BookingDetailScreen({super.key});
@@ -73,11 +72,11 @@ class BookingDetailScreen extends StatelessWidget {
                 onTap: () {
                   context.pushNamed(
                     RouteConstants.chatDetailScreen,
-                    extra: ChatModel(
-                      id: data?.id?.toString(),
-                      name: data?.customerName,
-                      imageUrl: data?.customerProfilePicture,
-                    ),
+                    extra: {
+                      'tripId': data?.id?.toString(),
+                      'name': data?.customerName,
+                      'imageUrl': data?.customerProfilePicture,
+                    },
                   );
                 },
                 child: SvgPicture.asset(AppSvg.blackChat),

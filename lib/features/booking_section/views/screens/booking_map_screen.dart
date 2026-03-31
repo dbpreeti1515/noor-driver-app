@@ -12,44 +12,37 @@ import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
 import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 
+import '../../controllers/booking_detail_controller.dart';
+
 class BookingMapScreen extends StatelessWidget {
   final controller = Get.put(BookingMapScreenController());
   BookingMapScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final sizer = AppSizer(context);
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop) return;
-        final controller = Get.find<BottomBarController>();
-        controller.changeIndex(0);
-        context.goNamed(RouteConstants.bottomBar);
-      },
-      child: Scaffold(
-        appBar: SimpleAppbar(
-          title: L10n.tr.onTheWay,
-          leadingIcon: Icon(Icons.arrow_back),
-          leadingTap: () {
-            final controller = Get.find<BottomBarController>();
-            controller.changeIndex(0);
-            context.goNamed(RouteConstants.bottomBar);
-          },
-          trailingIcon: InkWell(
-            onTap: () {
-              context.pushNamed(RouteConstants.chatDetailScreen);
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: SimpleAppbar(
+        title: L10n.tr.bookingDetail,
+        leadingIcon: SvgPicture.asset(AppSvg.backIcon),
+        trailingIcon: SvgPicture.asset(AppSvg.blackChat),
+        trailingTap: () {
+          final data =
+              Get.find<BookingDetailController>().bookingDetailData.value;
+          context.pushNamed(
+            RouteConstants.chatDetailScreen,
+            extra: {
+              'tripId': data?.id?.toString(),
+              'name': data?.customerName,
+              'imageUrl': data?.customerProfilePicture,
             },
-            child: SvgPicture.asset(AppSvg.blackChat, width: sizer.w(25)),
-          ),
-          trailingTap: () {
-            context.pushNamed(RouteConstants.chatDetailScreen);
-          },
-        ),
-        body: Obx(() {
-          if (!controller.isLocationGranted.value) {
-            return Center(child: Text(L10n.tr.locationPermissionNotGranted));
-          }
+          );
+        },
+      ),
+      body: Obx(() {
+        if (!controller.isLocationGranted.value) {
+          return Center(child: Text(L10n.tr.locationPermissionNotGranted));
+        }
 
           return GoogleMap(
             onMapCreated: (GoogleMapController gController) {

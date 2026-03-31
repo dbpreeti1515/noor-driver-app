@@ -754,4 +754,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get arrived => 'پہنچ گیا';
+  String get hi => 'ہیلو';
+
+  @override
+  String get say => 'کہیں';
+
+  @override
+  String get you => 'آپ';
+
+  @override
+  String get unknown => 'نامعلوم';
 }

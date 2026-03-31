@@ -25,14 +25,14 @@ class NetworkApiServices {
 
   /// Offline queue callback
   Future<MapSD> Function({
-  required Uri url,
-  required HttpMethod method,
-  MapSD? body,
-  MapSD? queryParams,
-  MapSD? files,
-  String? id,
-  bool includeHeaders,
-  bool showToastOnError,
+    required Uri url,
+    required HttpMethod method,
+    MapSD? body,
+    MapSD? queryParams,
+    MapSD? files,
+    String? id,
+    bool includeHeaders,
+    bool showToastOnError,
   })?
   onQueueRequest;
 
@@ -63,21 +63,25 @@ class NetworkApiServices {
   }) async {
     final connectivityResult = await Connectivity().checkConnectivity();
 
-    final baseUrl = Uri.parse(ApiConstants.baseUrls.url + endpoints);
+    final baseUrl = Uri.parse(
+      ApiConstants.baseUrls.url +
+          ApiConstants.versionControl.version +
+          endpoints,
+    );
 
     // Merge `lng` with any incoming query params (e.g. `page`, `limit`).
     // This matches the Single-driver app behavior and avoids dropping `lng`.
-    final activeQueryParams = queryParams != null
-        ? Map<String, dynamic>.from(queryParams)
-        : <String, dynamic>{};
+    final activeQueryParams =
+        queryParams != null
+            ? Map<String, dynamic>.from(queryParams)
+            : <String, dynamic>{};
     activeQueryParams['lng'] = Get.locale?.languageCode ?? 'en';
-
 
     if (connectivityResult == ConnectivityResult.none) {
       if (onQueueRequest != null) {
         debugPrint("📦 Offline → Queued request");
         return onQueueRequest!(
-          url:  baseUrl,
+          url: baseUrl,
           method: method,
           body: body,
           queryParams: activeQueryParams,
@@ -259,8 +263,8 @@ class NetworkApiServices {
   }
 
   Future<http.BaseRequest> _cloneRequestWithNewToken(
-      http.BaseRequest oldRequest,
-      ) async {
+    http.BaseRequest oldRequest,
+  ) async {
     final token = await UserPreferences().getAccessToken();
     final headers = Map<String, String>.from(oldRequest.headers);
 
@@ -304,9 +308,9 @@ class NetworkApiServices {
   // API RESPONSE HANDLER
   // =====================================================
   MapSD handleApiResponse(
-      http.Response response, {
-        bool showToastOnError = true,
-      }) {
+    http.Response response, {
+    bool showToastOnError = true,
+  }) {
     if (response.statusCode >= 500) {
       throw InternalSeverException("Server Error");
     }

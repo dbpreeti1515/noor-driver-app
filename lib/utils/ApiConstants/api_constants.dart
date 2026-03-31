@@ -2,13 +2,19 @@ class ApiConstants {
   const ApiConstants._();
   static final baseUrls = _BaseUrls();
   static final endPoints = ApiEndPoints();
+  static final versionControl = _VersionControl();
 }
 
 class _BaseUrls {
   const _BaseUrls();
 
-  final String url = "https://seerbackend-syub5.ondigitalocean.app/api/v1/";
-  final String socketUrl = "https://seerbackend-syub5.ondigitalocean.app";
+  final String url = "https://seerbackend-syub5.ondigitalocean.app";
+}
+
+class _VersionControl {
+  const _VersionControl();
+
+  final String version = "/api/v1/";
 }
 
 class ApiEndPoints {

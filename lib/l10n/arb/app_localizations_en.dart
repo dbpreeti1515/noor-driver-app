@@ -744,6 +744,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arrived => 'Arrived';
+
+  @override
   String get hi => 'Hi';
 
   @override

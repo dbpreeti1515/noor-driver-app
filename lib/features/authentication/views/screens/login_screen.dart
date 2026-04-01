@@ -105,6 +105,7 @@ class LoginScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () {
+                      controller.clearControllers();
                       context.pushNamed(
                         RouteConstants.forgotPass,
                         extra: 'login',

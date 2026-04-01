@@ -100,7 +100,7 @@ class BottomBarScreen extends StatelessWidget {
                       icon: Padding(
                         padding: EdgeInsets.only(bottom: sizer.h(5)),
                         child: SvgPicture.asset(
-                          controller.selectedIndex.value == 2
+                          controller.selectedIndex.value == 1
                               ? AppSvg.greenProfile
                               : AppSvg.blackProfile,
                         ),

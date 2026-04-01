@@ -12,14 +12,6 @@ class CmsController extends GetxController {
   RxString cmsPrivacyPolicyData = ''.obs;
   RxString cmsTermsAndConditionData = ''.obs;
 
-  // ********************** Life Cycle Methods **********************
-  // @override
-  // void onInit() {
-  //   super.onInit();
-  //   loadPrivacyPolicy();
-  //   loadTermAndCondition();
-  // }
-
   // ********************** Load Method **********************
   Future<void> loadPrivacyPolicy() async {
     isLoading.value = true;

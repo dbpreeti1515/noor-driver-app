@@ -1480,6 +1480,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arrived'**
   String get arrived;
+
   /// No description provided for @hi.
   ///
   /// In en, this message translates to:

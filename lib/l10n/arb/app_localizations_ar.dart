@@ -739,6 +739,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get arrived => 'وصلت';
+
+  @override
   String get hi => 'مرحباً';
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import 'package:seer_app_driver_side/utils/routes/route_constant.dart';
 import 'package:seer_app_driver_side/features/onboardign/model/onboarding_item.dart';
 
@@ -16,17 +17,17 @@ class OnbaordingController extends GetxController {
     OnboardingItem(
       title: L10n.tr.onboardingHeading1_1,
       description: L10n.tr.onboardingDesc1,
-      svgPath: "assets/svgs/Onboarding_1.svg",
+      svgPath: AppSvg.obboard1,
     ),
     OnboardingItem(
       title: L10n.tr.onboardingHeading1_2,
       description: L10n.tr.onboardingDesc2,
-      svgPath: "assets/svgs/Onboarding_2.svg",
+      svgPath: AppSvg.obboard2,
     ),
     OnboardingItem(
       title: L10n.tr.onboardingHeading1_3,
       description: L10n.tr.onboardingDesc3,
-      svgPath: "assets/svgs/Onboarding_3.svg",
+      svgPath: AppSvg.obboard3,
     ),
   ];
 

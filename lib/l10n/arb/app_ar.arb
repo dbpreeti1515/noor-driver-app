@@ -234,5 +234,9 @@
   "hi": "مرحباً",
   "say": "قل",
   "you": "أنت",
-  "unknown": "غير معروف"
+  "unknown": "غير معروف",
+  "loading": "جاري التحميل...",
+  "noTripFoundDescription": "ليس لديك أي رحلات حتى الآن.",
+  "contactNumber": "رقم الاتصال",
+  "tripId": "رقم الرحلة"
 }

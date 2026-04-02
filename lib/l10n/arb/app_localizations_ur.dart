@@ -766,4 +766,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get unknown => 'نامعلوم';
+
+  @override
+  String get loading => 'جاری التحميل...';
+
+  @override
+  String get noTripFoundDescription => 'آپ کے پاس ابھی تک کوئی ٹرپ نہیں ہے۔';
+
+  @override
+  String get contactNumber => 'رابطہ نمبر';
+
+  @override
+  String get tripId => 'ٹرپ آئی ڈی';
 }

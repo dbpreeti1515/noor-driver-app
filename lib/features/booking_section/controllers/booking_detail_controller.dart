@@ -11,23 +11,7 @@ class BookingDetailController extends GetxController {
   // *************************** Rx Variables ***************************
   final RxBool isLoading = false.obs;
   var bookingDetailData = Rxn<BookingDetailData>();
-  var selectedReason = "".obs;
   final commentController = TextEditingController();
-
-  final List<String> reasons = [
-    "Accident or Collision",
-    "Vehicle Breakdown",
-    "Truck Fire or Smoke Detected",
-    "Driver Health Issue/Medical Emergency",
-    "Road Block/Unsafe Route",
-    "Cargo Tampering or Theft Attempt",
-    "Fuel Shortage or Refueling Issue",
-    "Stopped by Police or Authorities",
-  ];
-
-  void selectReason(String reason) {
-    selectedReason.value = reason;
-  }
 
   @override
   void onClose() {

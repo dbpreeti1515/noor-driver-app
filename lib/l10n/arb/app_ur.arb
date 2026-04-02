@@ -234,5 +234,9 @@
   "hi": "ہیلو",
   "say": "کہیں",
   "you": "آپ",
-  "unknown": "نامعلوم"
+  "unknown": "نامعلوم",
+  "loading": "جاری التحميل...",
+  "noTripFoundDescription": "آپ کے پاس ابھی تک کوئی ٹرپ نہیں ہے۔",
+  "contactNumber": "رابطہ نمبر",
+  "tripId": "ٹرپ آئی ڈی"
 }

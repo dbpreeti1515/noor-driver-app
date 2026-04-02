@@ -64,7 +64,7 @@ class MyProfileScreen extends StatelessWidget {
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
                                       return SvgPicture.asset(
-                                        AppSvg.noProfile,
+                                        AppSvg.dummyNoProfile,
                                         fit: BoxFit.scaleDown,
                                       );
                                     },
@@ -74,13 +74,13 @@ class MyProfileScreen extends StatelessWidget {
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
                                       return SvgPicture.asset(
-                                        AppSvg.noProfile,
+                                        AppSvg.dummyNoProfile,
                                         fit: BoxFit.scaleDown,
                                       );
                                     },
                                   ))
                               : SvgPicture.asset(
-                                AppSvg.noProfile,
+                                AppSvg.dummyNoProfile,
                                 fit: BoxFit.scaleDown,
                                 height: sizer.h(74),
                               ),

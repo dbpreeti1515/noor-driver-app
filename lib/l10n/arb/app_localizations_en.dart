@@ -756,4 +756,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknown => 'Unknown';
+
+  @override
+  String get loading => 'Loading...';
+
+  @override
+  String get noTripFoundDescription => 'You don\'t have any trips yet.';
+
+  @override
+  String get contactNumber => 'Contact Number';
+
+  @override
+  String get tripId => 'Trip ID';
 }

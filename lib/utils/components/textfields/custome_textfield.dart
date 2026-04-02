@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app_driver_side/utils/components/text/app_text.dart';
 import 'package:seer_app_driver_side/utils/constants/app_sizer.dart';
-import 'package:seer_app_driver_side/utils/constants/app_svg.dart';
 import '../../constants/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -196,139 +194,6 @@ class CustomTextField extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class PickupDetails {
-  final String name;
-  final String phone;
-  final String address;
-  final String label;
-
-  PickupDetails({
-    required this.name,
-    required this.phone,
-    required this.address,
-    required this.label,
-  });
-}
-
-class PickupDetailCard extends StatelessWidget {
-  final PickupDetails? pickupDetails;
-  final String label;
-  final VoidCallback onTap;
-  final VoidCallback? onRemove;
-  final bool showRemoveIcon;
-
-  const PickupDetailCard({
-    super.key,
-    required this.label,
-    required this.pickupDetails,
-    required this.onTap,
-    this.onRemove,
-    this.showRemoveIcon = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Stack(
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: height * 0.010), // Space for label
-            padding: EdgeInsets.all(width * 0.020),
-            decoration: BoxDecoration(
-              color: AppColor.white,
-              border: Border.all(color: AppColor.textfieldColor, width: 1.2),
-              borderRadius: BorderRadius.circular(width * 0.02),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.all(width * .02),
-                  child: SvgPicture.asset(
-                    AppSvg.shipping,
-                    width: width * 0.05,
-                    height: width * 0.05,
-                  ),
-                ),
-                SizedBox(width: width * 0.035),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: height * 0.005),
-                      if (pickupDetails != null) ...[
-                        MyMontserratText(
-                          text:
-                              '${pickupDetails!.name} • ${pickupDetails!.phone}',
-                          fontSize: width * 0.030,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.textBlackColor,
-                        ),
-                        SizedBox(height: height * .008),
-                        MyMontserratText(
-                          text: pickupDetails!.address,
-                          fontSize: width * 0.028,
-                          color: AppColor.textGreyColor,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ] else ...[
-                        MyMontserratText(
-                          text: 'Enter Details',
-                          fontSize: width * 0.038,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.textGreyColor,
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (showRemoveIcon)
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * .02,
-                      vertical: height * .01,
-                    ),
-                    child: GestureDetector(
-                      onTap: onRemove,
-                      child: SvgPicture.asset(
-                        AppSvg.crossIcon2,
-                        colorFilter: ColorFilter.mode(
-                          AppColor.textGreyColor,
-                          BlendMode.srcIn,
-                        ),
-                        width: width * 0.05,
-                        height: width * 0.05,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          // Label
-          Positioned(
-            left: width * 0.04,
-            top: 0,
-            child: Container(
-              color: AppColor.white,
-              padding: EdgeInsets.symmetric(horizontal: 6),
-              child: MyMontserratText(
-                text: label,
-                fontSize: width * 0.035,
-                fontWeight: FontWeight.w500,
-                color: AppColor.textGreyColor,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -1504,6 +1504,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown'**
   String get unknown;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loading;
+
+  /// No description provided for @noTripFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any trips yet.'**
+  String get noTripFoundDescription;
+
+  /// No description provided for @contactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Number'**
+  String get contactNumber;
+
+  /// No description provided for @tripId.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip ID'**
+  String get tripId;
 }
 
 class _AppLocalizationsDelegate

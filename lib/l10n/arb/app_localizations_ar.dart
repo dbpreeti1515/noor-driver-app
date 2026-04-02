@@ -751,4 +751,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unknown => 'غير معروف';
+
+  @override
+  String get loading => 'جاري التحميل...';
+
+  @override
+  String get noTripFoundDescription => 'ليس لديك أي رحلات حتى الآن.';
+
+  @override
+  String get contactNumber => 'رقم الاتصال';
+
+  @override
+  String get tripId => 'رقم الرحلة';
 }

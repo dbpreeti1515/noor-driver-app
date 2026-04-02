@@ -54,21 +54,6 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
       controller.getTripChat(tripId: widget.tripId);
       controller.initSocketAndJoin(widget.tripId);
     }
-
-    // Auto-scroll to latest message when messages list changes
-    // messagesWorker = ever(controller.messages, (_) {
-    //   if (controller.scrollController.hasClients) {
-    //     Future.delayed(const Duration(milliseconds: 100), () {
-    //       if (controller.scrollController.hasClients) {
-    //         controller.scrollController.animateTo(
-    //           0,
-    //           duration: const Duration(milliseconds: 300),
-    //           curve: Curves.easeOut,
-    //         );
-    //       }
-    //     });
-    //   }
-    // });
   }
 
   @override

@@ -90,9 +90,8 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
           failedIcon: null,
           idleIcon: null,
           loadingIcon: CircularProgressIndicator(color: AppColor.primaryColor2),
-          idleText: "Pull up to load more",
           canLoadingText: "",
-          loadingText: "Loading...",
+          loadingText: L10n.tr.loading,
           noDataText: "",
           failedText: "",
           textStyle: GoogleFonts.montserrat(
@@ -120,7 +119,7 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                         child: EmptyStateWidget(
                           iconPath: AppSvg.noProduct,
                           title: L10n.tr.noTripFound,
-                          description: "You don't have any trips yet.",
+                          description: L10n.tr.noTripFoundDescription,
                         ),
                       ),
                     ),

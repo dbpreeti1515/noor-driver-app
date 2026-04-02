@@ -73,12 +73,13 @@ class OnboardingScreen extends StatelessWidget {
                                 controller.items[index].svgPath,
                                 fit: BoxFit.cover,
                                 alignment: Alignment.center,
-                                height: sizer.w(456),
+                                height: sizer.w(460),
                                 width: sizer.w(387),
                               ),
                             );
                           }),
                         ),
+                        SizedBox(height: sizer.h(18)),
                         OnboardingInfo(
                           item: controller.items[index],
                           index: index,

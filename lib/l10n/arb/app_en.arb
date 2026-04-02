@@ -230,9 +230,12 @@
   "cancelled": "Cancelled",
   "pending": "Pending",
   "arrived": "Arrived",
-  
   "hi": "Hi",
   "say": "Say",
   "you": "You",
-  "unknown": "Unknown"
+  "unknown": "Unknown",
+  "loading": "Loading...",
+  "noTripFoundDescription": "You don't have any trips yet.",
+  "contactNumber": "Contact Number",
+  "tripId": "Trip ID"
 }

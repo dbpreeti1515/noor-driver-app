@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../core/l10n/l10n_service.dart';
+import 'package:seer_app_driver_side/core/l10n/l10n_service.dart';
 import '../../../../utils/constants/enum.dart';
 import '../../../../utils/utils.dart';
 import 'package:shimmer/shimmer.dart';
@@ -43,14 +43,17 @@ class TripContainer extends StatelessWidget {
       padding: EdgeInsets.all(sizer.w(15)),
       decoration: BoxDecoration(
         color: AppColor.white,
-        border: Border.all(width: 0.5, color: AppColor.black.withOpacity(0.1)),
+        border: Border.all(
+          width: 0.5,
+          color: AppColor.black.withValues(alpha: 0.1),
+        ),
         borderRadius: BorderRadius.circular(sizer.w(12)),
       ),
       child:
           isLoading
               ? Shimmer.fromColors(
-                baseColor: AppColor.textGreyColor2.withOpacity(0.3),
-                highlightColor: AppColor.textGreyColor2.withOpacity(0.1),
+                baseColor: AppColor.textGreyColor2.withValues(alpha: 0.3),
+                highlightColor: AppColor.textGreyColor2.withValues(alpha: 0.1),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -134,7 +137,7 @@ class TripContainer extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       MyMontserratText(
-                        text: 'Trip ID : ${tripId ?? ''}',
+                        text: '${L10n.tr.tripId} : ${tripId ?? ''}',
                         color: AppColor.greenText,
                         fontSize: sizer.w(12),
                       ),
@@ -298,7 +301,7 @@ class CustumerCard extends StatelessWidget {
       subtitle:
           (number != null && number!.isNotEmpty)
               ? MyMontserratText(
-                text: 'Contact No. $number',
+                text: '${L10n.tr.contactNumber} : $number',
                 color: AppColor.textGrey,
                 fontSize: sizer.w(11.61),
                 fontWeight: FontWeight.w500,

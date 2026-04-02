@@ -29,7 +29,7 @@ class SocketService {
     log("🔌 Initializing socket connection...");
 
     _socket = io.io(
-      ApiConstants.baseUrls.socketUrl,
+      ApiConstants.baseUrls.url,
       io.OptionBuilder()
           .setTransports(['websocket'])
           .setQuery({'token': token})

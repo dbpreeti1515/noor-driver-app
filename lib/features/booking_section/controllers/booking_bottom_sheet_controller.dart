@@ -48,6 +48,7 @@ class BookingBottomSheetController extends GetxController {
   RxBool isLoading = false.obs;
 
   RxBool hasError = false.obs;
+  RxString otpText = "".obs;
   late TextEditingController otpController;
 
   // Safe reset: always dispose old controller before creating a new one.
@@ -56,6 +57,7 @@ class BookingBottomSheetController extends GetxController {
       otpController.dispose();
     } catch (_) {}
     otpController = TextEditingController();
+    otpText.value = "";
   }
 
   // Document/image lists
@@ -546,7 +548,7 @@ Future<void> startTrip(String tripId, BuildContext context) async {
         break;
 
       case BookingStage.selectDropDetail:
-        otpController = TextEditingController();
+        _resetOtpController();
         stage.value = BookingStage.verifyPickUpOtp;
         break;
 

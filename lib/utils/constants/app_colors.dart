@@ -30,8 +30,6 @@ class AppColor {
   static const Color greenText2 = Color(0XFF5CA465);
   static const Color bgIcon = Color(0XFFEDEDED);
   static const Color redIcon = Color(0XFFE92D1F);
-  // static const Color textfieldColor = Color(0xFFD2D2D2);
-  // static const Color textGreyColor = Color(0xFF646464);
   static const Color texthighlight = Color(0xFFEBB814);
   static const Color hightlightIcon = Color(0xFFFACC15);
   static const Color shelterBlack = Color(0xFF212121);
@@ -41,7 +39,7 @@ class AppColor {
   static const Color ratingIcon = Color(0xF0DEDEDE);
   static const Color disableGreen = Color(0xF0A7CFAC);
   static const Color dividerColor = Color(0xF0B1B1B1);
-  static const Color containerColor = Color(0xF007BFF1);
+  static const Color containerColor = Color(0xF0007BFF);
   static const Color blackfont = Color(0xF0151E23);
   static const Color border2 = Color(0xF0E8E9EA);
   static const Color containerColor2 = Color(0xF0EBB814);
